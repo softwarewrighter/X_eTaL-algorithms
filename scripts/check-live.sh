@@ -4,7 +4,7 @@
 #   scripts/check-live.sh [page...]
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-pages=("$@"); [ ${#pages[@]} -gt 0 ] || pages=(processes)
+pages=("$@"); [ ${#pages[@]} -gt 0 ] || for f in "$root"/site/browser/*.txt; do pages+=("$(basename "$f" .txt)"); done
 code="$(curl -s -o /dev/null -w '%{http_code}' https://softwarewrighter.github.io/X_eTaL-algorithms/)"
 [ "$code" = 200 ] || { echo "check-live: the catalog answers $code"; exit 1; }
 echo "ok: catalog (200)"

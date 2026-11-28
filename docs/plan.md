@@ -240,7 +240,7 @@ traces and comparisons.
    branch), a headless-Chrome browser check in the gate and against
    the live site. Live at
    https://softwarewrighter.github.io/X_eTaL-algorithms/.
-5. **prefix.** Library `Prefix`: inclusive and exclusive scans,
+5. **prefix.** (Done; live.) Library `Prefix`: inclusive and exclusive scans,
    suffix scans, prefix products, running extrema, the textbook
    accumulator loop beside `s_\`; differences as the inverse (a law);
    difference arrays for range updates; range sums from a prefix

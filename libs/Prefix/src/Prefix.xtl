@@ -1,0 +1,134 @@
+## Prefix: prefix operations, written out.
+## The running total is one scan in X_eTaL ('+ s_\ v); this library
+## shows what that scan is: the textbook loop that carries a total, the
+## exclusive and suffix forms, its inverse (differences), what a prefix
+## table answers (range sums in O(1), range updates by difference
+## arrays), and the two classic parallel scans, Hillis-Steele and
+## Blelloch, level by level, with their work and depth counted.
+## Import it with an alias of your choice: "px:" u_se< "Prefix".
+## Put libs/Prefix/src on XETAL_PATH; the reference is libs/Prefix/docs.
+## Names with l: are exported; those under h: are private to this file.
+## Traced functions return (result, states, counts): states one row
+## per step, counts as each function's comment lists them.
+
+### The scan written out
+
+## The textbook loop's state: (input, index, running total, output).
+h:l_oop := { (v, i, acc, out) ->
+  i > t_ally v ? out
+  t := acc + i s_elect v
+  h:l_oop (v, i + 1, t, out c_at t)
+}
+
+## The inclusive prefix sums of v by the textbook loop: one pass, a
+## running total carried along, each total appended to the output.
+## (Each append copies the output at the pinned X_eTaL: see the page.)
+l:s_umsLoop := { v -> h:l_oop (v, 1, 0, 0 t_ake v) }
+
+## The inclusive prefix sums of v as the array form: '+ s_\ v.
+l:s_ums := { v -> '+ s_\ v }
+
+## The exclusive prefix sums of v: the sum of the items before each,
+## 0 first, the last item's total left out.
+l:e_xclusive := { v -> 0 c_at -1 d_rop '+ s_\ v }
+
+## The suffix sums of v: the sum of each item and those after it.
+l:s_uffix := { v -> r_ev '+ s_\ r_ev v }
+
+## The running products of v.
+l:p_roducts := { v -> '* s_\ v }
+
+## The running maximum of v.
+l:r_unMax := { v -> 'm_ax s_\ v }
+
+## The running minimum of v.
+l:r_unMin := { v -> 'm_in s_\ v }
+
+### The inverse
+
+## The differences of v: its first item, then each item minus the one
+## before. The inverse of the prefix sum: px:d_ifferences px:s_ums v
+## is v, and px:s_ums px:d_ifferences v is v.
+l:d_ifferences := { v -> v - 0 c_at -1 d_rop v }
+
+### What a prefix table answers
+
+## The prefix table of v: 0, then the inclusive sums (n + 1 numbers),
+## so the sum of items lo to hi is table(hi + 1) - table(lo).
+l:p_refixTable := { v -> 0 c_at '+ s_\ v }
+
+## The sums of v over ranges lo to hi (vectors of 1-origin bounds,
+## inclusive), every query at once from one prefix table: O(n) to build,
+## O(1) a query.
+l:r_angeSums := { (v, lo, hi) ->
+  t := l:p_refixTable v
+  ((hi + 1) s_elect t) - lo s_elect t
+}
+
+## n zeros with x added over each range lo to hi (vectors: the k-th
+## update adds x(k) to items lo(k) to hi(k)), by a difference array:
+## +x at lo, -x after hi, then one prefix sum. O(n + k), however long
+## the ranges.
+l:r_angeAdd := { (n, lo, hi, x) ->
+  at := r_ange n + 1
+  d := (x '+ '* i_nner lo '= t_able at) - x '+ '* i_nner (hi + 1) '= t_able at
+  n t_ake '+ s_\ d
+}
+
+### Parallel scans, level by level
+
+## One Hillis-Steele level: every item adds the item d places before
+## it (items with none keep theirs), all at once.
+h:h_sLevel := { (x, d) -> x + (d r_eshape 0) c_at (0 m_ax (t_ally x) - d) t_ake x }
+
+## The Hillis-Steele levels from offset d: (x, d, states, work, depth).
+h:h_s := { (x, d, states, work, depth) ->
+  d >= t_ally x ? (x, states, work c_at depth)
+  y := h:h_sLevel (x, d)
+  h:h_s (y, 2 * d, states c_at (1 c_at t_ally y) r_eshape y, work + (t_ally x) - d, depth + 1)
+}
+
+## The inclusive prefix sums of v by Hillis-Steele: at level k every
+## item adds the one 2^(k-1) places before it, so after ceiling(log2 n)
+## levels each holds its prefix sum. Traced: (result, states, counts),
+## states the vector after each level (the input first), counts
+## (additions, levels): n log n work in log n parallel steps.
+l:h_illisSteele := { v -> h:h_s (v, 1, (1 c_at t_ally v) r_eshape v, 0, 0) }
+
+## The smallest power of 2 that is at least n, doubling m from 1.
+h:p_ow2 := { (n, m) -> m >= n ? m; h:p_ow2 (n, 2 * m) }
+
+## The up-sweep from width d: (x, d, states, work, depth). At width d
+## the item at every position 2d, 4d, ... adds the one d before it.
+h:u_p := { (x, d, states, work, depth) ->
+  d >= t_ally x ? (x, states, work, depth)
+  at := (2 * d) * r_ange (t_ally x) d_iv 2 * d
+  y := x a_mend (at, (at s_elect x) + (at - d) s_elect x)
+  h:u_p (y, 2 * d, states c_at (1 c_at t_ally y) r_eshape y, work + t_ally at, depth + 1)
+}
+
+## The down-sweep from width d: (x, d, states, work, depth). At width d
+## every position p = 2d, 4d, ... hands its value to p - d and adds
+## what p - d held.
+h:d_own := { (x, d, states, work, depth) ->
+  d < 1 ? (x, states, work, depth)
+  at := (2 * d) * r_ange (t_ally x) d_iv 2 * d
+  left := (at - d) s_elect x
+  y := x a_mend ((at - d) c_at at, (at s_elect x) c_at (at s_elect x) + left)
+  h:d_own (y, d d_iv 2, states c_at (1 c_at t_ally y) r_eshape y, work + t_ally at, depth + 1)
+}
+
+## The exclusive prefix sums of v by Blelloch's work-efficient scan:
+## v padded with zeros to a power of 2, an up-sweep building partial
+## sums in a tree, the last set to 0, a down-sweep handing them back
+## down. Traced: (result, states, counts), states the padded vector
+## after each level (the input first), counts (additions, levels):
+## about 2n work in 2 log2 n parallel steps.
+l:b_lelloch := { v ->
+  n := h:p_ow2 (t_ally v, 1)
+  x := n t_ake v
+  (up, s1, w1, d1) := h:u_p (x, 1, (1 c_at n) r_eshape x, 0, 0)
+  z := up a_mend (n, 0)
+  (down, s2, w2, d2) := h:d_own (z, n d_iv 2, s1 c_at (1 c_at n) r_eshape z, w1, d1)
+  ((t_ally v) t_ake down, s2, w2 c_at d2)
+}

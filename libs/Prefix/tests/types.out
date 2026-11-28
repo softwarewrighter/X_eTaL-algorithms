@@ -1,0 +1,13 @@
+l:s_umsLoop : Num a => a -> a
+l:s_ums : Num a => a -> a
+l:e_xclusive : Num a => a -> a
+l:s_uffix : Num a => a -> a
+l:p_roducts : Num a => a -> a
+l:r_unMax : Num a => a -> a
+l:r_unMin : Num a => a -> a
+l:d_ifferences : Num a => a -> a
+l:p_refixTable : Num a => a -> a
+l:r_angeSums : Num a => (a, Int, Int) -> a
+l:r_angeAdd : (Num a, Truthy a) => (Int, Int, Int, a) -> a
+l:h_illisSteele : Num a => a -> (a, a, Int)
+l:b_lelloch : Num a => a -> (a, a, Int)

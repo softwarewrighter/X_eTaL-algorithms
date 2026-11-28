@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Load a built page (pages/<page>/, default processes) in headless Chrome,
 # served as GitHub Pages serves it (under /X_eTaL-algorithms/), let its
-# WebAssembly run X_eTaL, and check that every line of site/browser.txt
-# (text the page shows only once X_eTaL has run) is in the rendered DOM.
+# WebAssembly run X_eTaL, and check that every line of its list
+# (site/browser/<page>.txt: text the page shows only once X_eTaL has
+# run) is in the rendered DOM.
 # With XETAL_PAGES_URL set (https://softwarewrighter.github.io/X_eTaL-algorithms)
 # the live site is loaded instead of pages/ (scripts/check-live.sh).
 #   scripts/browser-check.sh [page]
@@ -33,6 +34,6 @@ fail=0
 while IFS= read -r want; do
   [ -n "$want" ] || continue
   grep -qF -- "$want" "$tmp/dom" || { echo "FAIL: $page: the page does not show: $want"; fail=1; }
-done < "$root/site/browser.txt"
+done < "$root/site/browser/$page.txt"
 [ $fail = 0 ] && echo "ok: $page in headless Chrome ($url)"
 exit $fail

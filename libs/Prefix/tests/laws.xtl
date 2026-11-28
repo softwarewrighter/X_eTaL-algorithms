@@ -1,0 +1,53 @@
+#!/usr/bin/env xetal
+# Prefix: the laws, on seeded random vectors of every length from 1 to
+# 40 (the tests run with --seed 1). Every scan agrees with the built-in
+# '+ s_\ (the oracle); differences and sums undo each other; range
+# answers agree with summing each range directly; the parallel scans
+# do the work and take the levels their analysis says.
+# Run with "just run Prefix laws".
+"px:" u_se< "Prefix"
+"ch:" u_se< "Check"
+## u:v_ec! n: n random Ints from -50 to 49.
+u:v_ec! := { n -> (r_oll! n r_eshape 100) - 51 }
+## u:a_gree! n: every inclusive scan of a random n-vector agrees with s_\.
+u:a_gree! := { n ->
+  v := u:v_ec! n
+  s := '+ s_\ v
+  (hs, _, _) := px:h_illisSteele v
+  (bl, _, _) := px:b_lelloch v
+  '& r_/ (s = px:s_umsLoop v) c_at (s = px:s_ums v) c_at (s = hs) c_at (s = bl + v) c_at (s = v + px:e_xclusive v)
+}
+ns := r_ange 40
+a := "every scan agrees with the built-in scan, n = 1 to 40" ch:t_est ch:t_rue 'u:a_gree! e_ach ns
+## u:i_nverse! n: differences undo the sums and the sums undo the differences.
+u:i_nverse! := { n -> v := u:v_ec! n; (v m_atch px:d_ifferences px:s_ums v) & v m_atch px:s_ums px:d_ifferences v }
+b := "differences and sums are inverses" ch:t_est ch:t_rue 'u:i_nverse! e_ach ns
+## u:s_uffix! n: the suffix sums are the reversed scan of the reversed vector, the first the total.
+u:s_uffix! := { n -> v := u:v_ec! n; ('+ r_/ v) = f_irst px:s_uffix v }
+c := "the first suffix sum is the total" ch:t_est ch:t_rue 'u:s_uffix! e_ach ns
+# Range sums against summing each range directly: 30 random ranges of a 40-vector
+w := u:v_ec! 40
+lo := r_oll! 30 r_eshape 40
+hi := lo m_ax r_oll! 30 r_eshape 40
+## u:d_irect k: the k-th range summed item by item.
+u:d_irect := { k -> '+ r_/ ((k s_elect lo) - 1) d_rop (k s_elect hi) t_ake w }
+d := "range sums by the prefix table" ch:t_est ('u:d_irect e_ach r_ange 30) ch:i_s px:r_angeSums (w, lo, hi)
+# Range updates against adding each update directly
+x := u:v_ec! 30
+## u:a_dded k: the k-th update as a vector of 40.
+u:a_dded := { k -> (k s_elect x) * ((r_ange 40) >= k s_elect lo) & (r_ange 40) <= k s_elect hi }
+e := "range updates by a difference array" ch:t_est ('+ r_/ m_ix 'u:a_dded m_ap r_ange 30) ch:i_s px:r_angeAdd (40, lo, hi, x)
+# The parallel scans' counts
+## u:h_sCounts n: Hillis-Steele's (additions, levels) on n items.
+u:h_sCounts := { n -> (_, _, c) := px:h_illisSteele n r_eshape 1; c }
+## u:h_sWork n: the sum of n - d for d = 1, 2, 4, ... below n.
+u:h_sWork := { n -> ds := (2 ^ (r_ange 7) - 1); '+ r_/ (ds < n) * n - ds }
+## u:l_evels n: ceiling of log2 n, by counting doublings.
+u:l_evels := { n -> '+ r_/ (2 ^ (r_ange 7) - 1) < n }
+f := "Hillis-Steele: additions sum n - d, levels ceil log2 n" ch:t_est ('u:h_sCounts m_ap ns) ch:i_s '{ n -> (u:h_sWork n) c_at u:l_evels n } m_ap ns
+## u:b_Counts n: Blelloch's (additions, levels) on n items.
+u:b_Counts := { n -> (_, _, c) := px:b_lelloch n r_eshape 1; c }
+## u:b_Expected n: 2 (m - 1) additions in 2 log2 m levels, m the padded length.
+u:b_Expected := { n -> l := u:l_evels n; (2 * (2 ^ l) - 1) c_at 2 * l }
+g := "Blelloch: 2 (m - 1) additions in 2 log2 m levels" ch:t_est ('u:b_Counts m_ap ns) ch:i_s 'u:b_Expected m_ap ns
+ch:r_eport a ch:a_nd b ch:a_nd c ch:a_nd d ch:a_nd e ch:a_nd f ch:a_nd g

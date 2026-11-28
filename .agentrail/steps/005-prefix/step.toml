@@ -1,6 +1,6 @@
 number = 5
 slug = "prefix"
-status = "pending"
+status = "in-progress"
 description = "Library Prefix (alias px:): inclusive and exclusive scans, suffix scans, pref..."
 role = "production"
 context_files = []

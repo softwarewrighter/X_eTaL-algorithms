@@ -58,7 +58,7 @@ shorter.
 | Library | Alias | What |
 | ------- | ----- | ---- |
 | [Processes](libs/Processes/README.md) ([live](https://softwarewrighter.github.io/X_eTaL-algorithms/processes/)) | `pc:` | factorial and Fibonacci as computational processes: linear recursive, iterative, by `p_ower`, as arrays, tree recursion, fast doubling; the recursive process's expansion, the iterative one's state table and the tree's call counts as data |
-| Prefix (planned) | `px:` | prefix and suffix scans, differences, difference arrays, Hillis-Steele and Blelloch scans |
+| [Prefix](libs/Prefix/README.md) ([live](https://softwarewrighter.github.io/X_eTaL-algorithms/prefix/)) | `px:` | the running total written out: the textbook loop, exclusive and suffix scans, differences, range sums and range updates from a prefix table, Hillis-Steele and Blelloch scans level by level with their work counted |
 | Bisect (planned) | `bi:` | linear and binary search, lower and upper bounds, exponential and interpolation search |
 | FixedPoint (planned) | `fx:` | fixed points, average damping, half-interval and Newton's methods |
 | Sorting (planned) | `so:` | elementary and advanced sorts written out, with traces and counts |
@@ -66,13 +66,14 @@ shorter.
 
 ## Status
 
-Early: the first library, Processes, is done (its laws checked against
+Early: two libraries are done and live, Processes and Prefix. Processes is done (its laws checked against
 X_eTaL-libraries' Combinatorics and Numbers) and
 [live](https://softwarewrighter.github.io/X_eTaL-algorithms/processes/):
 choose n and see the recursive process's expansion, the iterative
 process's state table and the tree recursion's repeated work, every
-value computed by the pinned X_eTaL in the browser. The next libraries
-follow in order, each with its page.
+value computed by the pinned X_eTaL in the browser. Prefix's page takes
+your own numbers and shows both parallel scans level by level. The
+next libraries follow in order, each with its page.
 [`docs/plan.md`](docs/plan.md) has the architecture decisions and the
 roadmap; [`docs/xetal-asks.md`](docs/xetal-asks.md) is what this
 repository needs from X_eTaL, and

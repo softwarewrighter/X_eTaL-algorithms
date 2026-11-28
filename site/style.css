@@ -202,3 +202,10 @@ table.states td, table.states th { padding: 2px 12px; text-align: right; border-
 .x-builtin { color: #1c5fd4; } .x-userfunc { color: #2b8a3e; } .x-libfunc { color: #2b8a3e; }
 .x-lambdaarg { color: #a61e8f; } .x-number { color: #c2410c; } .x-string { color: #b45309; }
 .x-macro { color: #7c3aed; } .x-comment { color: var(--muted); font-style: italic; }
+.cells { display: flex; flex-direction: column; gap: 4px; overflow-x: auto; }
+.cells-row { display: flex; gap: 3px; align-items: center; }
+.cells-label { min-width: 72px; color: var(--muted); font-size: .8rem; }
+.cell { min-width: 2.4em; padding: 3px 4px; text-align: right; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--card); font-family: "JuliaMono", Menlo, ui-monospace, monospace; font-size: .85rem; }
+.cell.changed { background: #e5dbff; border-color: #9775fa; color: #1d1d1f; }
+input.vector { font-family: "JuliaMono", Menlo, ui-monospace, monospace; padding: 4px 6px; }

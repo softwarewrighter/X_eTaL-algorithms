@@ -2,7 +2,7 @@
 //! X_eTaL and the Processes library, and what it prints obeys the laws
 //! the library's tests check at the command line.
 
-use algorithms_site::{decorated, install, run};
+use algorithms_site::{decorated, install, processes::run};
 
 #[test]
 fn processes_page_runs_xetal() {

@@ -24,6 +24,7 @@ them. Measured on an Apple-silicon Mac, release build.
 | A8 | Numbers, Combinatorics, Search, Lists answer as oracles | `a8-libraries.xtl` | differential tests inside X_eTaL |
 | A9 | A `.xtlm` macro reads its argument's source text | `a9-macro.xtlm`, `a9-macro-use.xtl` | labeling a computation with its source is a macro's job |
 | A10 | `[]TS` gives the time to the millisecond | `a10-timing.xtl` | rough timings in a program; real ones outside |
+| A11 | A tuple pattern rebinds an immutable name without an error (a bug) | `a11-pattern-rebind.xtl` | distinct names in every pattern; ask X3 |
 
 ## A1. Recursion depth
 
@@ -144,6 +145,14 @@ each time it is used; differences of the time of day give a rough
 duration inside a program. Real timings are taken outside the program
 (`scripts/audit-timing.sh`), as plan A4 keeps instrumented and timed
 runs apart.
+
+## A11. A tuple pattern rebinds
+
+Found writing the Prefix demo (after the audit): `a := 1` then `(a, c)
+:= (3, 4)` leaves a at 3 with no error, though `x := 5` then `x := 6`
+is `error[rebind]`. The probe pins today's behavior; when X_eTaL
+refuses the pattern, the baseline changes and ask X3 is landed. Until
+then, every pattern here binds names not yet bound.
 
 ## Nothing blocks Saga 1
 

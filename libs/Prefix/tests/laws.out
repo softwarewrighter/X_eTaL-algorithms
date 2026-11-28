@@ -1,0 +1,8 @@
+ok: every scan agrees with the built-in scan, n = 1 to 40
+ok: differences and sums are inverses
+ok: the first suffix sum is the total
+ok: range sums by the prefix table
+ok: range updates by a difference array
+ok: Hillis-Steele: additions sum n - d, levels ceil log2 n
+ok: Blelloch: 2 (m - 1) additions in 2 log2 m levels
+7 checks, all passed

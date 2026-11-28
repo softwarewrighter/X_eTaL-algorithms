@@ -1,8 +1,10 @@
-//! The page: the header, the controls, the panels drawing what X_eTaL
-//! printed, the program it ran (decorated), and the footer as the
-//! other X_eTaL live demos show it.
+//! The pages: one app, which page it is chosen by the URL
+//! (`.../processes/`, `.../prefix/`); each has the header, the
+//! controls, the panels drawing what X_eTaL printed, the program it ran
+//! (decorated), and the footer as the other X_eTaL live demos show it.
 
-use algorithms_site::{decorated, install, run, Processes};
+use algorithms_site::processes::{run, Processes};
+use algorithms_site::{decorated, install};
 use web_sys::HtmlInputElement;
 use yew::prelude::*;
 
@@ -15,7 +17,7 @@ fn sep() -> Html {
 /// The footer, as the X_eTaL live demos show it: copyright, license,
 /// the repository, the way back to the catalog, the pinned X_eTaL, and
 /// the build (host, short sha, timestamp).
-fn footer() -> Html {
+pub fn footer() -> Html {
     html! {
         <footer>
             <span>{ "Copyright (c) 2026 Michael A Wright" }</span>{ sep() }
@@ -29,7 +31,7 @@ fn footer() -> Html {
     }
 }
 
-fn panel(title: &str, note: &str, body: Html) -> Html {
+pub fn panel(title: &str, note: &str, body: Html) -> Html {
     html! {
         <section class="panel">
             <h2>{ title }</h2>
@@ -39,7 +41,7 @@ fn panel(title: &str, note: &str, body: Html) -> Html {
     }
 }
 
-fn source(src: &str) -> Html {
+pub fn source(src: &str) -> Html {
     html! {
         <pre class="source">{ for decorated(src).into_iter().map(|(t, c)| html! { <span class={c}>{ t }</span> }) }</pre>
     }
@@ -86,7 +88,7 @@ fn tree(p: &Processes) -> Html {
     }
 }
 
-fn slider(label: &str, value: u32, min: u32, max: u32, set: Callback<u32>) -> Html {
+pub fn slider(label: &str, value: u32, min: u32, max: u32, set: Callback<u32>) -> Html {
     let oninput = Callback::from(move |e: InputEvent| {
         let input: HtmlInputElement = e.target_unchecked_into();
         if let Ok(v) = input.value().parse() {
@@ -101,8 +103,32 @@ fn slider(label: &str, value: u32, min: u32, max: u32, set: Callback<u32>) -> Ht
     }
 }
 
+/// The header every page has: the logo back to the catalog, the title, the lede.
+pub fn header(title: &str, lede: &str) -> Html {
+    html! {
+        <header>
+            <div class="brand">
+                <a href="../" title="All libraries"><img class="logo" src="modern-xetal-logo.jpg" alt="X_eTaL" /></a>
+                <h1>{ title }</h1>
+            </div>
+            <p class="lede">{ lede }</p>
+        </header>
+    }
+}
+
+/// The page the URL names.
 #[function_component(App)]
 pub fn app() -> Html {
+    let path = web_sys::window().and_then(|w| w.location().pathname().ok()).unwrap_or_default();
+    if path.contains("/prefix") {
+        html! { <crate::prefix_page::PrefixPage /> }
+    } else {
+        html! { <ProcessesPage /> }
+    }
+}
+
+#[function_component(ProcessesPage)]
+pub fn processes_page() -> Html {
     let installed = use_memo((), |_| install());
     let n = use_state(|| 5u32);
     let m = use_state(|| 10u32);
@@ -122,13 +148,7 @@ pub fn app() -> Html {
     let set_n = { let n = n.clone(); Callback::from(move |v| n.set(v)) };
     let set_m = { let m = m.clone(); Callback::from(move |v| m.set(v)) };
     html! { <>
-        <header>
-            <div class="brand">
-                <a href="../" title="All libraries"><img class="logo" src="modern-xetal-logo.jpg" alt="X_eTaL" /></a>
-                <h1>{ "Processes" }</h1>
-            </div>
-            <p class="lede">{ "One answer, processes of different shapes (SICP 1.2): the factorial by a linear recursive process and by an iterative one, Fibonacci by tree recursion and by processes that do not repeat work. Every line and number here was computed by X_eTaL, running in your browser." }</p>
-        </header>
+        { header("Processes", "One answer, processes of different shapes (SICP 1.2): the factorial by a linear recursive process and by an iterative one, Fibonacci by tree recursion and by processes that do not repeat work. Every line and number here was computed by X_eTaL, running in your browser.") }
         <main>
             <div class="controls">
                 { slider("factorial of n", *n, 1, 20, set_n) }

@@ -1,0 +1,2 @@
+command = "../scripts/xt run a11-pattern-rebind.xtl"
+exit_code = 0

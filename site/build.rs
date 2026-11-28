@@ -31,4 +31,5 @@ fn main() {
     println!("cargo:rerun-if-changed=../XETAL_COMMIT");
     println!("cargo:rerun-if-changed=../LIBRARIES_COMMIT");
     println!("cargo:rerun-if-changed=../.git/HEAD");
+    println!("cargo:rerun-if-changed=../.git/logs/HEAD");
 }

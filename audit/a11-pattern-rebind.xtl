@@ -1,0 +1,8 @@
+#!/usr/bin/env xetal
+# A11: a bug (ask X3). Binding a name twice is error[rebind] (x := 5,
+# then x := 6), but a tuple pattern binds an already bound name again
+# without a word: here a becomes 3. Pinned as it behaves at the pin;
+# when X_eTaL refuses it, this baseline changes to the error.
+a := 1
+(a, c) := (3, 4)
+a
