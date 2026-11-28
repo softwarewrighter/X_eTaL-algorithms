@@ -1,0 +1,1 @@
+Scaffolded the repository after X_eTaL-demos/-libraries/-FBP: CLAUDE.md (briefing + policy), README (copyright, license), CHANGES.md, justfile, scripts, pins (X_eTaL bee71d5, X_eTaL-libraries c7e812e), docs/plan.md (A1-A12, catalog mapped to 6 sagas, Saga 1 of 10 steps), asks files (X_eTaL none yet; data-structures DS0-DS3), saga algorithms-foundations. Gate ok.
