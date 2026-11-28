@@ -1,0 +1,12 @@
+#!/usr/bin/env xetal
+# A8: the X_eTaL-libraries functions this repository uses as oracles
+# (plan "What X_eTaL-libraries already has"), at LIBRARIES_COMMIT.
+"nu:" u_se< "Numbers"
+"cb:" u_se< "Combinatorics"
+"se:" u_se< "Search"
+"li:" u_se< "Lists"
+48 nu:g_cd 18
+nu:f_ib 10
+cb:f_actorial 10
+2 se:k_th 5 3 9 1
+1 3 5 7 9 li:b_search 7

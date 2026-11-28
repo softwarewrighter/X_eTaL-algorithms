@@ -1,0 +1,2 @@
+command = "../scripts/xt type a9-macro.xtlm"
+exit_code = 0

@@ -1,0 +1,11 @@
+## Probe: a library taking functions as arguments (audit A5).
+## Names with l: are exported.
+
+## The fixed point of f from a guess g, to 1e-10.
+l:f_ix := { f_ g -> n := f_ g; 1e-10 > a_bs n - g ? n; 'f_ l:f_ix n }
+
+## f applied twice to x.
+l:t_wice := { f_ x -> f_ f_ x }
+
+## f applied to every item of v, by recursion, as a textbook map.
+l:m_ap := { f_ v -> 0 = t_ally v ? v; (f_ 1 t_ake v) c_at 'f_ l:m_ap 1 d_rop v }

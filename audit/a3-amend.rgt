@@ -1,0 +1,2 @@
+command = "../scripts/xt run a3-amend.xtl"
+exit_code = 0

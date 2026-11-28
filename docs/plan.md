@@ -296,17 +296,16 @@ a push.
 
 ## Open questions
 
-- **Q1. How expensive is an `a_mend` loop?** The textbook sorts write
-  one item per step; if every `a_mend` copies the array, a textbook
-  sort is O(n) per write and the comparison with the array forms must
-  say so (A7). The audit measures it.
-- **Q2. Can a library take a function argument cleanly?** FixedPoint
-  and the skeletons need `f fx:f_ixedPoint guess` or similar; the
-  audit checks quoted and boxed functions across a library boundary
-  and their inferred types.
-- **Q3. Tail calls.** Whether a self-call in tail position runs in
-  constant stack decides how the iterative processes are described
-  (A5, A7).
+- **Q1. How expensive is an `a_mend` loop?** Answered by the audit
+  (A3): every write copies the array, so a textbook sort pays O(n) per
+  write; the pages state it, the counts carry the textbook complexity,
+  and ask X1 asks for an in-place update.
+- **Q2. Can a library take a function argument cleanly?** Yes (audit
+  A5): `{ f_ g -> ... }` with a quoted function from the caller, types
+  inferred. FixedPoint and the skeletons are plain functions.
+- **Q3. Tail calls.** Not constant stack (audit A2; ask X2): an
+  iterative process is iterative in state, not space, and the
+  Processes page says so; `p_ower` is the bounded-space counted loop.
 - **Q4. Trace size.** A trace of every state of a 1000-item sort is a
   million numbers; traced variants are for teaching sizes, and the
   page (Saga 5) will need a bound. Decided when the explorer is built.

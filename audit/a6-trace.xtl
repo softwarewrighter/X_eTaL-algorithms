@@ -1,0 +1,37 @@
+#!/usr/bin/env xetal
+# A6: a trace as a value (plan A4): every state a bubble sort passes
+# through, a row each, with its comparison and swap counts, returned
+# beside the result as a tuple; no printing, no ! variable.
+## u:o_rder (v, i): v with items i and i+1 in order.
+u:o_rder := { (v, i) ->
+  a := i s_elect v; b := (i + 1) s_elect v
+  a > b ? v a_mend (i c_at i + 1, b c_at a)
+  v
+}
+## u:s_tep (v, i, frames, cmp, swp): compare items i and i+1, swap if
+## out of order, record the state.
+u:s_tep := { (v, i, frames, cmp, swp) ->
+  a := i s_elect v; b := (i + 1) s_elect v
+  w := u:o_rder (v, i)
+  (w, i, frames c_at (1 c_at t_ally w) r_eshape w, cmp + 1, swp + a > b)
+}
+## u:p_ass st: one pass, i from 1 to n-1, by recursion.
+u:p_ass := { (v, i, frames, cmp, swp) ->
+  i >= t_ally v ? (v, i, frames, cmp, swp)
+  (w, _, f2, c2, s2) := u:s_tep (v, i, frames, cmp, swp)
+  u:p_ass (w, i + 1, f2, c2, s2)
+}
+## u:b_ubble v: (sorted, frames, (comparisons, swaps)), n-1 passes.
+u:b_ubble := { v ->
+  st := (v, 1, (1 c_at t_ally v) r_eshape v, 0, 0)
+  (w, _, frames, cmp, swp) := ((t_ally v) - 1) '{ (v, i, f, c, s) -> u:p_ass (v, 1, f, c, s) } p_ower st
+  (w, frames, cmp c_at swp)
+}
+(sorted, frames, counts) := u:b_ubble 4 3 2 1
+sorted
+counts
+s_hape frames
+frames
+# Rows of different lengths (the levels of a recursion) are boxes,
+# laid out as a matrix by m_ix, padded with 0:
+m_ix (e_nclose 1 2 3) c_at (e_nclose 4 5) c_at e_nclose 6

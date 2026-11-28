@@ -1,0 +1,3 @@
+l:f_ix : (Float -> Float) -> Float -> Float
+l:t_wice : Any a => (a -> a) -> a -> a
+l:m_ap : (a -> a) -> a -> a

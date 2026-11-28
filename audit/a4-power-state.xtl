@@ -1,0 +1,14 @@
+#!/usr/bin/env xetal
+# A4: p_ower over a tuple state is a counted loop: the iterative
+# process of SICP 1.2 as a state transition applied n times. A loop
+# that stops on a condition is guarded recursion (A1).
+## u:s_tep (a, b): one Fibonacci step, (F(k), F(k+1)) to (F(k+1), F(k+2)).
+u:s_tep := { (a, b) -> (b, a + b) }
+(f, _) := 10 'u:s_tep p_ower (0, 1)
+f
+## u:f_act (n, acc): the factorial's state, counter and product.
+u:f_act := { (n, acc) -> (n - 1, acc * n) }
+5 'u:f_act p_ower (5, 1)
+## u:g_cd: Euclid, a loop until the remainder is 0.
+u:g_cd := { a b -> b = 0 ? a; b u:g_cd b m_od a }
+48 u:g_cd 18

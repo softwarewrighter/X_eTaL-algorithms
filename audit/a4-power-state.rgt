@@ -1,0 +1,2 @@
+command = "../scripts/xt run a4-power-state.xtl"
+exit_code = 0

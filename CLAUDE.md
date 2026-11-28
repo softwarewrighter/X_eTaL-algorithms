@@ -377,8 +377,8 @@ Read before working:
 - `docs/xetal-asks.md` -- what this repository needs from X_eTaL
 - `docs/xetal-data-structures-asks.md` -- what it needs from
   `../X_eTaL-data-structures`
-- `docs/audit.md` (once written) -- what the known-good X_eTaL can do
-  for algorithms
+- `docs/audit.md` -- what the known-good X_eTaL can do for algorithms
+  (probes in `audit/`, pinned; asks X1, X2 came from it)
 - `docs/research.pdf` -- the archival design conversation, text AND
   diagrams, NOT normative
 - `../X_eTaL/docs/lang-choices.md`, `../X_eTaL/docs/reference.md` --

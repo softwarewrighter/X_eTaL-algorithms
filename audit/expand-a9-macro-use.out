@@ -1,0 +1,8 @@
+#!/usr/bin/env xetal
+# A9: a .xtlm macro from audit/a9-macro.xtlm, expanded when the program
+# is compiled (expand-a9-macro-use pins the expansion).
+"lb:" u_se< "a9-macro.xtlm"
+(src, val) := (("'+ s_\\ 3 1 4 1 5 9", '+ s_\ 3 1 4 1 5 9))
+src
+val
+

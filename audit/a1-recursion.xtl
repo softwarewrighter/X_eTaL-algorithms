@@ -1,0 +1,10 @@
+#!/usr/bin/env xetal
+# A1: how deep recursion may go, the loop of every textbook algorithm
+# here (there is no while). A self-call in tail position with an
+# accumulator runs a million deep; a self-call whose result is still
+# to be added to (a linear recursive process, SICP 1.2) runs half a
+# million deep. Both limits are near a million frames: see A2.
+u:c_ount := { n acc -> n = 0 ? acc; (n - 1) u:c_ount acc + 1 }
+1000000 u:c_ount 0
+u:s_um := { n -> n = 0 ? 0; n + u:s_um n - 1 }
+u:s_um 500000

@@ -53,6 +53,14 @@ test-lib name:
 bless name:
     XETAL_BLESS=1 scripts/test-libs.sh "$1"
 
+# The capability audit's probes (audit/, docs/audit.md), pinned by reg-rs
+test-audit:
+    scripts/test-audit.sh
+
+# Reproduce the audit's timings: a_mend writes against a plain loop, recursion depth limits (minutes; not in the gate)
+audit-timing *sizes:
+    scripts/audit-timing.sh "$@"
+
 # American spellings only: every tracked file we own, British forms flagged
 spelling:
     @scripts/check-spelling.py

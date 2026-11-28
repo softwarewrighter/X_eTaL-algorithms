@@ -1,0 +1,13 @@
+## A9: a macro reading its argument's source text, the case a function
+## cannot do (plan A8): a computation labeled with its own source, for
+## a trace or a page's caption.
+## Names with m: are macros; those under h: are private to this file.
+
+"t:" u_se< "Strings"
+
+## The text as the inside of a string literal: \ and " escaped.
+h:e_scape := { t -> "\"" "\\\"" t:r_eplace "\\" "\\\\" t:r_eplace t }
+
+## "expr" a9:l_abeled< @: the tuple (source text, value of expr).
+## takes: code @
+m:l_abeled< := { t @ -> "(\"" c_at (h:e_scape t) c_at "\", " c_at t c_at ")" }

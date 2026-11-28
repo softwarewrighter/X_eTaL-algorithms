@@ -1,0 +1,2 @@
+command = "../scripts/xt run a7-seeded-properties.xtl"
+exit_code = 0

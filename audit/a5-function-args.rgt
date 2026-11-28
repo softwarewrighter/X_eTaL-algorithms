@@ -1,0 +1,2 @@
+command = "../scripts/xt run a5-function-args.xtl"
+exit_code = 0

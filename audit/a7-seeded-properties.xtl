@@ -1,0 +1,13 @@
+#!/usr/bin/env xetal
+# A7: property tests on random inputs that repeat: r_oll! under the
+# seed the tests run with (scripts/xt run passes --seed 1), checked
+# with X_eTaL-libraries' Check. The properties of a sort: its output is
+# ordered and is a permutation of its input.
+"ch:" u_se< "Check"
+v := (r_oll! 20 r_eshape 100) - 50
+v
+s := s_ort v
+ordered := ch:t_rue '& r_/ 2 '<= n_wise s
+perm := (g_rade v) ch:i_s g_rade g_rade g_rade v
+counts := ('{ x -> '+ r_/ x = v } e_ach u_nique v) ch:i_s '{ x -> '+ r_/ x = s } e_ach u_nique v
+ch:r_eport ("ordered" ch:t_est ordered) ch:a_nd ("same items" ch:t_est counts) ch:a_nd "grade law" ch:t_est perm

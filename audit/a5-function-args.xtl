@@ -1,0 +1,11 @@
+#!/usr/bin/env xetal
+# A5: a library function takes a function argument (a quoted built-in,
+# a quoted user function or a quoted lambda), and xetal infers its
+# type (a5-types: l:f_ix is Float -> Float, l:t_wice any type).
+"pr:" u_se< "lib/Probe.xtl"
+'c_os pr:f_ix 1.0
+## u:a_vg x: Newton's step for the square root of 2.
+u:a_vg := { x -> 0.5 * x + 2 / x }
+'u:a_vg pr:f_ix 1.0
+'{ _r * 2 } pr:t_wice 3
+'n_eg pr:m_ap 1 2 3

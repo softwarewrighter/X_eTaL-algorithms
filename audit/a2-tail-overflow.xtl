@@ -1,0 +1,8 @@
+#!/usr/bin/env xetal
+# A2: a self-call in tail position is not run in constant stack: two
+# million tail calls overflow, where an iterative process would need
+# one frame. So an "iterative" process here is iterative in its state
+# (SICP 1.2) but not in its space, and the library pages say so
+# (plan A7, ask X2).
+u:c_ount := { n acc -> n = 0 ? acc; (n - 1) u:c_ount acc + 1 }
+2000000 u:c_ount 0

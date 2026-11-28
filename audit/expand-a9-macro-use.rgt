@@ -1,0 +1,2 @@
+command = "../scripts/xt expand a9-macro-use.xtl"
+exit_code = 0

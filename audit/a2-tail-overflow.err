@@ -1,0 +1,5 @@
+error[stack-overflow]: recursion is too deep
+ --> a2-tail-overflow.xtl:7:28
+  |
+7 | u:c_ount := { n acc -> n = 0 ? acc; (n - 1) u:c_ount acc + 1 }
+  |                            ^
