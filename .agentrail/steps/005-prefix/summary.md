@@ -1,0 +1,1 @@
+Prefix library (px:): scans written out, differences, prefix table range sums and difference-array range updates, Hillis-Steele and Blelloch traced (result, states, counts); 7 laws on seeded random vectors vs built-in scan and count formulas. Site: one app, page by URL; Prefix page with user input; per-page browser checks. Ask X3 (tuple pattern rebind bug) with audit probe A11.

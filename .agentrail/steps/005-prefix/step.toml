@@ -1,8 +1,9 @@
 number = 5
 slug = "prefix"
-status = "in-progress"
+status = "completed"
 description = "Library Prefix (alias px:): inclusive and exclusive scans, suffix scans, pref..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:05:07"
-commits = []
+completed_at = "2026-11-28T14:02:01"
+commits = ["758ad1f4f81c633a779f14d028adef4e7d72e38d"]
