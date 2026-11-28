@@ -1,4 +1,13 @@
-# X_eTaL-algorithms
+# X_eTaL algorithms
+
+<img src="images/modern-xetal-logo.jpg" alt="X_eTaL" width="130">
+
+<p align="center">
+  <b>The live algorithm explorer</b>
+  -- coming soon at
+  <a href="https://softwarewrighter.github.io/X_eTaL-algorithms/">softwarewrighter.github.io/X_eTaL-algorithms</a>
+  (WebAssembly, in your browser; not published yet)
+</p>
 
 Algorithms in [X_eTaL](https://github.com/softwarewrighter/X_eTaL),
 the eXperimental Extensible Typed Array Language: the classic
@@ -17,6 +26,34 @@ and a permutation of its input; differences undo a prefix sum) and
 against the other implementations, and a traced variant returns every
 state it passed through and what it counted (comparisons, swaps,
 probes), so its execution can be replayed and drawn.
+
+## Start here
+
+**X_eTaL** asks what an APL-family array language would look like if
+it were designed today: whole-array programming and terse composition
+as in APL, J and BQN, but with inferred static types and typed
+functional composition from Haskell, explicit, checked interfaces in
+the spirit of Rust, and plain ASCII source (`'+ r_/ v`) drawn as
+readable typography.
+
+Algorithms are a good test of that: the way they are usually taught
+is a loop over one item at a time, and an array language invites a
+different way of thinking. A running total is a scan (`'+ s_\ v`), a
+search is a mask or a count (`'+ r_/ v < x` is where `x` would go in a
+sorted `v`), a breadth-first search is a frontier vector multiplied by
+an adjacency matrix. This repository shows both ways for each
+algorithm and says when the array way is simpler, faster, or merely
+shorter.
+
+**The ecosystem**, one question per repository:
+
+| Repository | What it holds | Live |
+| ---------- | ------------- | ---- |
+| [X_eTaL](https://github.com/softwarewrighter/X_eTaL) | the language: interpreter, REPL, editor, notebook, browser playground | [playground](https://softwarewrighter.github.io/X_eTaL/) |
+| [X_eTaL-demos](https://github.com/softwarewrighter/X_eTaL-demos) | visual array and scientific programs | [catalog](https://softwarewrighter.github.io/X_eTaL-demos/) |
+| [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries) | reusable `.xtl` libraries and `.xtlm` macro libraries | [libraries](https://softwarewrighter.github.io/X_eTaL-libraries/) |
+| [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) | reusable data structures: queues, heaps, trees, graphs | not yet |
+| [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms) (here) | algorithms: several implementations each, their laws, their traces | coming soon |
 
 ## Libraries
 
@@ -44,13 +81,6 @@ first library, and grows with each library after it.
 
 ## How this fits
 
-| Repository | What |
-| ---------- | ---- |
-| [X_eTaL](https://github.com/softwarewrighter/X_eTaL) | the language: core, macros, types |
-| [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries) | reusable X_eTaL libraries (this repository uses its Check, Numbers, Search, Lists and Graphs) |
-| [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) | reusable data structures: queues, heaps, trees, graphs |
-| **X_eTaL-algorithms** | **algorithms: several implementations each, their laws, their traces** |
-
 Dependencies point one way: X_eTaL-algorithms may depend on
 X_eTaL-data-structures, never the other way, and both depend on
 X_eTaL and X_eTaL-libraries.
@@ -61,6 +91,7 @@ X_eTaL and X_eTaL-libraries.
 | ---- | ---- |
 | `libs/<Name>/` | one library each: `src/` (the `.xtl`), `tests/` (reg-rs baselines), `docs/README.md` (its reference), `demos/` |
 | `docs/` | the plan, the asks, the archival research (`research.pdf`) |
+| `images/` | the logo and favicon |
 | `scripts/` | the tasks behind `just` |
 | `templates/Library/` | the skeleton `just new-lib` copies |
 
@@ -82,6 +113,44 @@ just gate            # the pre-commit gate: tests, spelling, markdown
 Needs: Rust (cargo), [just](https://github.com/casey/just),
 [uv](https://github.com/astral-sh/uv), reg-rs and
 sw-markdown-checker.
+
+## Documentation
+
+- [`docs/plan.md`](docs/plan.md) -- architecture decisions, the
+  research's catalog mapped to sagas, the roadmap
+- [`docs/xetal-asks.md`](docs/xetal-asks.md) -- features and fixes
+  this repository needs from X_eTaL
+- [`docs/xetal-data-structures-asks.md`](docs/xetal-data-structures-asks.md)
+  -- what it needs from X_eTaL-data-structures
+- [`CHANGES.md`](CHANGES.md) -- every commit, newest first
+- `docs/research.pdf` -- the archival design conversation
+- [`CLAUDE.md`](CLAUDE.md) (also `AGENTS.md`) -- the agent workflow
+  (agentrail sagas) and rules
+
+## Development
+
+Development is tracked with agentrail sagas, as in X_eTaL: `agentrail
+status` shows the current step, `agentrail next` its instructions.
+Every step ends with the gate passing, docs updated, a commit to `main`
+and a push.
+
+## Related Projects
+
+- [X_eTaL](https://github.com/softwarewrighter/X_eTaL) -- the language
+  ([try it live](https://softwarewrighter.github.io/X_eTaL/))
+- [X_eTaL-demos](https://github.com/softwarewrighter/X_eTaL-demos) --
+  visual array programs ([live](https://softwarewrighter.github.io/X_eTaL-demos/))
+- [sw-mlpl](https://github.com/sw-ml-study/sw-mlpl) -- Software
+  Wrighter's Machine Learning Programming Language, a Rust array
+  language inspired by APL, APL2, J, and BQN.
+- [sw-apl](https://github.com/sw-vibe-coding/sw-apl) -- a clean-room
+  APL interpreter in Rust modeled on APL\360 and IBM 5100 APL.
+
+## Links
+
+- Blog: [Software Wrighter Lab](https://software-wrighter-lab.github.io/)
+- Discord: [Join the community](https://discord.com/invite/Ctzk5uHggZ)
+- YouTube: [Software Wrighter](https://www.youtube.com/@SoftwareWrighter)
 
 ## Copyright
 
