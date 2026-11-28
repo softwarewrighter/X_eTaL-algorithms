@@ -91,7 +91,7 @@ X_eTaL and X_eTaL-libraries.
 | Path | What |
 | ---- | ---- |
 | `libs/<Name>/` | one library each: `src/` (the `.xtl`), `tests/` (reg-rs baselines), `docs/README.md` (its reference), `demos/` |
-| `docs/` | the plan, the asks, the archival research (`research.pdf`) |
+| `docs/` | the plan, the asks, the audit, the archival research (`research.pdf`, `research2.pdf`) |
 | `images/` | the logo and favicon |
 | `scripts/` | the tasks behind `just` |
 | `templates/Library/` | the skeleton `just new-lib` copies |
@@ -137,7 +137,8 @@ sw-markdown-checker.
   -- what it needs from [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures), and the terms of
   that dependency
 - [`CHANGES.md`](CHANGES.md) -- every commit, newest first
-- `docs/research.pdf` -- the archival design conversation
+- `docs/research.pdf`, `docs/research2.pdf` -- the archival design
+  conversations (the plan; keeping X_eTaL to scalars, arrays and tuples)
 - [`CLAUDE.md`](CLAUDE.md) (also `AGENTS.md`) -- the agent workflow
   (agentrail sagas) and rules
 

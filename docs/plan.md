@@ -13,7 +13,8 @@ This document holds the architecture decisions, the roadmap (sagas and
 steps) and the open questions. User-facing docs (README, library
 pages) say what and how; saga and step talk lives only here.
 
-Sources: `docs/research.pdf` (archival, NOT normative: the design
+Sources: `docs/research2.pdf` ("Keeping X_eTaL Simple", archival:
+the review behind decision A13), `docs/research.pdf` (archival, NOT normative: the design
 conversation that proposed X_eTaL-data-structures and this repository,
 text and diagrams; the same file as
 `../X_eTaL-data-structures/docs/research.pdf`), *Structure and
@@ -44,7 +45,7 @@ it publishes libraries, this repository uses X_eTaL and
 X_eTaL-libraries alone, and what it will need from
 X_eTaL-data-structures is written down in
 `docs/xetal-data-structures-asks.md`. That file is also the formal
-contract for the dependency (C1-C9: direction, interfaces only,
+contract for the dependency (C1-C10: direction, interfaces only,
 concrete types, layout, the pin in `DATA_STRUCTURES_COMMIT` with a
 clone in `work/`, its `libs/*/src` on `XETAL_PATH` after this
 repository's own and before X_eTaL-libraries', X_eTaL compatibility,
@@ -160,6 +161,21 @@ Numbered A1-A12 so commits and asks can cite them.
   repository's port 8492; each later library adds its page. Saga 5
   grows this shell into the full explorer.
 
+- **A13. X_eTaL stays scalars, arrays and tuples.** Decided with the
+  user 2026-11-28 (`docs/research2.pdf`): no recursive types, records,
+  structs, sum types or nominal tags are asked of X_eTaL; linked
+  structures are index-based (parallel arrays in a tuple, 0 for none),
+  keyed items are a tuple of key and item vectors, choices are Int
+  codes, and invariants are `v_alid?` functions and property tests.
+  Recursive algorithms take arrays and node indices; they do not need
+  recursive types. Asks to X_eTaL are for runtime improvements and
+  bugs only (`docs/xetal-asks.md`: X1, in-place update of unshared
+  arrays, consolidated with X_eTaL-data-structures' DS3; X2,
+  constant-stack tail calls). Pages state an algorithm's operation
+  counts (its complexity) apart from its measured cost under array
+  copying, so the gain shows when X1 lands without the algorithm
+  changing.
+
 ## The research's catalog, mapped to sagas
 
 The research lists 30 modules (section 4.1) and the SICP additions
@@ -244,7 +260,7 @@ traces and comparisons.
 8. **elementary-sorts.** Library `Sorting`: bubble (with early exit),
    selection, insertion and Shell sort written out, each with a traced
    variant (frames and comparison and swap counts); properties
-   (`so:s_orted?`, `so:p_ermutation?`, stability on keyed records);
+   (`so:s_orted?`, `so:p_ermutation?`, stability on keyed items (a tuple of key and item vectors, A13));
    counts checked against their formulas on reversed and sorted inputs;
    agreement with `s_ort`; demo with bar frames.
 9. **advanced-sorts.** `Sorting` continued: merge sort (top-down
@@ -271,7 +287,11 @@ a push.
   table as the visual (research's first-five list), LCS, LIS, knapsack,
   coin change; naive search, KMP, Z, Rabin-Karp, Boyer-Moore; the DP
   table as a value a grid heat map replays.
-- **Saga 3: graphs and greedy.** BFS twice (queue versus the
+- **Saga 3: trees, graphs and greedy.** Tree algorithms (traversals,
+  height, diameter, LCA) on a binary tree in parallel arrays (A13), each
+  four ways on one tree: recursive DFS by node index, iterative DFS
+  with X_eTaL-data-structures' Stack, frontier BFS by array selection,
+  matrix reachability (research2, section 10). BFS twice (queue versus the
   research's frontier vector `f' = (A . f) and not v`), DFS, components,
   cycles, topological order, Dijkstra, Bellman-Ford, Floyd-Warshall,
   A*, Prim and Kruskal, interval scheduling, Huffman. Uses
@@ -309,7 +329,7 @@ a push.
 - **Q4. Trace size.** A trace of every state of a 1000-item sort is a
   million numbers; traced variants are for teaching sizes, and the
   page (Saga 5) will need a bound. Decided when the explorer is built.
-- **Q5. X_eTaL-data-structures' shape.** Whether it publishes
-  libraries in the same `libs/<Name>/src` layout, so the pin is the
-  same mechanism (ask DS0; the dependency's terms are contract C1-C9
-  in `docs/xetal-data-structures-asks.md`).
+- **Q5. X_eTaL-data-structures' shape.** Answered: it publishes in
+  the `libs/<Name>/src` layout at the same X_eTaL pin and accepts the
+  contract (C1-C10), so the pin is the same mechanism; first pinned by
+  Windows (Saga 1 step 10).

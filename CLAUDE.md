@@ -381,6 +381,8 @@ Read before working:
   (probes in `audit/`, pinned; asks X1, X2 came from it)
 - `docs/research.pdf` -- the archival design conversation, text AND
   diagrams, NOT normative
+- `docs/research2.pdf` -- "Keeping X_eTaL Simple", the review behind
+  plan A13 (scalars, arrays and tuples only), archival
 - `../X_eTaL/docs/lang-choices.md`, `../X_eTaL/docs/reference.md` --
   the language (read the era of XETAL_COMMIT, `work/xetal/`, not newer)
 
@@ -390,7 +392,7 @@ Read before working:
    X_eTaL-data-structures (through a pinned commit, once it publishes
    libraries), X_eTaL-libraries and X_eTaL; none of them depends on
    this one, and there is no cycle. The terms of the dependency on
-   X_eTaL-data-structures are contract C1-C9 in
+   X_eTaL-data-structures are contract C1-C10 in
    `docs/xetal-data-structures-asks.md`: use its structures only
    through their exported functions, never their representation; a
    local stand-in only as private `h:` helpers named in the ask,
@@ -441,7 +443,11 @@ Read before working:
    never mid-step, in its own commit with every baseline re-run.
    X_eTaL-data-structures, once used, is pinned the same way
    (`DATA_STRUCTURES_COMMIT`).
-9. Missing X_eTaL features and X_eTaL bugs go in `docs/xetal-asks.md`
+9. X_eTaL stays scalars, arrays and tuples (plan A13, decided with the
+   user 2026-11-28): never ask X_eTaL for recursive types, records,
+   structs, sum types or new kinds of data; write linked structures
+   with index arrays and keyed items as tuples of vectors. Missing
+   X_eTaL runtime improvements and X_eTaL bugs go in `docs/xetal-asks.md`
    (status, kind, libraries, why, minimal repro, workaround); what is
    needed from X_eTaL-data-structures goes in
    `docs/xetal-data-structures-asks.md`. Do not fix either repository

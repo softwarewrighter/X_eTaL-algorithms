@@ -15,7 +15,7 @@ on its library page.
 
 ## The contract
 
-C1-C9 can be cited from commits, library pages and the plan.
+C1-C10 can be cited from commits, library pages and the plan.
 
 - **C1. Direction.** X_eTaL-algorithms may depend on
   X_eTaL-data-structures. X_eTaL-data-structures never depends on
@@ -69,6 +69,14 @@ C1-C9 can be cited from commits, library pages and the plan.
   library's page. When the ask lands in the pinned commit the stand-in
   is deleted in the same commit that switches to the import, and the
   tests must pass unchanged (the laws below are what both satisfy).
+- **C10. Scalars, arrays and tuples only.** Every ask here is for a
+  structure built from what X_eTaL's core has (`docs/xetal-asks.md`,
+  the policy decided with the user 2026-11-28 from
+  `docs/research2.pdf`): index-based representations (parallel arrays
+  of values and links, 0 for none, in a tuple), flat vectors (heaps,
+  Fenwick and segment trees), CSR arrays (graphs). No ask needs, or
+  waits for, recursive types, records or sum types in X_eTaL; a SICP
+  cons list, if one is wanted, is the indexed form.
 - **C9. Changes and breakage.** A change to an export's type or laws
   in X_eTaL-data-structures is a breaking change for this repository;
   it should be noted in that repository's `CHANGES.md`. This
@@ -77,20 +85,33 @@ C1-C9 can be cited from commits, library pages and the plan.
 
 ## Status
 
-At the time of writing (2026-11-28) X_eTaL-data-structures holds its
-first commit and the research only (`docs/research.pdf`, the same
-conversation this repository's plan comes from), so every ask is
-open and nothing is pinned: `DATA_STRUCTURES_COMMIT` does not exist
-yet.
+As of 2026-11-28 X_eTaL-data-structures has published libraries
+(Stack, Queue, Deque, Ring) at X_eTaL bee71d5, the same pin as here,
+and answers this file in its `docs/X_eTaL-algorithms-asks.md`, where
+these asks are written `alg DS0` ... `alg DS5` (its own asks of
+X_eTaL are its DS1-DS3). It accepts the contract as written. Nothing
+is pinned here yet: `DATA_STRUCTURES_COMMIT` is added by the first
+step that imports one of its libraries (Windows, Saga 1 step 10, for
+the Deque), per C5.
 
 | # | Status | Ask | Needed by | Workaround |
 | - | ------ | --- | --------- | ---------- |
-| DS0 | open | Published, pinnable libraries (C4), pushed | before any import; first needed by Saga 3 | none needed yet |
-| DS1 | open | Queue, deque and stack of Ints | Windows (Saga 1 step 10, the monotonic deque of the sliding-window maximum); Saga 3 (queue BFS, iterative DFS); Saga 4 (backtracking) | step 10: an `h:` deque stand-in inside Windows (C8) |
-| DS2 | open | Binary heap / priority queue of (Float priority, Int item) | Saga 3 (Dijkstra, Prim, A*, Huffman, interval scheduling); Sorting heapsort (Saga 1 step 9) is unaffected | heapsort keeps its own indexed heap vector: a sort that owns its heap is the textbook form, not a stand-in |
-| DS3 | open | Union-find (disjoint sets) | Saga 3 (Kruskal, components by union) | Saga 3 waits or uses an `h:` stand-in (C8) |
-| DS4 | open | Graph representations and conversions | Saga 3 (every graph algorithm) | X_eTaL-libraries' Graphs for the adjacency-matrix form; the rest waits |
-| DS5 | open | The shared trace shape and visualizer components | Saga 5 (the explorer); the first page (Saga 1 step 4) | this repository's traces are plain tuples (plan A4) and step 4's page draws them with its own components, to be replaced when DS5 lands |
+| DS0 | landed there (not yet pinned here) | Published, pinnable libraries (C4), pushed | before any import | none needed |
+| DS1 | available there: Stack, Queue, Deque (and Ring) | Queue, deque and stack of Ints | Windows (Saga 1 step 10, the monotonic deque); Saga 3 (queue BFS, iterative DFS); Saga 4 (backtracking) | none: step 10 pins and imports Deque. Note its conventions differ from the sketch below, as C2 allows: the item comes first (`x qu:p_ush q`), an empty one takes a sample (`qu:e_mpty 0`), empty pops stop with `error[empty-queue]`; costs O(n) a push until X_eTaL's in-place update (X1 here, DS3 there) lands |
+| DS2 | planned there (its saga 1 step 5, Heap) | Binary heap / priority queue of (Float priority, Int item) | Saga 3 (Dijkstra, Prim, A*, Huffman, interval scheduling); Sorting heapsort (Saga 1 step 9) is unaffected | heapsort keeps its own indexed heap vector: a sort that owns its heap is the textbook form, not a stand-in |
+| DS3 | planned there (step 6, UnionFind) | Union-find (disjoint sets) | Saga 3 (Kruskal, components by union) | Saga 3 waits or uses an `h:` stand-in (C8) |
+| DS4 | planned there (step 7, GraphCSR) | Graph representations and conversions | Saga 3 (every graph algorithm) | X_eTaL-libraries' Graphs for the adjacency-matrix form; the rest waits |
+| DS5 | accepted there: the shape `(result, states, counts)` as proposed; its reading and drawing crates are to be split out for use by path | The shared trace shape and visualizer components | the explorer; the Processes page (Saga 1 step 4) draws with its own components | this site's own components until the shared crate exists; Processes' traces already use the agreed shape where they are traces |
+
+A further need, from research2 (section 9) and kept within C10: a
+**binary tree in parallel arrays** (`values, left, right`, 0 for no
+child, with a root index and `v_alid?`), the representation Saga 3's
+tree algorithms (traversals, height, diameter, LCA) take, so a
+recursive DFS by node index, an iterative DFS with Stack, a frontier
+BFS by array selection and matrix reachability can run on the same
+tree (research2, section 10). It is to be filed as DS6 when Saga 3 is
+planned, if X_eTaL-data-structures' BinaryTree does not already
+provide it.
 
 ## The asks in detail
 
