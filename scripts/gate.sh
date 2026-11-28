@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # The pre-commit gate: the known-good X_eTaL and X_eTaL-libraries,
 # every library's tests (scripts/test-libs.sh, reg-rs), the audit's
-# probes (scripts/test-audit.sh), every macro
+# probes (scripts/test-audit.sh), the site (its model's tests, the pages
+# built, each page checked in headless Chrome), every macro
 # library type-checked, American spellings, then ASCII-only markdown
 # for the docs we own.
 #   scripts/gate.sh
@@ -24,6 +25,10 @@ for l in libs/*/src/*.xtl; do
   [ -z "$out" ] || { echo "$out"; echo "FAIL: lint $l"; exit 1; }
 done
 echo "ok: lint"
+(cd site && cargo test -q >/dev/null 2>&1) || { (cd site && cargo test -q); echo "FAIL: site tests"; exit 1; }
+echo "ok: site tests"
+"$root/scripts/build-pages.sh" >/dev/null
+"$root/scripts/browser-check.sh" processes
 "$root/scripts/check-spelling.py" --self-test
 "$root/scripts/check-spelling.py"
 md=(README.md CHANGES.md)

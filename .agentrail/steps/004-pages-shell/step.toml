@@ -1,6 +1,6 @@
 number = 4
 slug = "pages-shell"
-status = "pending"
+status = "in-progress"
 description = "The first live page (user's choice 2026-11-28: a live GitHub Pages demo right..."
 role = "production"
 context_files = []

@@ -214,7 +214,7 @@ traces and comparisons.
    recursive process, the state table of the iterative one, the call
    tree's counts); laws (all agree; agree with Numbers' `f_ib` and
    Combinatorics' `f_actorial`); demo: the processes side by side.
-4. **pages-shell.** The first live page: a Rust/Yew/WASM app
+4. **pages-shell.** (Done.) The first live page: a Rust/Yew/WASM app
    (after X_eTaL-demos' `shared/microscope` and its pages scripts)
    running the pinned X_eTaL and the Processes library in the
    browser, no server: choose n, see each process's result and its

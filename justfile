@@ -61,6 +61,30 @@ test-audit:
 audit-timing *sizes:
     scripts/audit-timing.sh "$@"
 
+# Build the live site into pages/ (not tracked): the catalog and each library's page (Yew on WebAssembly, the pinned X_eTaL)
+pages:
+    scripts/build-pages.sh
+
+# The site's model tests, natively (the page's program run by the pinned xetal-play)
+test-site:
+    cd site && cargo test -q
+
+# Serve a page's app locally, rebuilt on change: http://127.0.0.1:8492/ (8492 is this repo's port)
+serve port="8492":
+    cd site && trunk serve --release --port {{port}} --address 127.0.0.1
+
+# Load a built page (default processes) in headless Chrome and check it shows X_eTaL's results
+browser-check page="processes":
+    scripts/browser-check.sh "$1"
+
+# Publish the site: build pages/ from this commit and make it the gh-pages branch's only commit (needs a clean work tree)
+publish:
+    scripts/publish-pages.sh
+
+# Check the published site in headless Chrome: every page runs X_eTaL (after just publish)
+check-live *pages:
+    scripts/check-live.sh "$@"
+
 # American spellings only: every tracked file we own, British forms flagged
 spelling:
     @scripts/check-spelling.py

@@ -3,10 +3,8 @@
 <img src="images/modern-xetal-logo.jpg" alt="X_eTaL" width="130">
 
 <p align="center">
-  <b>The live algorithm explorer</b>
-  -- coming soon at
-  <a href="https://softwarewrighter.github.io/X_eTaL-algorithms/">softwarewrighter.github.io/X_eTaL-algorithms</a>
-  (WebAssembly, in your browser; not published yet)
+  <b><a href="https://softwarewrighter.github.io/X_eTaL-algorithms/">The live algorithm explorer</a></b>
+  -- every library's page running X_eTaL in your browser (WebAssembly)
 </p>
 
 Algorithms in [X_eTaL](https://github.com/softwarewrighter/X_eTaL),
@@ -53,13 +51,13 @@ shorter.
 | [X_eTaL-demos](https://github.com/softwarewrighter/X_eTaL-demos) | visual array and scientific programs | [catalog](https://softwarewrighter.github.io/X_eTaL-demos/) |
 | [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries) | reusable `.xtl` libraries and `.xtlm` macro libraries | [libraries](https://softwarewrighter.github.io/X_eTaL-libraries/) |
 | [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) | reusable data structures: queues, heaps, trees, graphs | not yet |
-| [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms) (here) | algorithms: several implementations each, their laws, their traces | coming soon |
+| [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms) (here) | algorithms: several implementations each, their laws, their traces | [explorer](https://softwarewrighter.github.io/X_eTaL-algorithms/) |
 
 ## Libraries
 
 | Library | Alias | What |
 | ------- | ----- | ---- |
-| [Processes](libs/Processes/README.md) | `pc:` | factorial and Fibonacci as computational processes: linear recursive, iterative, by `p_ower`, as arrays, tree recursion, fast doubling; the recursive process's expansion, the iterative one's state table and the tree's call counts as data |
+| [Processes](libs/Processes/README.md) ([live](https://softwarewrighter.github.io/X_eTaL-algorithms/processes/)) | `pc:` | factorial and Fibonacci as computational processes: linear recursive, iterative, by `p_ower`, as arrays, tree recursion, fast doubling; the recursive process's expansion, the iterative one's state table and the tree's call counts as data |
 | Prefix (planned) | `px:` | prefix and suffix scans, differences, difference arrays, Hillis-Steele and Blelloch scans |
 | Bisect (planned) | `bi:` | linear and binary search, lower and upper bounds, exponential and interpolation search |
 | FixedPoint (planned) | `fx:` | fixed points, average damping, half-interval and Newton's methods |
@@ -69,20 +67,23 @@ shorter.
 ## Status
 
 Early: the first library, Processes, is done (its laws checked against
-X_eTaL-libraries' Combinatorics and Numbers); the live page and the
-next libraries follow in order.
+X_eTaL-libraries' Combinatorics and Numbers) and
+[live](https://softwarewrighter.github.io/X_eTaL-algorithms/processes/):
+choose n and see the recursive process's expansion, the iterative
+process's state table and the tree recursion's repeated work, every
+value computed by the pinned X_eTaL in the browser. The next libraries
+follow in order, each with its page.
 [`docs/plan.md`](docs/plan.md) has the architecture decisions and the
 roadmap; [`docs/xetal-asks.md`](docs/xetal-asks.md) is what this
 repository needs from X_eTaL, and
 [`docs/xetal-data-structures-asks.md`](docs/xetal-data-structures-asks.md)
-what it needs from X_eTaL-data-structures. A live page (Rust, Yew and WASM
-running X_eTaL in the browser, on GitHub Pages) comes right after the
-first library, and grows with each library after it.
+what it needs from [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures).
 
 ## How this fits
 
 Dependencies point one way: X_eTaL-algorithms may depend on
-X_eTaL-data-structures, never the other way, and both depend on
+[X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) (in a checkout beside this one,
+`../X_eTaL-data-structures`), never the other way, and both depend on
 X_eTaL and X_eTaL-libraries.
 
 ## Layout
@@ -94,6 +95,7 @@ X_eTaL and X_eTaL-libraries.
 | `images/` | the logo and favicon |
 | `scripts/` | the tasks behind `just` |
 | `templates/Library/` | the skeleton `just new-lib` copies |
+| `site/` | the live site: a Rust/Yew app on WebAssembly running the pinned X_eTaL and the libraries (`just pages` builds it into `pages/`, not tracked; `just publish` makes it the `gh-pages` branch) |
 
 ## Build and test
 
@@ -113,10 +115,15 @@ just                 # list the tasks
 just xetal           # get and build xetal at XETAL_COMMIT
 just eval "'+ s_\ 3 1 4 1 5 9"
 just test            # every library's reg-rs baselines
-just gate            # the pre-commit gate: tests, spelling, markdown
+just gate            # the pre-commit gate: tests, site, browser check, spelling, markdown
+just pages           # build the live site into pages/
+just serve           # one page's app at http://127.0.0.1:8492/ (this repository's port)
+just publish         # publish pages/ as the gh-pages branch
+just check-live      # the published pages, in headless Chrome
 ```
 
-Needs: Rust (cargo), [just](https://github.com/casey/just),
+Needs: Rust (cargo, the wasm32-unknown-unknown target),
+[trunk](https://trunkrs.dev), Google Chrome (the browser check), [just](https://github.com/casey/just),
 [uv](https://github.com/astral-sh/uv), reg-rs and
 sw-markdown-checker.
 
@@ -127,7 +134,8 @@ sw-markdown-checker.
 - [`docs/xetal-asks.md`](docs/xetal-asks.md) -- features and fixes
   this repository needs from X_eTaL
 - [`docs/xetal-data-structures-asks.md`](docs/xetal-data-structures-asks.md)
-  -- what it needs from X_eTaL-data-structures
+  -- what it needs from [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures), and the terms of
+  that dependency
 - [`CHANGES.md`](CHANGES.md) -- every commit, newest first
 - `docs/research.pdf` -- the archival design conversation
 - [`CLAUDE.md`](CLAUDE.md) (also `AGENTS.md`) -- the agent workflow
@@ -144,6 +152,9 @@ and a push.
 
 - [X_eTaL](https://github.com/softwarewrighter/X_eTaL) -- the language
   ([try it live](https://softwarewrighter.github.io/X_eTaL/))
+- [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures)
+  -- the sibling repository of reusable data structures (queues, heaps,
+  union-find, graphs) these algorithms will build on
 - [X_eTaL-demos](https://github.com/softwarewrighter/X_eTaL-demos) --
   visual array programs ([live](https://softwarewrighter.github.io/X_eTaL-demos/))
 - [sw-mlpl](https://github.com/sw-ml-study/sw-mlpl) -- Software

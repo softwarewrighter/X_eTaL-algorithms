@@ -486,7 +486,8 @@ Read before working:
    unexpected).
 4. A detailed commit to `main`, including `.agentrail/`.
 5. `agentrail complete`, commit the `.agentrail/` change it makes,
-   push.
+   push, and `just publish` when the step changed what the site shows
+   (then `just check-live`: every published page runs X_eTaL).
 6. Report: what was pushed, the next step(s), choices, blockers and
    questions.
 
@@ -505,6 +506,8 @@ just gate                 # pre-commit gate
 just eval "EXPR"          # evaluate with the known-good xetal and every library
 just new-lib Name al: "summary"   # start a library
 just test-lib Name        # one library's baselines
+just pages / serve        # build the site into pages/ / serve a page on 8492
+just publish              # pages/ as the gh-pages branch (then just check-live)
 agentrail status          # current saga state
 agentrail next            # current step + context
 agentrail plan            # the saga plan

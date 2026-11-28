@@ -1,0 +1,24 @@
+[package]
+name = "algorithms-site"
+description = "X_eTaL-algorithms in the browser: the libraries' X_eTaL run by the pinned xetal-play, their recorded processes drawn"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "algorithms-site"
+path = "src/main.rs"
+
+[dependencies]
+xetal-play = { path = "../work/xetal/components/web/crates/xetal-play" }
+xetal-store = { path = "../work/xetal/components/base/crates/xetal-store" }
+yew = { version = "0.21", features = ["csr"] }
+web-sys = { version = "0.3", features = ["HtmlInputElement"] }
+wasm-bindgen = "0.2"
+console_error_panic_hook = "0.1"
+
+[workspace]
