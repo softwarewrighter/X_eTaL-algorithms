@@ -1,0 +1,8 @@
+number = 1
+slug = "setup"
+status = "in-progress"
+description = "Scaffold the repository after ../X_eTaL-demos, ../X_eTaL-libraries and ../X_e..."
+role = "production"
+context_files = []
+created_at = "2026-11-28T08:05:07"
+commits = []

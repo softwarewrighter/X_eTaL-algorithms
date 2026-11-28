@@ -1,0 +1,300 @@
+# X_eTaL-algorithms -- plan
+
+Algorithms written in X_eTaL, the eXperimental Extensible Typed Array
+Language: the classic computer-science algorithms (searching,
+sorting, prefix operations, windows, dynamic programming, graphs,
+strings, number theory, geometry ...) taught three ways side by side,
+the textbook way, the functional way and the array way, each as an
+X_eTaL library other repositories can import, its behavior pinned by
+tests and its execution recorded as plain values a page can later
+replay.
+
+This document holds the architecture decisions, the roadmap (sagas and
+steps) and the open questions. User-facing docs (README, library
+pages) say what and how; saga and step talk lives only here.
+
+Sources: `docs/research.pdf` (archival, NOT normative: the design
+conversation that proposed X_eTaL-data-structures and this repository,
+text and diagrams; the same file as
+`../X_eTaL-data-structures/docs/research.pdf`), *Structure and
+Interpretation of Computer Programs* (Abelson and Sussman; SICP) for
+computational processes and abstraction, and the APL tradition for
+whole-array formulations. DSA Studio (AGPL-3.0), which prompted the
+research, is a reference for topic breadth only: nothing is copied
+from it, problem texts and solutions here are original, and this
+repository stays MIT.
+
+## Where this repository sits
+
+From the research's architecture diagram (p. 4) and integration
+diagram (p. 36): dependencies point down only.
+
+```
+X_eTaL-algorithms        algorithms, processes, traces, comparisons
+        |  (may depend on X_eTaL-data-structures; never the other way)
+X_eTaL-data-structures   reusable representations: queues, heaps, graphs ...
+        |
+X_eTaL-libraries         reusable general X_eTaL (Check, Numbers, Search, Graphs ...)
+        |
+X_eTaL                   the language: core, macros, types, runtime, WASM
+```
+
+X_eTaL-data-structures is empty today (its first commit only). Until
+it publishes libraries, this repository uses X_eTaL and
+X_eTaL-libraries alone, and what it will need from
+X_eTaL-data-structures is written down in
+`docs/xetal-data-structures-asks.md`. When a library there lands, it
+is pinned here as X_eTaL and X_eTaL-libraries are (a
+`DATA_STRUCTURES_COMMIT` file, a clone in `work/`, its `libs/*/src`
+on `XETAL_PATH` after this repository's own and before
+X_eTaL-libraries').
+
+## What X_eTaL-libraries already has
+
+Not to be duplicated here (the research's "reuse rather than
+reinvent"); used through the pin, often as the independent oracle a
+test compares against:
+
+| Library | Relevant exports |
+| ------- | ---------------- |
+| Numbers | `g_cd l_cm i_sqrt p_rimes p_rime? f_actors d_ivisors b_ase d_igits f_ib` |
+| Search | `p_osition m_erge t_opAt t_op k_th r_ank d_enseRank n_earest b_etween` |
+| Lists | `d_eltas w_indows m_ovingMean r_unValues r_unLengths c_hunks b_search ...` |
+| Sets, Grouping | set algebra, counts, mode; group-by and per-group aggregates |
+| Graphs | `a_djacency w_eighted u_ndirected r_each s_hortest l_evels c_omponents ...` |
+| Combinatorics | `f_actorial c_hoose c_ombinations p_ermutations s_ubsets p_owerset p_roduct` |
+| Bits, Strings, Matrix | popcount, Gray code; find, split, occurrences; matrix algebra |
+| Check | `i_s n_ear t_rue t_est a_nd r_eport ...`: the assertions every test here uses |
+
+What this repository adds is what those do not do: several
+implementations of one algorithm compared on the same inputs, the
+process each generates (its steps, its state, its counts), the laws
+the results obey, and the algorithms none of them has (sorts written
+out, scans written out, bisection with its probes, fixed points,
+windows, dynamic programming ...).
+
+## Decisions
+
+Numbered A1-A12 so commits and asks can cite them.
+
+- **A1. X_eTaL implements; everything else serves.** Every algorithm
+  is X_eTaL source. Rust, Yew and WASM (later, Saga 5) run, test,
+  instrument and draw it; a page never re-implements an algorithm,
+  it replays values X_eTaL computed (research section 16, "the UI
+  must visualize state produced by X_eTaL execution").
+- **A2. Libraries, laid out as in X_eTaL-libraries and X_eTaL-FBP.**
+  `libs/<Name>/` with `src/`, `tests/` (reg-rs), `docs/README.md`,
+  `demos/`, a short `README.md`. One library per algorithm family
+  (Sorting, not BubbleSort). Names never repeat a standard library's
+  or one of X_eTaL-libraries' (so no `Search`; bisection is
+  `Bisect`).
+- **A3. Several implementations per algorithm, where it teaches
+  something** (research 4.2 and the SICP addendum): the *textbook*
+  form (explicit state, guarded recursion standing in for the loop,
+  `a_mend` for the in-place write), the *functional* form (recursion
+  and immutable values, SICP style), the *array* form (whole-array
+  primitives: masks, scans, grades, tables), and the built-in it
+  should agree with (`s_ort`, `'+ s_\`, `i_ndexOf` ...). Not every
+  algorithm needs every form; a form that adds nothing is left out.
+  Sorting is never "call `s_ort`": the sorts are written out and
+  compared with it.
+- **A4. Execution is recorded as values.** A traced variant returns
+  its result together with its trace: the successive states (one row
+  per step, a matrix a bar chart or array view can replay) and its
+  counters (comparisons, swaps, probes, calls, steps), as a tuple. No
+  global mutation, no printing inside an algorithm. The trace protocol
+  of the research (8.2) is designed later from these values, not
+  before them, and shared with X_eTaL-data-structures (ask DS3).
+  Uninstrumented variants stay uninstrumented, so timing compares
+  like with like (research 7.3).
+- **A5. Processes, not only results** (SICP 1.2). Where the shape of
+  the computation is the lesson (recursive versus iterative versus
+  array reduction; tree recursion; Hillis-Steele versus Blelloch scan),
+  the library returns the process itself as data (the deferred
+  operations, the state table, the levels) so a test pins it and a
+  page can draw it.
+- **A6. Laws and properties are tests.** Each library's tests check
+  algebraic laws and properties, not just examples (research 10.2 and
+  13): a sort's output is ordered and a permutation of its input,
+  differences undo a prefix sum, a lower bound is the count of smaller
+  items, every implementation agrees with every other. Inputs for
+  property tests come from `r_oll!` under `--seed 1` (the tests run
+  seeded), so they are random and repeatable. Results are compared
+  with an independent oracle wherever one exists (a built-in or an
+  X_eTaL-libraries function): differential testing inside X_eTaL,
+  until Saga 5 adds Rust references and generated inputs.
+- **A7. No unverified claims.** No claim of tail-call optimization,
+  laziness, sharing, constant-time update or measured speed without a
+  probe that shows it (research 15, "Do not claim ..."). Complexity is
+  stated per implementation and checked by counts where it can be
+  (comparisons of bubble sort on a reversed input are n(n-1)/2).
+- **A8. Functions first, macros where they earn it.** Algorithm
+  skeletons (divide and conquer, fixed point, frontier, backtracking,
+  dynamic program, state machine) are tried as plain higher-order
+  functions first; a `.xtlm` macro only where a function cannot do it
+  (X_eTaL-libraries' rule: reading an argument's source, checking an
+  embedded notation at compile time, creating named definitions).
+  Saga 4 is where this is decided, with the research's macro families
+  as candidates, not commitments.
+- **A9. No dispatch, no dynamic types.** Representation choice is
+  explicit (a different function or library), never generic dispatch,
+  inheritance or type inspection (research 3.4 and the addendum).
+- **A10. Pins.** X_eTaL and X_eTaL-libraries only at the commits in
+  `XETAL_COMMIT` and `LIBRARIES_COMMIT`, cloned into `work/`, never
+  tracked, never edited; a pin moves at a saga start or when an ask
+  lands, in its own commit with every baseline re-run.
+- **A11. Asks, not fixes.** A missing X_eTaL feature or bug goes in
+  `docs/xetal-asks.md`; something needed from X_eTaL-data-structures
+  in `docs/xetal-data-structures-asks.md`. Workarounds are named in
+  the ask and on the library's page, never hidden.
+- **A12. Pages come after the libraries.** The research's M0 starts
+  with a Yew shell; here, as in X_eTaL-FBP, the libraries and their
+  recorded traces come first (the trace shape must exist before a
+  page can replay it), and the explorer site is Saga 5: Rust and Yew
+  on WASM running the pinned X_eTaL in the browser, published as the
+  `gh-pages` branch, served locally on this repository's port 8492.
+
+## The research's catalog, mapped to sagas
+
+The research lists 30 modules (section 4.1) and the SICP additions
+(addendum 4.2). They map onto sagas as follows; a module already
+covered by X_eTaL-libraries is used, not rewritten.
+
+| Research module | Where |
+| --------------- | ----- |
+| 01 Mathematics (factorial, Fibonacci, GCD, modular power) | Saga 1, Processes (the processes); GCD and Fibonacci values from Numbers |
+| 02 Number theory | Saga 6 (Numbers covers sieve, primality, factors) |
+| 03 Array operations; 05 Two pointers; 06 Sliding windows | Saga 1, Windows |
+| 04 Searching | Saga 1, Bisect |
+| 07 Prefix operations; 29 Parallel scan | Saga 1, Prefix |
+| 08 Elementary sorting; 09 Advanced; 10 Non-comparison; 11 Selection | Saga 1, Sorting |
+| 12 Divide and conquer; 13 Recursion; 14 Backtracking | Saga 4 |
+| 15 Greedy | Saga 3 (with priority queues from X_eTaL-data-structures) |
+| 16 Dynamic programming; 21 String algorithms | Saga 2 |
+| 17 Trees; 18-20 Graphs | Saga 3 |
+| 22 Bit manipulation; 23 Matrix; 24 Geometry; 25 Numerical; 26-28 | Saga 6 |
+| 30 Functional algorithms; SICP processes, higher-order, fixed points | Saga 1 (Processes, FixedPoint), Saga 4 (skeletons) |
+
+## Roadmap
+
+### Saga 1: foundations (`algorithms-foundations`)
+
+The research's initial vertical slices (addendum section 15:
+factorial, Fibonacci, prefix sums, binary search, fixed points) plus
+its v0.1 targets (linear and binary search, bubble, selection and
+insertion sort, prefix sum, sliding window), as libraries with laws,
+traces and comparisons.
+
+1. **setup.** This scaffold: CLAUDE.md (agentrail briefing plus this
+   repository's policy), README with copyright and license, CHANGES.md,
+   justfile and scripts after X_eTaL-FBP (pins, `scripts/xt`, reg-rs
+   library tests, `new-lib`, the gate, the spelling check), this plan,
+   the asks files, the saga.
+2. **capability-audit.** `docs/audit.md`: what the pinned X_eTaL and
+   X_eTaL-libraries can do for algorithms, each finding a probe in
+   `audit/` pinned by reg-rs (`scripts/test-audit.sh`, in the gate):
+   recursion depth and whether a self-call in tail position runs in
+   constant stack (A7), `p_ower` over tuple state as the loop, `a_mend`
+   in a loop (the in-place write, and its cost per step), boxes of
+   functions and quoted functions passed to a library function (for
+   FixedPoint and the skeletons), collecting a trace as rows, `r_oll!`
+   under `--seed`, timing with `[]TS`, Check, Numbers, Search, Lists,
+   and a `.xtlm` macro. New asks as found.
+3. **processes.** Library `Processes`: factorial and Fibonacci as
+   computational processes (SICP 1.2): linear recursive, iterative
+   (accumulator recursion), `p_ower` over state, array reduction and
+   scan, tree recursion with its call count, fast doubling; each
+   process also returned as data (the deferred operations of the
+   recursive process, the state table of the iterative one, the call
+   tree's counts); laws (all agree; agree with Numbers' `f_ib` and
+   Combinatorics' `f_actorial`); demo: the processes side by side.
+4. **prefix.** Library `Prefix`: inclusive and exclusive scans,
+   suffix scans, prefix products, running extrema, the textbook
+   accumulator loop beside `s_\`; differences as the inverse (a law);
+   difference arrays for range updates; range sums from a prefix
+   table; Hillis-Steele and Blelloch scans as level-by-level states
+   with their work and depth counts (the bridge to X_eTaL-gpu); demo.
+5. **bisect.** Library `Bisect`: linear search (textbook recursion,
+   `i_ndexOf`, a mask), binary search iterative and recursive with its
+   probe trace, lower and upper bounds, the whole-array bound (`'+ r_/
+   v < x`, the count of smaller items, a law), every query at once,
+   exponential and interpolation search with probe counts; agreement
+   with Lists' `b_search` and Search's `p_osition`; demo.
+6. **fixed-points.** Library `FixedPoint` (SICP 1.3): fixed-point
+   iteration to a tolerance with its trace, average damping, the
+   half-interval method, Newton's method from a numerical derivative,
+   square and cube roots and the golden ratio as applications; laws
+   (the result is a fixed point within tolerance); demo.
+7. **elementary-sorts.** Library `Sorting`: bubble (with early exit),
+   selection, insertion and Shell sort written out, each with a traced
+   variant (frames and comparison and swap counts); properties
+   (`so:s_orted?`, `so:p_ermutation?`, stability on keyed records);
+   counts checked against their formulas on reversed and sorted inputs;
+   agreement with `s_ort`; demo with bar frames.
+8. **advanced-sorts.** `Sorting` continued: merge sort (top-down
+   recursive and bottom-up by widths), quicksort (functional partition
+   by masks, and Lomuto partitioning by `a_mend`), heapsort on an
+   indexed heap vector, counting, radix and bucket sort, quickselect
+   and top-k; traces and counts; the comparison table against `s_ort`
+   and `g_rade`.
+9. **windows.** Library `Windows`: fixed windows by `n_wise`, moving
+   aggregates, maximum subarray (Kadane, and its scan form), two
+   pointers (pair sum on sorted input, palindromes, partitioning),
+   variable windows (the longest run under a bound), three-sum; each
+   textbook form beside its array form; demo.
+10. **release.** README catalog and status, plan review against what
+    was learned, the Saga 2 steps written, the saga archived.
+
+Every library step ends with the gate passing, its library page and
+demo, CHANGES.md, this plan and the asks files updated, a commit and
+a push.
+
+### Later sagas (outline; steps written when each starts)
+
+- **Saga 2: dynamic programming and strings.** Edit distance with its
+  table as the visual (research's first-five list), LCS, LIS, knapsack,
+  coin change; naive search, KMP, Z, Rabin-Karp, Boyer-Moore; the DP
+  table as a value a grid heat map replays.
+- **Saga 3: graphs and greedy.** BFS twice (queue versus the
+  research's frontier vector `f' = (A . f) and not v`), DFS, components,
+  cycles, topological order, Dijkstra, Bellman-Ford, Floyd-Warshall,
+  A*, Prim and Kruskal, interval scheduling, Huffman. Uses
+  X_eTaL-libraries' Graphs and X_eTaL-data-structures' queues, heaps,
+  union-find and graph representations (asks DS1, DS2): blocked on
+  those, or written with local stand-ins named as workarounds.
+- **Saga 4: recursion, backtracking and skeletons.** Hanoi, N-queens,
+  permutations, subsets, Sudoku, maze; divide and conquer as a skeleton;
+  the research's skeleton families (A8) tried as functions, then as
+  macros only where a function falls short.
+- **Saga 5: the explorer site.** A Rust/Yew/WASM app running the
+  pinned X_eTaL in the browser (as X_eTaL-demos' `shared/microscope`
+  does), the catalog generated from the libraries, the recorded traces
+  replayed (bar chart, array cells, grid, levels), source and decorated
+  source shown, Rust reference implementations with property-based
+  differential tests, GitHub Pages; port 8492. The trace shape agreed
+  with X_eTaL-data-structures (ask DS3).
+- **Saga 6: the rest of the catalog.** Number theory beyond Numbers,
+  bit manipulation, matrix algorithms, geometry (convex hull,
+  intersection, point in polygon), numerical methods, combinatorial,
+  randomized, compression (run-length, Huffman, LZW, delta), parallel
+  (sorting networks, parallel reduction).
+
+## Open questions
+
+- **Q1. How expensive is an `a_mend` loop?** The textbook sorts write
+  one item per step; if every `a_mend` copies the array, a textbook
+  sort is O(n) per write and the comparison with the array forms must
+  say so (A7). The audit measures it.
+- **Q2. Can a library take a function argument cleanly?** FixedPoint
+  and the skeletons need `f fx:f_ixedPoint guess` or similar; the
+  audit checks quoted and boxed functions across a library boundary
+  and their inferred types.
+- **Q3. Tail calls.** Whether a self-call in tail position runs in
+  constant stack decides how the iterative processes are described
+  (A5, A7).
+- **Q4. Trace size.** A trace of every state of a 1000-item sort is a
+  million numbers; traced variants are for teaching sizes, and the
+  page (Saga 5) will need a bound. Decided when the explorer is built.
+- **Q5. X_eTaL-data-structures' shape.** Whether it publishes
+  libraries in the same `libs/<Name>/src` layout, so the pin is the
+  same mechanism (ask DS0).

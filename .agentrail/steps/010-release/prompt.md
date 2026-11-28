@@ -1,0 +1,1 @@
+Saga 1 release: README library catalog and status, every library page checked, docs/plan.md reviewed against what was learned (decisions, open questions answered), Saga 2 (dynamic programming and strings) steps written into the plan, asks files current (re-check X_eTaL-data-structures for published libraries, DS0), complete with --done and archive the saga. Gate, commit, push.

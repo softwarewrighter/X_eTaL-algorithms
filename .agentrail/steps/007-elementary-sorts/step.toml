@@ -1,0 +1,8 @@
+number = 7
+slug = "elementary-sorts"
+status = "pending"
+description = "Library Sorting (alias so:): bubble (early exit), selection, insertion and Sh..."
+role = "production"
+context_files = []
+created_at = "2026-11-28T08:05:07"
+commits = []

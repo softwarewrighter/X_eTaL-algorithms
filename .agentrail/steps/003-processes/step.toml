@@ -1,0 +1,8 @@
+number = 3
+slug = "processes"
+status = "pending"
+description = "Library Processes (alias pc:, just new-lib): factorial and Fibonacci as compu..."
+role = "production"
+context_files = []
+created_at = "2026-11-28T08:05:07"
+commits = []
