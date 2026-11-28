@@ -389,7 +389,12 @@ Read before working:
 1. Dependencies point one way. This repository may depend on
    X_eTaL-data-structures (through a pinned commit, once it publishes
    libraries), X_eTaL-libraries and X_eTaL; none of them depends on
-   this one, and there is no cycle.
+   this one, and there is no cycle. The terms of the dependency on
+   X_eTaL-data-structures are contract C1-C9 in
+   `docs/xetal-data-structures-asks.md`: use its structures only
+   through their exported functions, never their representation; a
+   local stand-in only as private `h:` helpers named in the ask,
+   deleted when the ask lands.
 2. Every library is its own directory, `libs/<Name>/`, as in
    X_eTaL-libraries: `src/` (`<Name>.xtl` and/or `<Name>.xtlm`, nothing
    else), `tests/` (reg-rs baselines: `NAME.xtl` with

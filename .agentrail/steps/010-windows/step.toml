@@ -1,7 +1,7 @@
 number = 10
 slug = "windows"
 status = "pending"
-description = "Library Windows (alias wi:): fixed windows by n_wise, moving aggregates, maxi..."
+description = "Library Windows (alias wi:): fixed windows by n_wise, moving aggregates, slid..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:05:07"

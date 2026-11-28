@@ -43,11 +43,13 @@ X_eTaL-data-structures is empty today (its first commit only). Until
 it publishes libraries, this repository uses X_eTaL and
 X_eTaL-libraries alone, and what it will need from
 X_eTaL-data-structures is written down in
-`docs/xetal-data-structures-asks.md`. When a library there lands, it
-is pinned here as X_eTaL and X_eTaL-libraries are (a
-`DATA_STRUCTURES_COMMIT` file, a clone in `work/`, its `libs/*/src`
-on `XETAL_PATH` after this repository's own and before
-X_eTaL-libraries').
+`docs/xetal-data-structures-asks.md`. That file is also the formal
+contract for the dependency (C1-C9: direction, interfaces only,
+concrete types, layout, the pin in `DATA_STRUCTURES_COMMIT` with a
+clone in `work/`, its `libs/*/src` on `XETAL_PATH` after this
+repository's own and before X_eTaL-libraries', X_eTaL compatibility,
+local stand-ins, breaking changes) and lists each ask (DS0-DS5) with
+its operations, laws, acceptance test and the step that needs it.
 
 ## What X_eTaL-libraries already has
 
@@ -104,7 +106,7 @@ Numbered A1-A12 so commits and asks can cite them.
   counters (comparisons, swaps, probes, calls, steps), as a tuple. No
   global mutation, no printing inside an algorithm. The trace protocol
   of the research (8.2) is designed later from these values, not
-  before them, and shared with X_eTaL-data-structures (ask DS3).
+  before them, and shared with X_eTaL-data-structures (ask DS5).
   Uninstrumented variants stay uninstrumented, so timing compares
   like with like (research 7.3).
 - **A5. Processes, not only results** (SICP 1.2). Where the shape of
@@ -274,7 +276,7 @@ a push.
   cycles, topological order, Dijkstra, Bellman-Ford, Floyd-Warshall,
   A*, Prim and Kruskal, interval scheduling, Huffman. Uses
   X_eTaL-libraries' Graphs and X_eTaL-data-structures' queues, heaps,
-  union-find and graph representations (asks DS1, DS2): blocked on
+  union-find and graph representations (asks DS1-DS4): blocked on
   those, or written with local stand-ins named as workarounds.
 - **Saga 4: recursion, backtracking and skeletons.** Hanoi, N-queens,
   permutations, subsets, Sudoku, maze; divide and conquer as a skeleton;
@@ -285,7 +287,7 @@ a push.
   replayed (bar chart, array cells, grid, levels), source and decorated
   source shown, Rust reference implementations with property-based
   differential tests, GitHub Pages; port 8492. The trace shape agreed
-  with X_eTaL-data-structures (ask DS3).
+  with X_eTaL-data-structures (ask DS5).
 - **Saga 6: the rest of the catalog.** Number theory beyond Numbers,
   bit manipulation, matrix algorithms, geometry (convex hull,
   intersection, point in polygon), numerical methods, combinatorial,
@@ -310,4 +312,5 @@ a push.
   page (Saga 5) will need a bound. Decided when the explorer is built.
 - **Q5. X_eTaL-data-structures' shape.** Whether it publishes
   libraries in the same `libs/<Name>/src` layout, so the pin is the
-  same mechanism (ask DS0).
+  same mechanism (ask DS0; the dependency's terms are contract C1-C9
+  in `docs/xetal-data-structures-asks.md`).
