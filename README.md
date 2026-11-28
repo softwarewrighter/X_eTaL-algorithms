@@ -57,11 +57,9 @@ shorter.
 
 ## Libraries
 
-None yet: the first ones are on the way (see Status).
-
 | Library | Alias | What |
 | ------- | ----- | ---- |
-| Processes (planned) | `pc:` | factorial and Fibonacci as computational processes: recursive, iterative, array reduction, tree recursion |
+| [Processes](libs/Processes/README.md) | `pc:` | factorial and Fibonacci as computational processes: linear recursive, iterative, by `p_ower`, as arrays, tree recursion, fast doubling; the recursive process's expansion, the iterative one's state table and the tree's call counts as data |
 | Prefix (planned) | `px:` | prefix and suffix scans, differences, difference arrays, Hillis-Steele and Blelloch scans |
 | Bisect (planned) | `bi:` | linear and binary search, lower and upper bounds, exponential and interpolation search |
 | FixedPoint (planned) | `fx:` | fixed points, average damping, half-interval and Newton's methods |
@@ -70,7 +68,9 @@ None yet: the first ones are on the way (see Status).
 
 ## Status
 
-Early: the repository is set up and the first saga is planned.
+Early: the first library, Processes, is done (its laws checked against
+X_eTaL-libraries' Combinatorics and Numbers); the live page and the
+next libraries follow in order.
 [`docs/plan.md`](docs/plan.md) has the architecture decisions and the
 roadmap; [`docs/xetal-asks.md`](docs/xetal-asks.md) is what this
 repository needs from X_eTaL, and
@@ -101,6 +101,12 @@ X_eTaL and X_eTaL-libraries are used at known-good commits
 (`XETAL_COMMIT`, `LIBRARIES_COMMIT`): `just xetal` clones X_eTaL into
 `work/xetal` and builds `bin/xetal`, `just libraries` clones
 X_eTaL-libraries into `work/libraries`. Neither copy is tracked.
+
+```
+"pc:" u_se< "Processes"
+m_ix pc:f_actExpansion 4      # f 4 / 4 * f 3 / ... / 4 * 6 / 24
+pc:f_actTable 4               # the iterative process: (counter, product) per step
+```
 
 ```bash
 just                 # list the tasks

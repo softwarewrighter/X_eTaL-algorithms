@@ -191,12 +191,12 @@ its v0.1 targets (linear and binary search, bubble, selection and
 insertion sort, prefix sum, sliding window), as libraries with laws,
 traces and comparisons.
 
-1. **setup.** This scaffold: CLAUDE.md (agentrail briefing plus this
+1. **setup.** (Done.) This scaffold: CLAUDE.md (agentrail briefing plus this
    repository's policy), README with copyright and license, CHANGES.md,
    justfile and scripts after X_eTaL-FBP (pins, `scripts/xt`, reg-rs
    library tests, `new-lib`, the gate, the spelling check), this plan,
    the asks files, the saga.
-2. **capability-audit.** `docs/audit.md`: what the pinned X_eTaL and
+2. **capability-audit.** (Done: asks X1, X2.) `docs/audit.md`: what the pinned X_eTaL and
    X_eTaL-libraries can do for algorithms, each finding a probe in
    `audit/` pinned by reg-rs (`scripts/test-audit.sh`, in the gate):
    recursion depth and whether a self-call in tail position runs in
@@ -206,7 +206,7 @@ traces and comparisons.
    FixedPoint and the skeletons), collecting a trace as rows, `r_oll!`
    under `--seed`, timing with `[]TS`, Check, Numbers, Search, Lists,
    and a `.xtlm` macro. New asks as found.
-3. **processes.** Library `Processes`: factorial and Fibonacci as
+3. **processes.** (Done.) Library `Processes`: factorial and Fibonacci as
    computational processes (SICP 1.2): linear recursive, iterative
    (accumulator recursion), `p_ower` over state, array reduction and
    scan, tree recursion with its call count, fast doubling; each

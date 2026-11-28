@@ -1,0 +1,17 @@
+ok: factorial forms agree
+ok: factorial scan
+ok: factorial oracle
+ok: factorial in Floats
+ok: fibonacci forms agree
+ok: tree recursion agrees
+ok: fibonacci oracle
+ok: doubling to F(91), its limit
+ok: random n agree
+ok: tree calls are 2 F(n+1) - 1
+ok: F(k) is computed F(n-k+1) times
+ok: expansion has 2n lines
+ok: deferred rises to n-1 and falls
+ok: expansion ends with n!
+ok: state table ends at (0, n!)
+ok: state table has n+1 rows
+16 checks, all passed

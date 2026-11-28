@@ -1,0 +1,146 @@
+## Processes: factorial and Fibonacci as computational processes.
+## One result, computed by processes of different shapes (SICP 1.2):
+## a linear recursive process (deferred multiplications pile up), an
+## iterative process (a fixed state carried along), a counted loop
+## over a state by p_ower, a whole-array reduction or scan, a tree
+## recursion (the same subproblems solved again and again), and fast
+## doubling. Each shape is also returned as data, so a test can pin it
+## and a page can draw it.
+## Import it with an alias of your choice: "pc:" u_se< "Processes".
+## Put libs/Processes/src on XETAL_PATH; the reference is libs/Processes/docs.
+## Names with l: are exported; those under h: are private to this file.
+## Ints overflow past 20! and F(92): X_eTaL stops with
+## error[integer-overflow].
+
+"t:" u_se< "Strings"
+
+### Factorial
+
+## The factorial of n by a linear recursive process: n times the
+## factorial of n - 1, each multiplication waiting for the call below.
+l:f_actRec := { n -> n <= 1 ? 1; n * l:f_actRec n - 1 }
+
+## The iterative process's state, (counter, product), run to the end.
+h:f_actLoop := { (c, p) -> c <= 1 ? p; h:f_actLoop (c - 1, p * c) }
+
+## The factorial of n by an iterative process: a counter and a running
+## product, nothing deferred. (X_eTaL does not run tail calls in
+## constant stack, so the stack still grows: the process is iterative
+## in its state, not its space.)
+l:f_actIter := { n -> h:f_actLoop (n, 1) }
+
+## The factorial of n by p_ower: the iterative process's step applied
+## n times to the state (counter, product), in constant stack.
+l:f_actPower := { n ->
+  (_, p) := n '{ (c, p) -> (c - 1, p * c) } p_ower (n, 1)
+  p
+}
+
+## The factorial of n as an array: the product of 1 to n, a reduction.
+l:f_actArray := { n -> '* r_/ r_ange n }
+
+## The factorials of 1 to n at once: a scan of products.
+l:f_acts := { n -> '* s_\ r_ange n }
+
+### Factorial's processes as data
+
+## Factors joined by " * ", as text.
+h:j_oin := { v -> " " " * " t:r_eplace f_ormat v }
+
+## Line k of the expansion: the deferred factors n down to k + 1, then
+## the call still to make, "f k".
+h:e_xpanding := { n k ->
+  k = n ? "f " c_at f_ormat k
+  (h:j_oin (n - k) t_ake r_ev r_ange n) c_at " * f " c_at f_ormat k
+}
+
+## The contraction from the factors v: each line multiplies the last
+## two, until one number is left.
+h:c_ontracting := { v ->
+  1 = t_ally v ? e_nclose h:j_oin v
+  (e_nclose h:j_oin v) c_at h:c_ontracting (-2 d_rop v) c_at '* r_/ -2 t_ake v
+}
+
+## The shape of the linear recursive process for the factorial of n
+## (n at least 1), as SICP draws it: one line per step, the expansion
+## ("5 * f 4", "5 * 4 * f 3", ...) then the contraction ("5 * 4 * 3 *
+## 2 * 1", "5 * 4 * 3 * 2", ... "120"). A vector of boxed strings, 2n
+## lines.
+l:f_actExpansion := { n ->
+  grow := '{ k -> e_nclose n h:e_xpanding k } e_ach r_ev r_ange n
+  grow c_at h:c_ontracting r_ev r_ange n
+}
+
+## The deferred multiplications on each line of l:f_actExpansion: the
+## stars counted, so the number is read off the drawn process. It
+## rises to n - 1 and falls back to 0: the space the process needs.
+l:f_actDeferred := { lines -> '{ b -> '+ r_/ (d_isclose b) = f_irst "*" } e_ach lines }
+
+## The iterative process for the factorial of n as its state table:
+## one row (counter, product) per step, from (n, 1) to (0, n!).
+l:f_actTable := { n ->
+  (_, _, rows) := n '{ (c, p, rows) -> (c - 1, p * c, rows c_at 1 2 r_eshape (c - 1) c_at p * c) } p_ower (n, 1, 1 2 r_eshape n c_at 1)
+  rows
+}
+
+### Fibonacci, F(0) = 0, F(1) = 1, F(n) = F(n - 1) + F(n - 2)
+
+## F(n) by tree recursion: two calls per call, the same subproblems
+## solved again and again; 2 F(n + 1) - 1 calls in all.
+l:f_ibTree := { n -> n < 2 ? n; (l:f_ibTree n - 1) + l:f_ibTree n - 2 }
+
+## The iterative process's state, (a, b, count): a = F(k), b = F(k+1).
+h:f_ibLoop := { (a, b, c) -> c = 0 ? a; h:f_ibLoop (b, a + b, c - 1) }
+
+## F(n) by an iterative process: the pair (F(k), F(k + 1)) carried n
+## steps (stack grows with n, as for l:f_actIter).
+l:f_ibIter := { n -> h:f_ibLoop (0, 1, n) }
+
+## F(n) by p_ower: the pair step applied n times, in constant stack.
+l:f_ibPower := { n ->
+  (a, _) := n '{ (a, b) -> (b, a + b) } p_ower (0, 1)
+  a
+}
+
+## F(0) to F(n), n + 1 numbers: each new item the sum of the last two.
+l:f_ibs := { n -> (n + 1) t_ake n '{ v -> v c_at '+ r_/ -2 t_ake v } p_ower 0 1 }
+
+## F(n) as a matrix power: the nth power of 1 1 / 1 0 holds F(n) in
+## its first row, second column (n matrix products by i_nner).
+l:f_ibMatrix := { n ->
+  m := n '{ _r '+ '* i_nner 2 2 r_eshape 1 1 1 0 } p_ower 2 2 r_eshape 1 0 0 1
+  2 s_elect 1 s_elect m
+}
+
+## (F(n), F(n + 1)) by fast doubling, from (F(k), F(k + 1)) for k = n
+## div 2: F(2k) = F(k) (2 F(k + 1) - F(k)), F(2k + 1) = F(k)^2 + F(k + 1)^2.
+h:d_ouble := { n ->
+  n = 0 ? (0, 1)
+  (a, b) := h:d_ouble n d_iv 2
+  c := a * (2 * b) - a
+  d := (a * a) + b * b
+  0 = n m_od 2 ? (c, d)
+  (d, c + d)
+}
+
+## F(n) by fast doubling: about log2 n steps. It also computes F(n + 1),
+## so its Int limit is F(91), one short of the others'.
+l:f_ibDoubling := { n -> (f, _) := h:d_ouble n; f }
+
+### Fibonacci's processes as data
+
+## The tree recursion for F(n), instrumented: (value, calls, times),
+## times the vector of how often F(k) was computed, k from 0 to size - 1.
+h:f_ibTrace := { (n, size) ->
+  here := 0 + n = (r_ange size) - 1
+  n < 2 ? (n, 1, here)
+  (a, ca, ta) := h:f_ibTrace (n - 1, size)
+  (b, cb, tb) := h:f_ibTrace (n - 2, size)
+  (a + b, 1 + ca + cb, here + ta + tb)
+}
+
+## The tree recursion for F(n) as data: (F(n), calls, times), where
+## calls is the number of calls made (2 F(n + 1) - 1) and times the
+## number of times F(k) was computed for k = 0 to n (F(1) is computed
+## F(n) times: the redundancy that makes the process exponential).
+l:f_ibTreeTrace := { n -> h:f_ibTrace (n, n + 1) }

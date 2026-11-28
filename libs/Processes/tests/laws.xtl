@@ -1,0 +1,38 @@
+#!/usr/bin/env xetal
+# Processes: the laws. Every process gives the same results; they agree
+# with X_eTaL-libraries' Combinatorics and Numbers (independent
+# oracles); the processes' shapes have the sizes the theory says.
+# Run with "just run Processes laws".
+"pc:" u_se< "Processes"
+"ch:" u_se< "Check"
+"cb:" u_se< "Combinatorics"
+"nu:" u_se< "Numbers"
+ns := 0 c_at r_ange 20
+facts := 'pc:f_actRec e_ach ns
+a := "factorial forms agree" ch:t_est (facts ch:i_s 'pc:f_actIter e_ach ns) ch:a_nd (facts ch:i_s 'pc:f_actPower e_ach ns) ch:a_nd facts ch:i_s 'pc:f_actArray e_ach ns
+b := "factorial scan" ch:t_est (1 d_rop facts) ch:i_s pc:f_acts 20
+c := "factorial oracle" ch:t_est facts ch:i_s 'cb:f_actorial e_ach ns
+d := "factorial in Floats" ch:t_est ('* r_/ f_loat r_ange 25) ch:n_ear pc:f_actRec 25.0
+# Fibonacci: every fast form from 0 to 90, tree recursion to 20
+ms := 0 c_at r_ange 90
+fibs := pc:f_ibs 90
+e := "fibonacci forms agree" ch:t_est (fibs ch:i_s 'pc:f_ibIter e_ach ms) ch:a_nd (fibs ch:i_s 'pc:f_ibPower e_ach ms) ch:a_nd (fibs ch:i_s 'pc:f_ibMatrix e_ach ms) ch:a_nd fibs ch:i_s 'pc:f_ibDoubling e_ach ms
+f := "tree recursion agrees" ch:t_est (21 t_ake fibs) ch:i_s 'pc:f_ibTree e_ach 0 c_at r_ange 20
+g := "fibonacci oracle" ch:t_est (1 d_rop fibs) ch:i_s nu:f_ib 90
+h := "doubling to F(91), its limit" ch:t_est 4660046610375530309 ch:i_s pc:f_ibDoubling 91
+# Seeded random n (the tests run with --seed 1): the fast forms agree
+rs := (r_oll! 30 r_eshape 91) - 1
+i := "random n agree" ch:t_est ('pc:f_ibDoubling e_ach rs) ch:i_s (rs + 1) s_elect fibs
+# The shapes of the processes
+u:c_alls := { n -> (_, c, _) := pc:f_ibTreeTrace n; c }
+u:t_imes := { n -> (_, _, t) := pc:f_ibTreeTrace n; t }
+j := "tree calls are 2 F(n+1) - 1" ch:t_est ('u:c_alls e_ach 0 c_at r_ange 15) ch:i_s (2 * (1 + r_ange 16) s_elect fibs) - 1
+k := "F(k) is computed F(n-k+1) times" ch:t_est (1 d_rop u:t_imes 12) ch:i_s r_ev 1 d_rop 13 t_ake fibs
+lines := pc:f_actExpansion 7
+l := "expansion has 2n lines" ch:t_est 14 ch:i_s t_ally lines
+m := "deferred rises to n-1 and falls" ch:t_est (pc:f_actDeferred lines) ch:i_s ((r_ange 7) - 1) c_at r_ev (r_ange 7) - 1
+o := "expansion ends with n!" ch:t_est (f_ormat 5040) ch:i_s d_isclose f_irst r_ev lines
+table := pc:f_actTable 7
+p := "state table ends at (0, n!)" ch:t_est (0 5040) ch:i_s f_irst r_ev table
+q := "state table has n+1 rows" ch:t_est 8 2 ch:i_s s_hape table
+ch:r_eport a ch:a_nd b ch:a_nd c ch:a_nd d ch:a_nd e ch:a_nd f ch:a_nd g ch:a_nd h ch:a_nd i ch:a_nd j ch:a_nd k ch:a_nd l ch:a_nd m ch:a_nd o ch:a_nd p ch:a_nd q

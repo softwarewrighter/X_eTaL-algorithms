@@ -1,0 +1,7 @@
+#!/usr/bin/env xetal
+# Processes: past 20! the Int product overflows and X_eTaL stops with
+# error[integer-overflow] (a refusal, pinned with its exit status); a
+# Float argument gives an approximation instead (see basics).
+"pc:" u_se< "Processes"
+pc:f_actArray 20
+pc:f_actArray 21

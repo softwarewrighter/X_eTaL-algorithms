@@ -18,6 +18,12 @@ for m in libs/*/src/*.xtlm; do
   "$root/scripts/xt" type "$m" >/dev/null || { "$root/scripts/xt" type "$m"; echo "FAIL: $m"; exit 1; }
 done
 echo "ok: macro libraries"
+for l in libs/*/src/*.xtl; do
+  [ -e "$l" ] || continue
+  out="$("$root/scripts/xt" lint "$l" 2>&1)" || true
+  [ -z "$out" ] || { echo "$out"; echo "FAIL: lint $l"; exit 1; }
+done
+echo "ok: lint"
 "$root/scripts/check-spelling.py" --self-test
 "$root/scripts/check-spelling.py"
 md=(README.md CHANGES.md)

@@ -1,0 +1,26 @@
+#!/usr/bin/env xetal
+# Processes: every form on small inputs. Run with "just run Processes basics".
+"pc:" u_se< "Processes"
+### Factorial, five ways
+pc:f_actRec 5
+pc:f_actIter 5
+pc:f_actPower 5
+pc:f_actArray 5
+pc:f_acts 5
+pc:f_actRec 25.0
+### Fibonacci, six ways
+pc:f_ibTree 10
+pc:f_ibIter 10
+pc:f_ibPower 10
+pc:f_ibMatrix 10
+pc:f_ibDoubling 10
+pc:f_ibs 10
+### The processes as data
+lines := pc:f_actExpansion 5
+m_ix lines
+pc:f_actDeferred lines
+pc:f_actTable 5
+(f, calls, times) := pc:f_ibTreeTrace 6
+f
+calls
+times

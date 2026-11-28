@@ -1,0 +1,37 @@
+#!/usr/bin/env xetal
+# Processes side by side: one answer, processes of different shapes.
+# Run with "just demo Processes processes".
+"pc:" u_se< "Processes"
+
+### The factorial of 6 by a linear recursive process
+# Each call waits for the one below it: the multiplications pile up
+# (the expansion), then are done on the way back (the contraction).
+# The stars on each line are the deferred work, the space it needs.
+lines := pc:f_actExpansion 6
+m_ix lines
+pc:f_actDeferred lines
+
+### The same factorial by an iterative process
+# Two numbers, a counter and a product, carry the whole state: each
+# row is one step, and nothing is left waiting.
+pc:f_actTable 6
+
+### As an array: the product of 1 to 6, and every factorial on the way
+pc:f_actArray 6
+pc:f_acts 6
+
+### Fibonacci by tree recursion
+# F(12) calls F(11) and F(10), each calls two more, and so on: the
+# same numbers are worked out again and again. How many calls, and
+# how often each F(k) was computed, k from 0 to 12:
+(f, calls, times) := pc:f_ibTreeTrace 12
+f
+calls
+times
+
+### The same F(12) by processes that do not repeat work
+pc:f_ibIter 12
+pc:f_ibPower 12
+pc:f_ibMatrix 12
+pc:f_ibDoubling 12
+pc:f_ibs 12

@@ -1,6 +1,6 @@
 number = 3
 slug = "processes"
-status = "pending"
+status = "in-progress"
 description = "Library Processes (alias pc:, just new-lib): factorial and Fibonacci as compu..."
 role = "production"
 context_files = []

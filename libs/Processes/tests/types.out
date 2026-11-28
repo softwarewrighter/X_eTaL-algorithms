@@ -1,0 +1,15 @@
+l:f_actRec : Num a => a -> a
+l:f_actIter : Num a => a -> a
+l:f_actPower : Int -> Int
+l:f_actArray : Int -> Int
+l:f_acts : Int -> Int
+l:f_actExpansion : Int -> Box Char
+l:f_actDeferred : Box Char -> Int
+l:f_actTable : Int -> Int
+l:f_ibTree : Num a => a -> a
+l:f_ibIter : (Num a, Num b) => a -> b
+l:f_ibPower : Num a => Int -> a
+l:f_ibs : Num a => Int -> a
+l:f_ibMatrix : Num a => Int -> a
+l:f_ibDoubling : Num a => Int -> a
+l:f_ibTreeTrace : Num a => Int -> (Int, a, Int)
