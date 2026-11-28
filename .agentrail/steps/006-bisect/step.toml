@@ -1,4 +1,4 @@
-number = 5
+number = 6
 slug = "bisect"
 status = "pending"
 description = "Library Bisect (alias bi:): linear search (textbook recursion, i_ndexOf, a ma..."

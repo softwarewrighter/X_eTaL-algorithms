@@ -78,7 +78,7 @@ windows, dynamic programming ...).
 Numbered A1-A12 so commits and asks can cite them.
 
 - **A1. X_eTaL implements; everything else serves.** Every algorithm
-  is X_eTaL source. Rust, Yew and WASM (later, Saga 5) run, test,
+  is X_eTaL source. Rust, Yew and WASM (from Saga 1 step 4, A12) run, test,
   instrument and draw it; a page never re-implements an algorithm,
   it replays values X_eTaL computed (research section 16, "the UI
   must visualize state produced by X_eTaL execution").
@@ -147,12 +147,16 @@ Numbered A1-A12 so commits and asks can cite them.
   `docs/xetal-asks.md`; something needed from X_eTaL-data-structures
   in `docs/xetal-data-structures-asks.md`. Workarounds are named in
   the ask and on the library's page, never hidden.
-- **A12. Pages come after the libraries.** The research's M0 starts
-  with a Yew shell; here, as in X_eTaL-FBP, the libraries and their
-  recorded traces come first (the trace shape must exist before a
-  page can replay it), and the explorer site is Saga 5: Rust and Yew
-  on WASM running the pinned X_eTaL in the browser, published as the
-  `gh-pages` branch, served locally on this repository's port 8492.
+- **A12. A live page early, then one per library.** The research's
+  M0 starts with a Yew shell; first plan here put pages last (Saga 5),
+  libraries first, as X_eTaL-FBP does. Changed with the user
+  2026-11-28: the first live page comes right after the first library
+  (Saga 1 step 4, `pages-shell`), so the trace shape (A4) is tried
+  against a real page early. Rust and Yew on WASM run the pinned
+  X_eTaL in the browser (after X_eTaL-demos' `shared/microscope`),
+  published as the `gh-pages` branch, served locally on this
+  repository's port 8492; each later library adds its page. Saga 5
+  grows this shell into the full explorer.
 
 ## The research's catalog, mapped to sagas
 
@@ -208,41 +212,51 @@ traces and comparisons.
    recursive process, the state table of the iterative one, the call
    tree's counts); laws (all agree; agree with Numbers' `f_ib` and
    Combinatorics' `f_actorial`); demo: the processes side by side.
-4. **prefix.** Library `Prefix`: inclusive and exclusive scans,
+4. **pages-shell.** The first live page: a Rust/Yew/WASM app
+   (after X_eTaL-demos' `shared/microscope` and its pages scripts)
+   running the pinned X_eTaL and the Processes library in the
+   browser, no server: choose n, see each process's result and its
+   recorded process (deferred operations, state table) drawn from the
+   values X_eTaL computed, beside the X_eTaL source; a catalog index;
+   `just pages`, `just serve` (8492), `just publish` (the `gh-pages`
+   branch), a headless-Chrome browser check in the gate and against
+   the live site. Live at
+   https://softwarewrighter.github.io/X_eTaL-algorithms/.
+5. **prefix.** Library `Prefix`: inclusive and exclusive scans,
    suffix scans, prefix products, running extrema, the textbook
    accumulator loop beside `s_\`; differences as the inverse (a law);
    difference arrays for range updates; range sums from a prefix
    table; Hillis-Steele and Blelloch scans as level-by-level states
    with their work and depth counts (the bridge to X_eTaL-gpu); demo.
-5. **bisect.** Library `Bisect`: linear search (textbook recursion,
+6. **bisect.** Library `Bisect`: linear search (textbook recursion,
    `i_ndexOf`, a mask), binary search iterative and recursive with its
    probe trace, lower and upper bounds, the whole-array bound (`'+ r_/
    v < x`, the count of smaller items, a law), every query at once,
    exponential and interpolation search with probe counts; agreement
    with Lists' `b_search` and Search's `p_osition`; demo.
-6. **fixed-points.** Library `FixedPoint` (SICP 1.3): fixed-point
+7. **fixed-points.** Library `FixedPoint` (SICP 1.3): fixed-point
    iteration to a tolerance with its trace, average damping, the
    half-interval method, Newton's method from a numerical derivative,
    square and cube roots and the golden ratio as applications; laws
    (the result is a fixed point within tolerance); demo.
-7. **elementary-sorts.** Library `Sorting`: bubble (with early exit),
+8. **elementary-sorts.** Library `Sorting`: bubble (with early exit),
    selection, insertion and Shell sort written out, each with a traced
    variant (frames and comparison and swap counts); properties
    (`so:s_orted?`, `so:p_ermutation?`, stability on keyed records);
    counts checked against their formulas on reversed and sorted inputs;
    agreement with `s_ort`; demo with bar frames.
-8. **advanced-sorts.** `Sorting` continued: merge sort (top-down
+9. **advanced-sorts.** `Sorting` continued: merge sort (top-down
    recursive and bottom-up by widths), quicksort (functional partition
    by masks, and Lomuto partitioning by `a_mend`), heapsort on an
    indexed heap vector, counting, radix and bucket sort, quickselect
    and top-k; traces and counts; the comparison table against `s_ort`
    and `g_rade`.
-9. **windows.** Library `Windows`: fixed windows by `n_wise`, moving
+10. **windows.** Library `Windows`: fixed windows by `n_wise`, moving
    aggregates, maximum subarray (Kadane, and its scan form), two
    pointers (pair sum on sorted input, palindromes, partitioning),
    variable windows (the longest run under a bound), three-sum; each
    textbook form beside its array form; demo.
-10. **release.** README catalog and status, plan review against what
+11. **release.** README catalog and status, plan review against what
     was learned, the Saga 2 steps written, the saga archived.
 
 Every library step ends with the gate passing, its library page and
@@ -266,9 +280,8 @@ a push.
   permutations, subsets, Sudoku, maze; divide and conquer as a skeleton;
   the research's skeleton families (A8) tried as functions, then as
   macros only where a function falls short.
-- **Saga 5: the explorer site.** A Rust/Yew/WASM app running the
-  pinned X_eTaL in the browser (as X_eTaL-demos' `shared/microscope`
-  does), the catalog generated from the libraries, the recorded traces
+- **Saga 5: the explorer site.** The Saga 1 page shell (A12) grown
+  into the research's explorer: the catalog generated from the libraries, the recorded traces
   replayed (bar chart, array cells, grid, levels), source and decorated
   source shown, Rust reference implementations with property-based
   differential tests, GitHub Pages; port 8492. The trace shape agreed

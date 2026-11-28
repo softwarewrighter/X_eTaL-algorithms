@@ -487,7 +487,7 @@ Read before working:
 
 ## Port
 
-This repository serves on port **8492** (when it has pages, Saga 5):
+This repository serves on port **8492** (pages from Saga 1 step 4):
 each X_eTaL repository has its own port, so a demo from each can run
 at the same time (X_eTaL-demos 8413, X_eTaL-FBP 8487,
 X_eTaL-microservices 8491).

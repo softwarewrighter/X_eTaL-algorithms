@@ -1,4 +1,4 @@
-number = 8
+number = 9
 slug = "advanced-sorts"
 status = "pending"
 description = "Sorting continued: merge sort (top-down recursive, bottom-up by widths), quic..."

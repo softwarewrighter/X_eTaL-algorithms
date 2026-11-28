@@ -1,0 +1,8 @@
+number = 4
+slug = "pages-shell"
+status = "pending"
+description = "The first live page (user's choice 2026-11-28: a live GitHub Pages demo right..."
+role = "production"
+context_files = []
+created_at = "2026-11-28T08:07:12"
+commits = []

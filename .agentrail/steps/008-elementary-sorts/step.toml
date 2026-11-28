@@ -1,4 +1,4 @@
-number = 7
+number = 8
 slug = "elementary-sorts"
 status = "pending"
 description = "Library Sorting (alias so:): bubble (early exit), selection, insertion and Sh..."

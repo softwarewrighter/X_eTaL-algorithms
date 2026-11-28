@@ -38,8 +38,9 @@ Early: the repository is set up and the first saga is planned.
 roadmap; [`docs/xetal-asks.md`](docs/xetal-asks.md) is what this
 repository needs from X_eTaL, and
 [`docs/xetal-data-structures-asks.md`](docs/xetal-data-structures-asks.md)
-what it needs from X_eTaL-data-structures. An interactive explorer
-(Rust, Yew and WASM on GitHub Pages) comes after the libraries.
+what it needs from X_eTaL-data-structures. A live page (Rust, Yew and WASM
+running X_eTaL in the browser, on GitHub Pages) comes right after the
+first library, and grows with each library after it.
 
 ## How this fits
 
