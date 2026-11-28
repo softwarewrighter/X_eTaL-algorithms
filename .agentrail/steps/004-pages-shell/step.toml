@@ -1,8 +1,9 @@
 number = 4
 slug = "pages-shell"
-status = "in-progress"
+status = "completed"
 description = "The first live page (user's choice 2026-11-28: a live GitHub Pages demo right..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:07:12"
-commits = []
+completed_at = "2026-11-28T11:06:01"
+commits = ["7c842fe365596e281b24936f14afa0bf5f9bc914"]

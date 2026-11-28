@@ -1,0 +1,1 @@
+Live site: site/ Yew/WASM app running pinned X_eTaL + Processes in the browser (in-memory store), Processes page and catalog, footer like other X_eTaL demos (copyright, license, repo, pins, build host/sha/timestamp). build-pages, browser-check (in gate), publish, check-live. Published and verified live at https://softwarewrighter.github.io/X_eTaL-algorithms/processes/.
