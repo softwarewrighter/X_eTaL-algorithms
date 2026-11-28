@@ -1,0 +1,1 @@
+Processes library (pc:): factorial 5 ways, Fibonacci 6 ways, processes as data (expansion, deferred counts, state table, tree trace). 16 laws incl. Combinatorics/Numbers oracles and seeded random n; overflow refusal pinned; page with costs/limits (stack growth X2, Int limits). Gate now lints libraries.
