@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `chore`
 agentrail bookkeeping (step complete, saga archive), `vendor` a move
 of the pinned X_eTaL, X_eTaL-libraries or X_eTaL-data-structures.
 
+## 2026-11-29
+
+- 10:22 `vendor` X_eTaL pin moved from bee71d5 to bcdd353 (X_eTaL main 2026-11-29: adds the built-ins w_ithout and e_nlist, pads empty text with spaces under t_ake and r_eshape, a help line on error[empty]). Every baseline re-run unchanged (Prefix 4, Processes 5, audit 14, types included); lint clean; site tests, pages and both headless Chrome checks pass; asks X1-X3 still open at the new pin.
+
 ## 2026-11-28
 
 - 12:30 `lib` Prefix (step 5): the running total written out: the textbook loop (`px:s_umsLoop`), the array form, exclusive and suffix scans, running products, maximum and minimum, differences (the inverse), the prefix table, range sums for many queries at once, range updates by a difference array (scattered by an inner product), and the parallel scans traced as `(result, states, counts)`: Hillis-Steele (inclusive, about n log2 n additions in ceil log2 n levels) and Blelloch (exclusive, padded to a power of 2, 2 (m - 1) additions in 2 log2 m levels, each level one `a_mend` of many positions). Tests: basics; 7 laws on seeded random vectors of every length 1-40 against the built-in scan, inverse laws, random range sums and updates against direct sums, both scans' counts against their formulas. Page with a costs table (the algorithms' additions and levels apart from X_eTaL's copying, ask X1). Demo. Site: one app serving every page, chosen by the URL; the Prefix page (type your numbers; the scans; both parallel scans level by level, changed cells highlighted; the program); the catalog lists it live; browser checks per page (site/browser/PAGE.txt), all in the gate and check-live; build.rs now rebuilds the footer's sha and time on every commit. Ask X3 (bug): a tuple pattern rebinds an immutable name silently, pinned by audit/a11-pattern-rebind.xtl.
