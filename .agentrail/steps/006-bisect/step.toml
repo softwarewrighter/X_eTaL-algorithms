@@ -1,8 +1,9 @@
 number = 6
 slug = "bisect"
-status = "in-progress"
+status = "completed"
 description = "Library Bisect (alias bi:): linear search (textbook recursion, i_ndexOf, a ma..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:05:07"
-commits = []
+completed_at = "2026-11-29T10:36:15"
+commits = ["ed5e398a079acffc6a3b4d8a86b2f879940e890d"]

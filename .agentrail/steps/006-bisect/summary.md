@@ -1,0 +1,1 @@
+Bisect library (bi:): linear (loop, mask, count), binary (iterative, recursive, traced probes), bounds (bisection, whole-array count, all queries), count/find, exponential and interpolation with probe counts. 7 laws vs i_ndexOf, Lists b_search, Search p_osition, probe bound. Live page drawing each probe.
