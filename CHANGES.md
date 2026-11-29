@@ -12,6 +12,7 @@ of the pinned X_eTaL, X_eTaL-libraries or X_eTaL-data-structures.
 
 ## 2026-11-29
 
+- 10:55 `docs` CLAUDE.md rule 14: a cloud agent checking all X_eTaL repositories also pushes here; this repository's session is the main agent and owns merging its work (fetch and rebase before each commit and push; CHANGES.md conflicts keep both entries in time order; re-run the whole gate after a pin move), the user's decision.
 - 10:45 `fix` Rebased step 6 onto the X_eTaL pin move (bcdd353) made from another session; the xetal and libraries clones in work/ now fetch from GitHub (a clone of the local ../X_eTaL could not see bcdd353); every baseline, Bisect's included, re-run at bcdd353; this file's step 6 lines moved under 2026-11-29; docs naming the pin updated (the asks, the audit's header, the data-structures contract: both repositories pin bcdd353).
 - 10:42 `docs` docs/xetal-asks.md: the known-good X_eTaL in its preamble is now bcdd353 (was still bee71d5).
 - 10:36 `chore` Complete step 6 (bisect).

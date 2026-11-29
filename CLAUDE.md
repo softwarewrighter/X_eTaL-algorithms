@@ -467,7 +467,14 @@ Read before working:
 13. NEVER run `sw-install` unless the user explicitly asks.
 14. Work is committed directly to `main` and pushed (the user's
     choice); the feat/ -> pr/ branch handoff in the briefing applies
-    only to a parallel lane on its own branch.
+    only to a parallel lane on its own branch. A cloud agent that checks
+    all the X_eTaL repositories at once also pushes here now and then
+    (pin moves recorded as closed saga steps, docs fixes). The local
+    session is the main agent and owns merging its work (the user,
+    2026-11-29): `git fetch` and rebase onto `origin/main` before each
+    commit and push, resolve conflicts (CHANGES.md: keep both entries,
+    in time order), and after a pin move rebuild and re-run the whole
+    gate; never ask whether to merge.
 15. Python is only ever run through `uv`, never system `python3`:
     `scripts/*.py` run via their shebang (`#!/usr/bin/env -S uv run
     python3`); a one-liner in a script is `uv run python3 ...`.
@@ -490,7 +497,8 @@ Read before working:
    needed.
 3. `.gitignore` covers new build output (`git status` shows nothing
    unexpected).
-4. A detailed commit to `main`, including `.agentrail/`.
+4. `git fetch`, rebase onto `origin/main` (rule 14), then a detailed
+   commit to `main`, including `.agentrail/`.
 5. `agentrail complete`, commit the `.agentrail/` change it makes,
    push, and `just publish` when the step changed what the site shows
    (then `just check-live`: every published page runs X_eTaL).
