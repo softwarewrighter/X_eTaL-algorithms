@@ -59,7 +59,7 @@ C1-C10 can be cited from commits, library pages and the plan.
 - **C7. X_eTaL compatibility.** A pinned X_eTaL-data-structures commit
   must pass its own baselines at this repository's `XETAL_COMMIT` (the
   simplest way: both repositories pin the same X_eTaL commit; this
-  repository pins `bee71d5` now). When they differ, this repository
+  repository pins `bcdd353` now). When they differ, this repository
   moves its X_eTaL pin first or waits; it does not run another
   repository's libraries on an X_eTaL they were not tested with.
 - **C8. Stand-ins.** While an ask is open, a library here may carry
@@ -86,7 +86,7 @@ C1-C10 can be cited from commits, library pages and the plan.
 ## Status
 
 As of 2026-11-28 X_eTaL-data-structures has published libraries
-(Stack, Queue, Deque, Ring) at X_eTaL bee71d5, the same pin as here,
+(Stack, Queue, Deque, Ring); both repositories now pin X_eTaL bcdd353,
 and answers this file in its `docs/X_eTaL-algorithms-asks.md`, where
 these asks are written `alg DS0` ... `alg DS5` (its own asks of
 X_eTaL are its DS1-DS3). It accepts the contract as written. Nothing

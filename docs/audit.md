@@ -1,6 +1,7 @@
 # Capability audit
 
-What the known-good X_eTaL (`XETAL_COMMIT` bee71d5) and
+What the known-good X_eTaL (`XETAL_COMMIT`; found at bee71d5, every
+probe re-run unchanged at bcdd353) and
 X_eTaL-libraries (`LIBRARIES_COMMIT` c7e812e) can do for the
 algorithms in `docs/plan.md`, found by running small programs. Each
 finding has a probe in `audit/`, pinned by reg-rs
