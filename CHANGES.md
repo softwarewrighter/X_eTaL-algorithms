@@ -12,6 +12,7 @@ of the pinned X_eTaL, X_eTaL-libraries or X_eTaL-data-structures.
 
 ## 2026-11-29
 
+- 10:22 `chore` Step 12 (xetal-bump-bcdd353) added and closed against the pin move 99f2b61; the cursor stays on step 6.
 - 10:22 `vendor` X_eTaL pin moved from bee71d5 to bcdd353 (X_eTaL main 2026-11-29: adds the built-ins w_ithout and e_nlist, pads empty text with spaces under t_ake and r_eshape, a help line on error[empty]). Every baseline re-run unchanged (Prefix 4, Processes 5, audit 14, types included); lint clean; site tests, pages and both headless Chrome checks pass; asks X1-X3 still open at the new pin.
 
 ## 2026-11-28

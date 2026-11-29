@@ -1,0 +1,1 @@
+Move the X_eTaL pin (XETAL_COMMIT) from bee71d5 to bcdd353 (X_eTaL main 2026-11-29: w_ithout, e_nlist, empty text padded with spaces, a help line on error[empty]), re-run every baseline and the gate, and recheck asks X1-X3 at the new pin.

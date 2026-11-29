@@ -1,0 +1,1 @@
+X_eTaL pin moved bee71d5 -> bcdd353 in its own commit; every baseline (9 library, 14 audit) unchanged, full gate passes (site, pages, headless Chrome included); asks X1-X3 still open.
