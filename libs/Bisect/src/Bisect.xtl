@@ -1,0 +1,181 @@
+## Bisect: searching, written out.
+## Linear search three ways (the textbook loop, a mask, the built-in
+## i_ndexOf beside them), binary search iterative and recursive with
+## the probes it makes, the lower and upper bounds, the same bounds as
+## a whole-array count (where x goes is one more than the number of
+## items below it), every query at once, and exponential and
+## interpolation search with their probe counts.
+## Import it with an alias of your choice: "bi:" u_se< "Bisect".
+## Put libs/Bisect/src on XETAL_PATH; the reference is libs/Bisect/docs.
+## Names with l: are exported; those under h: are private to this file.
+## Positions are 1-origin and 0 means not found. The searches that
+## bisect take a vector sorted ascending. Traced functions return
+## (result, states, counts): states one row per probe, counts as each
+## function's comment lists them.
+
+### Linear search
+
+## The textbook loop's state: (v, x, i), stepping i until a match.
+h:s_can := { (v, x, i) ->
+  i > t_ally v ? 0
+  x = i s_elect v ? i
+  h:s_can (v, x, i + 1)
+}
+
+## v bi:l_inear x: the first position of x in v by the textbook loop,
+## one comparison per item until a match; 0 if absent.
+l:l_inear := { v x -> h:s_can (v, x, 1) }
+
+## v bi:l_inearMask x: the same as an array: compare every item at
+## once, keep the first 1 of the mask; 0 if absent.
+l:l_inearMask := { v x -> w := w_here v = x; 0 = t_ally w ? 0; f_irst w }
+
+## v bi:l_inearCount x: the comparisons the textbook loop makes: the
+## position of the match, or n when x is absent.
+l:l_inearCount := { v x -> p := v l:l_inear x; p = 0 ? t_ally v; p }
+
+### Binary search
+
+## The iterative search's state: (v, x, lo, hi): x, if present, is
+## between positions lo and hi.
+h:b_in := { (v, x, lo, hi) ->
+  lo > hi ? 0
+  mid := (lo + hi) d_iv 2
+  y := mid s_elect v
+  y = x ? mid
+  y < x ? h:b_in (v, x, mid + 1, hi)
+  h:b_in (v, x, lo, mid - 1)
+}
+
+## v bi:b_inary x: a position of x in the sorted v by binary search
+## (any one of equal items); 0 if absent. Each probe halves the range
+## left: at most floor(log2 n) + 1 probes.
+l:b_inary := { v x -> h:b_in (v, x, 1, t_ally v) }
+
+## v bi:b_inaryRec x: the same by recursion on halves of the vector
+## itself, SICP style: look at the middle, then search the half that
+## can hold x (its positions offset back into v's).
+l:b_inaryRec := { v x ->
+  0 = t_ally v ? 0
+  mid := (1 + t_ally v) d_iv 2
+  y := mid s_elect v
+  y = x ? mid
+  y < x ? h:o_ffset (mid, (mid d_rop v) l:b_inaryRec x)
+  ((mid - 1) t_ake v) l:b_inaryRec x
+}
+
+## A position p found in a part that starts after k items, as a
+## position in the whole; 0 stays 0.
+h:o_ffset := { (k, p) -> p = 0 ? 0; k + p }
+
+## The traced search's state: (v, x, lo, hi, rows).
+h:b_tr := { (v, x, lo, hi, rows) ->
+  lo > hi ? (0, rows)
+  mid := (lo + hi) d_iv 2
+  y := mid s_elect v
+  r := rows c_at 1 3 r_eshape lo c_at hi c_at mid
+  y = x ? (mid, r)
+  y < x ? h:b_tr (v, x, mid + 1, hi, r)
+  h:b_tr (v, x, lo, mid - 1, r)
+}
+
+## v bi:b_inaryTrace x: binary search traced: (position or 0, states,
+## counts), states one row (lo, hi, mid) per probe, counts (probes).
+l:b_inaryTrace := { v x ->
+  (p, rows) := h:b_tr (v, x, 1, t_ally v, 0 3 r_eshape 0)
+  (p, rows, 1 r_eshape t_ally rows)
+}
+
+### Bounds
+
+## The bound search's state: (v, x, lo, hi, strict): the answer is in
+## lo to hi; an item counts as below x when it is less (or, strict,
+## at most) x.
+h:b_ound := { (v, x, lo, hi, strict) ->
+  lo >= hi ? lo
+  mid := (lo + hi) d_iv 2
+  y := mid s_elect v
+  (h:b_elow (y, x, strict)) ? h:b_ound (v, x, mid + 1, hi, strict)
+  h:b_ound (v, x, lo, mid, strict)
+}
+
+## Whether item y counts as below x: less than x, or, strict, at most x.
+h:b_elow := { (y, x, strict) -> strict ? y <= x; y < x }
+
+## v bi:l_ower x: the first position whose item is at least x (n + 1
+## when there is none): where x goes before its equals. By bisection.
+l:l_ower := { v x -> h:b_ound (v, x, 1, 1 + t_ally v, 0) }
+
+## v bi:u_pper x: the first position whose item is greater than x
+## (n + 1 when there is none): where x goes after its equals.
+l:u_pper := { v x -> h:b_ound (v, x, 1, 1 + t_ally v, 1) }
+
+## v bi:l_owerArray x: the lower bound as one count: one more than the
+## number of items below x. No bisection: n comparisons at once, the
+## array way, and the law bi:l_ower must agree with.
+l:l_owerArray := { v x -> 1 + '+ r_/ v < x }
+
+## v bi:l_owers xs: the lower bound of every x in xs at once: a table
+## of comparisons (one row per query), each row counted.
+l:l_owers := { v xs -> 1 + '+ r_/_2 xs '> t_able v }
+
+## v bi:c_ount x: how many items equal x: upper bound minus lower bound.
+l:c_ount := { v x -> (v l:u_pper x) - v l:l_ower x }
+
+## v bi:f_ind x: the first position of x in the sorted v, 0 if absent:
+## the lower bound, if the item there is x.
+l:f_ind := { v x ->
+  p := v l:l_ower x
+  p > t_ally v ? 0
+  x = p s_elect v ? p
+  0
+}
+
+### Exponential and interpolation search
+
+## The galloping state: (v, x, b): double b until item b is at least x
+## or b passes the end.
+h:g_allop := { (v, x, b, probes) ->
+  b > t_ally v ? (b, probes)
+  (b s_elect v) >= x ? (b, probes + 1)
+  h:g_allop (v, x, 2 * b, probes + 1)
+}
+
+## The bound search counting its probes: (v, x, lo, hi, probes).
+h:c_ounted := { (v, x, lo, hi, probes) ->
+  lo >= hi ? (lo, probes)
+  mid := (lo + hi) d_iv 2
+  (mid s_elect v) < x ? h:c_ounted (v, x, mid + 1, hi, probes + 1)
+  h:c_ounted (v, x, lo, mid, probes + 1)
+}
+
+## v bi:e_xponential x: the lower bound by exponential search: probe
+## positions 1, 2, 4, ... until one holds x or more, then bisect the
+## last gap. (position, probes): about 2 log2 p probes for an answer at
+## p, so cheaper than binary search when x is near the front.
+l:e_xponential := { v x ->
+  (b, p1) := h:g_allop (v, x, 1, 0)
+  h:c_ounted (v, x, 1 + b d_iv 2, b m_in 1 + t_ally v, p1)
+}
+
+## The interpolation state: (v, x, lo, hi, probes).
+h:i_nterp := { (v, x, lo, hi, probes) ->
+  lo > hi ? (0, probes)
+  a := lo s_elect v
+  b := hi s_elect v
+  x < a ? (0, probes)
+  x > b ? (0, probes)
+  a = b ? (lo, probes + 1)
+  mid := lo + ((x - a) * hi - lo) d_iv b - a
+  y := mid s_elect v
+  y = x ? (mid, probes + 1)
+  y < x ? h:i_nterp (v, x, mid + 1, hi, probes + 1)
+  h:i_nterp (v, x, lo, mid - 1, probes + 1)
+}
+
+## v bi:i_nterpolation x: a position of x in the sorted Ints v by
+## interpolation search, which guesses where x lies from the values at
+## the ends of the range, as one looks up a name in a phone book.
+## (position or 0, probes): about log2 log2 n probes on evenly spread
+## values, up to n on skewed ones.
+l:i_nterpolation := { v x -> h:i_nterp (v, x, 1, t_ally v, 0) }

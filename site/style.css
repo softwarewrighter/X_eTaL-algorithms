@@ -209,3 +209,6 @@ table.states td, table.states th { padding: 2px 12px; text-align: right; border-
   background: var(--card); font-family: "JuliaMono", Menlo, ui-monospace, monospace; font-size: .85rem; }
 .cell.changed { background: #e5dbff; border-color: #9775fa; color: #1d1d1f; }
 input.vector { font-family: "JuliaMono", Menlo, ui-monospace, monospace; padding: 4px 6px; }
+.cell.out { opacity: .3; }
+.cell.index { border: none; background: none; color: var(--muted); font-size: .75rem; }
+.cells-note { margin-left: 10px; color: var(--muted); font-size: .8rem; white-space: nowrap; }

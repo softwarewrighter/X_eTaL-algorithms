@@ -1,0 +1,7 @@
+Binary search for 110: 2 probes
+item 12 is 110: found
+lower bound
+Probes, search by search
+interpolation
+The program X_eTaL ran
+build (host

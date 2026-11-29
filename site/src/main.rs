@@ -2,6 +2,7 @@
 //! in the browser.
 
 mod app;
+mod bisect_page;
 mod prefix_page;
 
 fn main() {

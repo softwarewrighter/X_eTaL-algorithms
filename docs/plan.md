@@ -246,7 +246,7 @@ traces and comparisons.
    difference arrays for range updates; range sums from a prefix
    table; Hillis-Steele and Blelloch scans as level-by-level states
    with their work and depth counts (the bridge to X_eTaL-gpu); demo.
-6. **bisect.** Library `Bisect`: linear search (textbook recursion,
+6. **bisect.** (Done; live.) Library `Bisect`: linear search (textbook recursion,
    `i_ndexOf`, a mask), binary search iterative and recursive with its
    probe trace, lower and upper bounds, the whole-array bound (`'+ r_/
    v < x`, the count of smaller items, a law), every query at once,

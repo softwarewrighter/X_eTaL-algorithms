@@ -122,6 +122,8 @@ pub fn app() -> Html {
     let path = web_sys::window().and_then(|w| w.location().pathname().ok()).unwrap_or_default();
     if path.contains("/prefix") {
         html! { <crate::prefix_page::PrefixPage /> }
+    } else if path.contains("/bisect") {
+        html! { <crate::bisect_page::BisectPage /> }
     } else {
         html! { <ProcessesPage /> }
     }

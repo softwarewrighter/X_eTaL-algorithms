@@ -1,0 +1,29 @@
+#!/usr/bin/env xetal
+# Bisect: one question, asked four ways. Run with "just demo Bisect search".
+"bi:" u_se< "Bisect"
+v := 10 * r_ange 1000
+
+### Linear search compares item by item: 730 comparisons to find 7300
+v bi:l_inear 7300
+v bi:l_inearCount 7300
+
+### Binary search halves the range at each probe: 8 probes here, at most floor(log2 1000) + 1 = 10
+(p, probes, counts) := v bi:b_inaryTrace 7300
+p
+probes
+counts
+
+### The bounds, and the same bound as one whole-array count
+w := 10 20 20 20 30
+w bi:l_ower 20
+w bi:u_pper 20
+w bi:l_owerArray 20
+w bi:c_ount 20
+w bi:l_owers 5 20 25 99
+
+### Exponential search gallops 1, 2, 4, ...: cheap near the front
+v bi:e_xponential 30
+v bi:e_xponential 7300
+
+### Interpolation search guesses from the ends: 1 probe on even values
+v bi:i_nterpolation 7300

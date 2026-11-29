@@ -1,0 +1,59 @@
+#!/usr/bin/env xetal
+# Bisect: the laws, on seeded random inputs (the tests run with
+# --seed 1): sorted vectors with repeats, queries inside and outside
+# their range. The searches agree with each other, with the built-in
+# i_ndexOf and m_ember?, and with X_eTaL-libraries' Search p_osition
+# and Lists b_search (independent oracles); binary search never makes
+# more than floor(log2 n) + 1 probes. Run with "just run Bisect laws".
+"bi:" u_se< "Bisect"
+"ch:" u_se< "Check"
+"sr:" u_se< "Search"
+"li:" u_se< "Lists"
+## u:s_orted! n: n random Ints from 1 to 100, sorted (with repeats).
+u:s_orted! := { n -> s_ort r_oll! n r_eshape 100 }
+qs := (r_oll! 40 r_eshape 120) - 10
+## u:e_ach v f: f applied with v to every query in qs.
+u:o_ver := { v f_ -> '{ q -> v f_ q } e_ach qs }
+### Linear search, on unsorted vectors
+w := r_oll! 50 r_eshape 100
+## u:i_ndex q: the built-in's answer, 0 for absent.
+u:i_ndex := { q -> p := w i_ndexOf q; p > t_ally w ? 0; p }
+a := "linear search: loop = mask = i_ndexOf" ch:t_est ((w u:o_ver 'bi:l_inear) ch:i_s 'u:i_ndex e_ach qs) ch:a_nd (w u:o_ver 'bi:l_inear) ch:i_s w u:o_ver 'bi:l_inearMask
+### Binary search on sorted vectors of every length 1 to 40
+## u:b_in! n: binary search (both forms) finds x exactly when x is in v, at an item equal to x.
+u:b_in! := { n ->
+  v := u:s_orted! n
+  r := v u:o_ver 'bi:b_inary
+  r2 := v u:o_ver 'bi:b_inaryRec
+  hit := qs m_ember? v
+  '& r_/ ((r > 0) = hit) c_at ((r2 > 0) = hit) c_at (qs = (r m_ax 1) s_elect v) >= hit
+}
+ns := r_ange 40
+b := "binary search: found exactly the members, at equal items" ch:t_est ch:t_rue 'u:b_in! e_ach ns
+## u:b_ounds! n: the bounds agree with the whole-array count and the oracles.
+u:b_ounds! := { n ->
+  v := u:s_orted! n
+  lo := v u:o_ver 'bi:l_ower
+  up := v u:o_ver 'bi:u_pper
+  '& r_/ (lo = v u:o_ver 'bi:l_owerArray) c_at (lo = v bi:l_owers qs) c_at ((up - 1) = v li:b_search qs) c_at ((v u:o_ver 'bi:f_ind) = v sr:p_osition qs) c_at ((v u:o_ver 'bi:c_ount) = '{ q -> '+ r_/ v = q } e_ach qs)
+}
+c := "bounds = count of smaller items; upper - 1 = li:b_search; find = sr:p_osition; count = equal items" ch:t_est ch:t_rue 'u:b_ounds! e_ach ns
+## u:p_robes! n: the most probes binary search makes over all queries.
+u:p_robes! := { n -> v := u:s_orted! n; 'm_ax r_/ '{ q -> (_, _, k) := v bi:b_inaryTrace q; f_irst k } e_ach qs }
+## u:l_og2 n: floor of log2 n, by counting powers of 2 at most n.
+u:l_og2 := { n -> '+ r_/ 1 d_rop (2 ^ (r_ange 8) - 1) <= n }
+d := "binary search probes <= floor(log2 n) + 1" ch:t_est ch:t_rue ('u:p_robes! e_ach ns) <= 1 + 'u:l_og2 e_ach ns
+### Exponential and interpolation search
+## u:e_xp! n: exponential search lands on the lower bound.
+u:e_xp! := { n -> v := u:s_orted! n; '& r_/ (v u:o_ver 'bi:l_ower) = v u:o_ver '{ v q -> (p, _) := v bi:e_xponential q; p } }
+e := "exponential search finds the lower bound" ch:t_est ch:t_rue 'u:e_xp! e_ach ns
+## u:i_nt! n: interpolation search on distinct sorted Ints finds exactly the members.
+u:i_nt! := { n -> v := u_nique u:s_orted! n; r := v u:o_ver '{ v q -> (p, _) := v bi:i_nterpolation q; p }; '& r_/ ((r > 0) = qs m_ember? v) c_at (qs = (r m_ax 1) s_elect v) >= qs m_ember? v }
+f := "interpolation search finds exactly the members" ch:t_est ch:t_rue 'u:i_nt! e_ach ns
+## Evenly spread values: one probe each; values crowded at one end: many.
+even := 10 * r_ange 1000
+skew := (r_ange 999) c_at 1000000
+## u:i_probes v q: the probes interpolation search takes for q.
+u:i_probes := { v q -> (_, k) := v bi:i_nterpolation q; k }
+g := "interpolation: 1 probe on even values, many on skewed" ch:t_est (('{ q -> even u:i_probes q } e_ach 10 5000 9990) ch:i_s 1 1 1) ch:a_nd ch:t_rue 100 < skew u:i_probes 999
+ch:r_eport a ch:a_nd b ch:a_nd c ch:a_nd d ch:a_nd e ch:a_nd f ch:a_nd g

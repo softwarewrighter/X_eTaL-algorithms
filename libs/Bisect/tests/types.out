@@ -1,0 +1,14 @@
+l:l_inear : Eq a => a -> a -> Int
+l:l_inearMask : Eq a => a -> a -> Int
+l:l_inearCount : Eq a => a -> a -> Int
+l:b_inary : Ord a => a -> a -> Int
+l:b_inaryRec : Ord a => a -> a -> Int
+l:b_inaryTrace : Ord a => a -> a -> (Int, Int, Int)
+l:l_ower : Ord a => a -> a -> Int
+l:u_pper : Ord a => a -> a -> Int
+l:l_owerArray : Ord a => a -> a -> Int
+l:l_owers : Ord a => a -> a -> Int
+l:c_ount : Ord a => a -> a -> Int
+l:f_ind : Ord a => a -> a -> Int
+l:e_xponential : (Ord a, Num b) => a -> a -> (Int, b)
+l:i_nterpolation : Num a => Int -> Int -> (Int, a)

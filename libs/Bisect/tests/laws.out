@@ -1,0 +1,8 @@
+ok: linear search: loop = mask = i_ndexOf
+ok: binary search: found exactly the members, at equal items
+ok: bounds = count of smaller items; upper - 1 = li:b_search; find = sr:p_osition; count = equal items
+ok: binary search probes <= floor(log2 n) + 1
+ok: exponential search finds the lower bound
+ok: interpolation search finds exactly the members
+ok: interpolation: 1 probe on even values, many on skewed
+7 checks, all passed
