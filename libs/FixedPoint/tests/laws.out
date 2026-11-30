@@ -1,0 +1,11 @@
+ok: square roots = the built-in s_qrt
+ok: cube roots cubed give x back
+ok: the golden ratio: (1 + sqrt 5) / 2, and g = 1 + 1/g
+ok: a fixed point is fixed: cos p = p
+ok: damped: settles within 30 steps; undamped: never (100 steps)
+ok: undamped guesses swing between 1 and x
+ok: Newton: fewer steps than halving, the same root
+ok: halvings: ceil log2 (width / 1e-10) or fewer
+ok: half-interval finds the zero of random lines
+ok: the numerical derivative of x^2 at 3 is near 6
+10 checks, all passed

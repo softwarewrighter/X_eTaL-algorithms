@@ -252,7 +252,7 @@ traces and comparisons.
    v < x`, the count of smaller items, a law), every query at once,
    exponential and interpolation search with probe counts; agreement
    with Lists' `b_search` and Search's `p_osition`; demo.
-7. **fixed-points.** Library `FixedPoint` (SICP 1.3): fixed-point
+7. **fixed-points.** (Done; live.) Library `FixedPoint` (SICP 1.3): fixed-point
    iteration to a tolerance with its trace, average damping, the
    half-interval method, Newton's method from a numerical derivative,
    square and cube roots and the golden ratio as applications; laws

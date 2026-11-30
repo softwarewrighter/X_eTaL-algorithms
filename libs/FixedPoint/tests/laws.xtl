@@ -1,0 +1,38 @@
+#!/usr/bin/env xetal
+# FixedPoint: the laws, on seeded random inputs (the tests run with
+# --seed 1). A fixed point is fixed: f of the result is the result.
+# The roots agree with the built-in s_qrt and with cubing; the golden
+# ratio agrees with its closed form (1 + sqrt 5) / 2. Damping makes
+# the square-root search settle; without it the search never does.
+# Newton's method takes fewer steps than halving. Run with
+# "just run FixedPoint laws".
+"fx:" u_se< "FixedPoint"
+"ch:" u_se< "Check"
+xs := (f_loat r_oll! 30 r_eshape 100000) / 100
+## u:c_lose a b: whether a and b are within 1e-9, relative to b's size.
+u:c_lose := { a b -> (a_bs a - b) <= 1e-9 * 1 m_ax a_bs b }
+a := "square roots = the built-in s_qrt" ch:t_est ch:t_rue (('fx:s_qrt e_ach xs) u:c_lose s_qrt xs) & ('fx:s_qrtNewton e_ach xs) u:c_lose s_qrt xs
+b := "cube roots cubed give x back" ch:t_est ch:t_rue '{ x -> c := fx:c_ubeRoot x; (c * c * c) u:c_lose x } e_ach xs
+g := fx:g_olden @
+c := "the golden ratio: (1 + sqrt 5) / 2, and g = 1 + 1/g" ch:t_est ch:t_rue (g u:c_lose 0.5 * 1 + s_qrt 5.0) & g u:c_lose 1 + 1 / g
+p := 'c_os fx:f_ixedPoint 1.0
+d := "a fixed point is fixed: cos p = p" ch:t_est ch:t_rue (c_os p) u:c_lose p
+## u:s_ettled x: (steps, settled) of the damped search for sqrt x.
+u:s_ettled := { x -> (_, _, k) := fx:s_qrtTrace x; k }
+## u:s_wings x: (steps, settled) of the undamped search for sqrt x.
+u:s_wings := { x -> (_, _, k) := fx:s_qrtUndampedTrace x; k }
+e := "damped: settles within 30 steps; undamped: never (100 steps)" ch:t_est ch:t_rue ('{ x -> k := u:s_ettled x; (1 = 2 s_elect k) & 30 >= f_irst k } e_ach xs) & '{ x -> (u:s_wings x) m_atch 100 0 } e_ach 2 c_at 1 d_rop xs
+## u:o_ddEven x: the undamped guesses alternate 1, x, 1, x.
+u:o_ddEven := { x -> (_, rows, _) := fx:s_qrtUndampedTrace x; (4 t_ake r_avel rows) m_atch 1.0 c_at x c_at 1.0 c_at x }
+f := "undamped guesses swing between 1 and x" ch:t_est ch:t_rue 'u:o_ddEven e_ach 2.0 9.0 0.25
+## Newton's method against the half-interval method for sqrt 2.
+(_, _, nk) := '{ y -> (y * y) - 2.0 } fx:n_ewtonTrace 1.0
+(hroot, halvings) := '{ y -> (y * y) - 2.0 } fx:h_alfInterval (0.0, 2.0)
+h := "Newton: fewer steps than halving, the same root" ch:t_est ch:t_rue ((f_irst nk) < halvings) & (hroot u:c_lose s_qrt 2.0)
+## Halving narrows 2 to under 1e-10: about log2 (2 / 1e-10) = 34.2 halvings.
+i := "halvings: ceil log2 (width / 1e-10) or fewer" ch:t_est ch:t_rue halvings <= 35
+## u:r_oot! k: a zero of a random line between -1000 and 1000 is a zero.
+u:r_oot! := { k -> z := (f_loat r_oll! 1999) - 1000.0; (r, _) := '{ y -> 3.0 * y - z } fx:h_alfInterval (-1001.0, 1001.0); 1e-8 > a_bs r - z }
+j := "half-interval finds the zero of random lines" ch:t_est ch:t_rue 'u:r_oot! e_ach r_ange 20
+k := "the numerical derivative of x^2 at 3 is near 6" ch:t_est ch:t_rue 1e-5 > a_bs 6.0 - '{ y -> y * y } fx:d_eriv 3.0
+ch:r_eport a ch:a_nd b ch:a_nd c ch:a_nd d ch:a_nd e ch:a_nd f ch:a_nd h ch:a_nd i ch:a_nd j ch:a_nd k

@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `chore`
 agentrail bookkeeping (step complete, saga archive), `vendor` a move
 of the pinned X_eTaL, X_eTaL-libraries or X_eTaL-data-structures.
 
+## 2026-11-30
+
+- 09:30 `lib` FixedPoint (step 7): functions as arguments and results after SICP 1.3, all plain higher-order functions (no macro, plan A8): `fx:f_ixedPoint` (to 1e-10, at most 1000 steps) and its trace `(last, guesses, (steps, settled))`, `fx:a_verageDamp`, the square root damped (with its trace) and undamped (traced: swings 1, x, 1, x and never settles), the cube root, the golden ratio, a numerical derivative, Newton's step, method and trace, the square root by Newton, and the half-interval method `(zero, halvings)` refusing ends of the same sign (`error[same-signs]`). Tests: basics; 10 laws on seeded random x (both square roots = the built-in `s_qrt`, cube roots cube back, the golden ratio's closed form and g = 1 + 1/g, cos p = p, damped settles and undamped never, Newton beats halving, at most 35 halvings, random lines' zeros, the derivative); the refusal; types; the demo. Site: the FixedPoint page (choose x; the damped search and Newton guess by guess, the undamped swing, the four answers beside the built-in; the program), in the catalog, build, gate and check-live.
+
 ## 2026-11-29
 
 - 10:55 `docs` CLAUDE.md rule 14: a cloud agent checking all X_eTaL repositories also pushes here; this repository's session is the main agent and owns merging its work (fetch and rebase before each commit and push; CHANGES.md conflicts keep both entries in time order; re-run the whole gate after a pin move), the user's decision.

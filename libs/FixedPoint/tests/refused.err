@@ -1,0 +1,9 @@
+error[same-signs]: the values at the two ends must have opposite signs
+   --> ../src/FixedPoint.xtl:118:23
+    |
+118 |   (ga > 0) = gb > 0 ? "same-signs" []S_IGNAL "the values at the two ends must have opposite signs"
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ::: refused.xtl:6:1
+    |
+  6 | '{ x -> (x * x) + 1.0 } fx:h_alfInterval (-1.0, 1.0)
+    | ---------------------------------------------------- called from the program here

@@ -1,0 +1,14 @@
+l:f_ixedPoint : (Float -> Float) -> Float -> Float
+l:f_ixedPointTrace : (Float -> Float) -> Float -> (Float, Float, Int)
+l:a_verageDamp : (Float -> Float) -> Float -> Float
+l:s_qrt : Float -> Float
+l:s_qrtTrace : Float -> (Float, Float, Int)
+l:s_qrtUndampedTrace : Float -> (Float, Float, Int)
+l:c_ubeRoot : Float -> Float
+l:g_olden : Unit -> Float
+l:d_eriv : (Float -> Float) -> Float -> Float
+l:n_ewtonStep : (Float -> Float) -> Float -> Float
+l:n_ewton : (Float -> Float) -> Float -> Float
+l:n_ewtonTrace : (Float -> Float) -> Float -> (Float, Float, Int)
+l:s_qrtNewton : Float -> Float
+l:h_alfInterval : (Num a, Num b) => (Float -> a) -> (Float, Float) -> (Float, b)

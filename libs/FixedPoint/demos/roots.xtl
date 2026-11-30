@@ -1,0 +1,30 @@
+#!/usr/bin/env xetal
+# FixedPoint: functions as arguments and results (SICP 1.3).
+# Run with "just demo FixedPoint roots".
+"fx:" u_se< "FixedPoint"
+
+### A fixed point: apply cos until it stops changing
+'c_os fx:f_ixedPoint 1.0
+
+### The square root of 2 is the fixed point of y -> 2 / y, but the
+### search swings 1, 2, 1, 2, ... and never settles
+(u, swings, uk) := fx:s_qrtUndampedTrace 2.0
+8 t_ake r_avel swings
+uk
+
+### Average damping (the mean of y and 2 / y) makes it settle in 5 steps
+(r, guesses, k) := fx:s_qrtTrace 2.0
+guesses
+k
+
+### The same idea gives the cube root and the golden ratio
+fx:c_ubeRoot 27.0
+fx:g_olden @
+
+### Newton's method: a zero of x^3 - 2x - 5 from 3, as a fixed point
+(n, steps, nk) := '{ x -> ((x * x * x) - 2.0 * x) - 5.0 } fx:n_ewtonTrace 3.0
+n
+nk
+
+### The half-interval method: pi as the zero of sin between 2 and 4
+'s_in fx:h_alfInterval (2.0, 4.0)

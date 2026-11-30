@@ -3,6 +3,7 @@
 
 mod app;
 mod bisect_page;
+mod fixed_point_page;
 mod prefix_page;
 
 fn main() {

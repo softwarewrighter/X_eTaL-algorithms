@@ -1,0 +1,7 @@
+Damped: settled after 5 steps
+Undamped: not settled after 100 steps
+Newton's method: settled after
+1.414213562373095
+half-interval
+The program X_eTaL ran
+build (host

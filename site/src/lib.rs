@@ -6,6 +6,7 @@
 //! number and line they show is one X_eTaL printed.
 
 pub mod bisect;
+pub mod fixed_point;
 pub mod prefix;
 pub mod processes;
 
@@ -13,6 +14,7 @@ pub mod processes;
 pub const PROCESSES: &str = include_str!("../../libs/Processes/src/Processes.xtl");
 pub const PREFIX: &str = include_str!("../../libs/Prefix/src/Prefix.xtl");
 pub const BISECT: &str = include_str!("../../libs/Bisect/src/Bisect.xtl");
+pub const FIXED_POINT: &str = include_str!("../../libs/FixedPoint/src/FixedPoint.xtl");
 /// X_eTaL-libraries' Strings at LIBRARIES_COMMIT (Processes imports it).
 pub const STRINGS: &str = include_str!("../../work/libraries/libs/Strings/src/Strings.xtl");
 
@@ -23,7 +25,8 @@ pub fn install() -> Result<(), String> {
     xetal_play::add_library("Strings.xtl", STRINGS)?;
     xetal_play::add_library("Processes.xtl", PROCESSES)?;
     xetal_play::add_library("Prefix.xtl", PREFIX)?;
-    xetal_play::add_library("Bisect.xtl", BISECT)
+    xetal_play::add_library("Bisect.xtl", BISECT)?;
+    xetal_play::add_library("FixedPoint.xtl", FIXED_POINT)
 }
 
 /// Run `src` (seed 1) and return what it printed, or X_eTaL's error.

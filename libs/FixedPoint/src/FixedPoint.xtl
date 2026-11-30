@@ -1,0 +1,120 @@
+## FixedPoint: functions as arguments and results, after SICP 1.3.
+## A fixed point of f is an x with f x = x; many numerical methods are
+## a search for one: start from a guess and apply f until the guess
+## stops changing. Average damping makes an oscillating search settle;
+## Newton's method finds a zero of g as a fixed point of x - g x / g' x;
+## the half-interval method closes in on a zero from both sides. The
+## square root, the cube root and the golden ratio fall out as
+## applications. Every method is a plain function taking functions:
+## no macro is needed (plan A8).
+## Import it with an alias of your choice: "fx:" u_se< "FixedPoint".
+## Put libs/FixedPoint/src on XETAL_PATH; the reference is libs/FixedPoint/docs.
+## Names with l: are exported; those under h: are private to this file.
+## Numbers are Floats; the tolerance is 1e-10 and a search stops after
+## 1000 steps whether or not it has settled. Traced functions return
+## (result, states, counts): states one row per guess, counts (steps,
+## 1 if it settled else 0).
+
+### Fixed points
+
+## The search's state: (guess, steps left): apply f until two guesses
+## are within 1e-10, or no steps are left.
+h:s_earch := { f_ (g, left) ->
+  n := f_ g
+  1e-10 > a_bs n - g ? n
+  left <= 1 ? n
+  'f_ h:s_earch (n, left - 1)
+}
+
+## 'f fx:f_ixedPoint guess: a fixed point of f near guess: f applied
+## until the guess stops changing (within 1e-10; at most 1000 steps).
+l:f_ixedPoint := { f_ g -> 'f_ h:s_earch (g, 1000) }
+
+## The traced search's state: (guess, rows, steps left).
+h:t_race := { f_ (g, rows, left) ->
+  n := f_ g
+  r := rows c_at 1 1 r_eshape n
+  1e-10 > a_bs n - g ? (n, r, (t_ally r) c_at 1)
+  left <= 1 ? (n, r, (t_ally r) c_at 0)
+  'f_ h:t_race (n, r, left - 1)
+}
+
+## 'f fx:f_ixedPointTrace guess: the search traced, at most 100 steps:
+## (the last guess, every guess as a row from the first, (guesses
+## after the first, 1 if it settled else 0)).
+l:f_ixedPointTrace := { f_ g ->
+  (n, rows, counts) := 'f_ h:t_race (g, 1 1 r_eshape g, 100)
+  (n, rows, (counts - 1 0))
+}
+
+## 'f fx:a_verageDamp x: the average of x and f x. Damping f this way
+## keeps its fixed points and calms a search that would oscillate.
+l:a_verageDamp := { f_ x -> 0.5 * x + f_ x }
+
+### Applications
+
+## fx:s_qrt x: the square root of x, the fixed point of y -> x / y,
+## average-damped (undamped, the search swings between two guesses
+## forever: see fx:s_qrtUndampedTrace).
+l:s_qrt := { x -> '{ y -> '{ z -> x / z } l:a_verageDamp y } l:f_ixedPoint 1.0 }
+
+## fx:s_qrtTrace x: the damped square-root search traced.
+l:s_qrtTrace := { x -> '{ y -> '{ z -> x / z } l:a_verageDamp y } l:f_ixedPointTrace 1.0 }
+
+## fx:s_qrtUndampedTrace x: the square-root search without damping,
+## traced from 1.0: it alternates 1, x, 1, x, ... and never settles
+## (for x other than 1).
+l:s_qrtUndampedTrace := { x -> '{ y -> x / y } l:f_ixedPointTrace 1.0 }
+
+## fx:c_ubeRoot x: the cube root of x, the fixed point of y -> x / y^2,
+## average-damped.
+l:c_ubeRoot := { x -> '{ y -> '{ z -> x / z * z } l:a_verageDamp y } l:f_ixedPoint 1.0 }
+
+## fx:g_olden @: the golden ratio, the fixed point of x -> 1 + 1 / x.
+l:g_olden := { @ -> '{ x -> 1 + 1 / x } l:f_ixedPoint 1.0 }
+
+### Newton's method
+
+## 'g fx:d_eriv x: the derivative of g at x, numerically: the slope
+## over a step of 1e-7.
+l:d_eriv := { g_ x -> ((g_ x + 1e-7) - g_ x) / 1e-7 }
+
+## 'g fx:n_ewtonStep x: one step of Newton's method: x - g x / g' x.
+l:n_ewtonStep := { g_ x -> x - (g_ x) / 'g_ l:d_eriv x }
+
+## 'g fx:n_ewton guess: a zero of g near guess by Newton's method, the
+## fixed point of its step.
+l:n_ewton := { g_ x0 -> '{ x -> 'g_ l:n_ewtonStep x } l:f_ixedPoint x0 }
+
+## 'g fx:n_ewtonTrace guess: Newton's method traced.
+l:n_ewtonTrace := { g_ x0 -> '{ x -> 'g_ l:n_ewtonStep x } l:f_ixedPointTrace x0 }
+
+## fx:s_qrtNewton x: the square root of x as the zero of y -> y^2 - x
+## by Newton's method from 1.0.
+l:s_qrtNewton := { x -> '{ y -> (y * y) - x } l:n_ewton 1.0 }
+
+### The half-interval method
+
+## The halving state: (a, b, ga, steps): ga is the sign of g a; the zero
+## is between a and b.
+h:h_alve := { g_ (a, b, ga, steps) ->
+  m := 0.5 * a + b
+  1e-10 > a_bs b - a ? (m, steps)
+  gm := g_ m
+  gm = 0 ? (m, steps + 1)
+  (gm > 0) = ga ? 'g_ h:h_alve (m, b, ga, steps + 1)
+  'g_ h:h_alve (a, m, ga, steps + 1)
+}
+
+## 'g fx:h_alfInterval (a, b): a zero of g between a and b, where g a
+## and g b have opposite signs, by halving the interval until it is
+## narrower than 1e-10: (the zero, the halvings). Ends with the same
+## sign are refused (error[same-signs]).
+l:h_alfInterval := { g_ (a, b) ->
+  ga := g_ a
+  gb := g_ b
+  ga = 0 ? (a, 0)
+  gb = 0 ? (b, 0)
+  (ga > 0) = gb > 0 ? "same-signs" []S_IGNAL "the values at the two ends must have opposite signs"
+  'g_ h:h_alve (a, b, ga > 0, 0)
+}

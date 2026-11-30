@@ -1,6 +1,6 @@
 number = 7
 slug = "fixed-points"
-status = "pending"
+status = "in-progress"
 description = "Library FixedPoint (alias fx:, SICP 1.3): fixed-point iteration to a toleranc..."
 role = "production"
 context_files = []

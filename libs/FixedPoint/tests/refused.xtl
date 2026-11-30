@@ -1,0 +1,6 @@
+#!/usr/bin/env xetal
+# FixedPoint: the half-interval method needs values of opposite sign at
+# the two ends; x^2 + 1 is positive at both, so the call is refused
+# (error[same-signs], pinned with its exit status).
+"fx:" u_se< "FixedPoint"
+'{ x -> (x * x) + 1.0 } fx:h_alfInterval (-1.0, 1.0)

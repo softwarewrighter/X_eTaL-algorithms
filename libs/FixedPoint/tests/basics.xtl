@@ -1,0 +1,25 @@
+#!/usr/bin/env xetal
+# FixedPoint: every function on small inputs. Run with "just run FixedPoint basics".
+"fx:" u_se< "FixedPoint"
+### Fixed points
+'c_os fx:f_ixedPoint 1.0
+'{ y -> s_in y + c_os y } fx:f_ixedPoint 1.0
+fx:g_olden @
+### Square roots, damped and undamped, and their traces
+fx:s_qrt 2.0
+(r, guesses, counts) := fx:s_qrtTrace 2.0
+guesses
+counts
+(u, swings, ucounts) := fx:s_qrtUndampedTrace 2.0
+6 t_ake r_avel swings
+ucounts
+fx:c_ubeRoot 27.0
+### Newton's method: the square root of 2, and a zero of x^3 - 2x - 5 from 3
+'{ x -> (x * x) - 2.0 } fx:d_eriv 3.0
+fx:s_qrtNewton 2.0
+(n, steps, ncounts) := '{ x -> ((x * x * x) - 2.0 * x) - 5.0 } fx:n_ewtonTrace 3.0
+n
+ncounts
+### The half-interval method: a zero of sin between 2 and 4, and of x^3 - 2x - 3 between 1 and 2
+'s_in fx:h_alfInterval (2.0, 4.0)
+'{ x -> ((x * x * x) - 2.0 * x) - 3.0 } fx:h_alfInterval (1.0, 2.0)
