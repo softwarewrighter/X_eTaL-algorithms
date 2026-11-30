@@ -1,0 +1,1 @@
+FixedPoint library (fx:): fixed point + trace, average damp, sqrt damped/undamped traces, cube root, golden, numerical derivative, Newton (+trace), half-interval with same-signs refusal. 10 laws vs s_qrt and closed forms. Live page: four ways to a square root.
