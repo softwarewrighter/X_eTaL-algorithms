@@ -1,8 +1,9 @@
 number = 8
 slug = "elementary-sorts"
-status = "in-progress"
+status = "completed"
 description = "Library Sorting (alias so:): bubble (early exit), selection, insertion and Sh..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:05:07"
-commits = []
+completed_at = "2026-12-01T16:58:53"
+commits = ["1b7f99cf486528c124beffa4a8f431ded5b900a9"]
