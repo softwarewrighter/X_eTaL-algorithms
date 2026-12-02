@@ -58,7 +58,7 @@ Ints.)
 
 | Function | Type | What |
 | -------- | ---- | ---- |
-| `so:s_orted? v` | `Ord a => a -> Int` | 1 if every neighbor pair is in order (fewer than two items are) |
+| `so:s_orted? v` | `Ord a => a -> Int` | 1 if every neighbor pair is in order (fewer than two items are): v without its last item compared with v without its first, `(-1 d_rop v) <= 1 d_rop v` |
 | `a so:p_ermutation? b` | `Eq a => a -> a -> Int` | 1 if b has the items of a, each as many times |
 | `so:i_nversions v` | `Ord a => a -> Int` | the pairs out of order: the swaps bubble and insertion sort make |
 
@@ -135,10 +135,9 @@ vectors of lengths 0 to 30 with items 1 to 10 (so with repeats):
   loop is a pass or a sinking item, at most n frames.
 - A traced sort keeps every state: n rows of n items. Fine for
   teaching sizes, not for large inputs.
-- `so:s_orted?` compares the vector without its last item against the
-  vector without its first: `2 '<= n_wise v` would be the array idiom,
-  but `n_wise` takes a function `a -> a -> a` and so refuses a
-  comparison of Floats or Chars (ask X4, audit A12).
+- `so:s_orted?` checks a vector. Whether the rows of a matrix are in
+  order needs a comparison of whole rows, not item by item; it is not
+  here yet.
 
 ## Demos
 

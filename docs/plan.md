@@ -257,7 +257,7 @@ traces and comparisons.
    half-interval method, Newton's method from a numerical derivative,
    square and cube roots and the golden ratio as applications; laws
    (the result is a fixed point within tolerance); demo.
-8. **elementary-sorts.** (Done; live; ask X4.) Library `Sorting`: bubble (with early exit),
+8. **elementary-sorts.** (Done; live.) Library `Sorting`: bubble (with early exit),
    selection, insertion and Shell sort written out, each with a traced
    variant (frames and comparison and swap counts); properties
    (`so:s_orted?`, `so:p_ermutation?`, stability on keyed items (a tuple of key and item vectors, A13));
@@ -339,3 +339,10 @@ a push.
   the `libs/<Name>/src` layout at the same X_eTaL pin and accepts the
   contract (C1-C10), so the pin is the same mechanism; first pinned by
   Windows (Saga 1 step 10).
+- **Q6. Sorted rows of a matrix.** `so:s_orted?` compares items, so it
+  checks a vector. Checking that the rows of a matrix are in order
+  (the order `s_ort` gives a matrix) needs a comparison of whole rows,
+  item by item until they differ; `(-1 d_rop m) <= 1 d_rop m` compares
+  item by item instead. Raised in review of ask X4 (dropped). Open:
+  decided if a library here sorts rows (advanced sorts, step 9, or
+  later), as a written-out lexicographic comparison first.

@@ -196,7 +196,8 @@ l:r_ankSort := { v -> v a_mend (l:r_anks v, v) }
 ### Properties
 
 ## so:s_orted? v: whether v is in ascending order: every neighbor pair
-## in order (fewer than two items are).
+## in order (fewer than two items are): v without its last item against
+## v without its first, item by item.
 l:s_orted? := { v -> 2 > t_ally v ? 1; '& r_/ (-1 d_rop v) <= 1 d_rop v }
 
 ## a so:p_ermutation? b: whether b has the same items as a, each as
