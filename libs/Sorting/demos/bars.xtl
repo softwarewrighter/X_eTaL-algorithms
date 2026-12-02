@@ -1,0 +1,50 @@
+#!/usr/bin/env xetal
+# Sorting: the elementary sorts, watched. Each state of a traced sort is
+# drawn as bars (one column per item, as tall as the item), the states
+# side by side from the start to sorted; under each picture,
+# (comparisons, swaps). Run with "just demo Sorting bars".
+"so:" u_se< "Sorting"
+## u:b_ars v: v as a column chart: a # for each unit of each item.
+u:b_ars := { v -> (1 + (r_ev r_ange 'm_ax r_/ v) '<= t_able v) s_elect " #" }
+## u:f_ilm rows: every state's bars, a blank column after each.
+u:f_ilm := { rows -> u:b_ars r_avel rows c_at_2 ((t_ally rows) c_at 1) r_eshape 0 }
+v := 5 2 4 6 1 3
+
+### Bubble sort: the largest left sinks to the end of each pass
+(b, bRows, bCounts) := so:b_ubbleTrace v
+u:f_ilm bRows
+bCounts
+
+### Selection sort: the least of the rest comes to the front
+(s, sRows, sCounts) := so:s_electionTrace v
+u:f_ilm sRows
+sCounts
+
+### Insertion sort: each item sinks into the sorted part before it
+(i, iRows, iCounts) := so:i_nsertionTrace v
+u:f_ilm iRows
+iCounts
+
+### Shell sort: gap 3, then gap 1 on nearly sorted items
+(h, hRows, hCounts) := so:s_hellTrace v
+u:f_ilm hRows
+hCounts
+
+### The worst case for bubble and insertion: reversed input
+# One swap per inversion: 8 items reversed have 28.
+w := r_ev r_ange 8
+so:i_nversions w
+(b2, r2, bubbleCounts) := so:b_ubbleTrace w
+(i2, q2, insertionCounts) := so:i_nsertionTrace w
+(s2, z2, selectionCounts) := so:s_electionTrace w
+(h2, y2, shellCounts) := so:s_hellTrace w
+bubbleCounts
+insertionCounts
+selectionCounts
+shellCounts
+
+### Stable and not: sort cards by number, suits in tow
+# Equal numbers keep their order (h before s) in insertion sort, not in
+# selection sort, which swaps the 2 of hearts past the 2 of spades.
+so:i_nsertionBy (2 2 1, "hsd")
+so:s_electionBy (2 2 1, "hsd")

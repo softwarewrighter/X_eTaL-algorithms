@@ -1,0 +1,2 @@
+command = "../scripts/xt run a12-nwise-compare.xtl"
+exit_code = 1

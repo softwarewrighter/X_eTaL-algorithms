@@ -1,10 +1,12 @@
-//! The site's pages (Processes, Prefix), every value computed by X_eTaL
+//! The site's pages (Processes, Prefix, Bisect, FixedPoint, Sorting),
+//! every value computed by X_eTaL
 //! in the browser.
 
 mod app;
 mod bisect_page;
 mod fixed_point_page;
 mod prefix_page;
+mod sorting_page;
 
 fn main() {
     console_error_panic_hook::set_once();

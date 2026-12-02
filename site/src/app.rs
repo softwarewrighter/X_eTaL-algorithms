@@ -124,6 +124,8 @@ pub fn app() -> Html {
         html! { <crate::prefix_page::PrefixPage /> }
     } else if path.contains("/fixed-point") {
         html! { <crate::fixed_point_page::FixedPointPage /> }
+    } else if path.contains("/sorting") {
+        html! { <crate::sorting_page::SortingPage /> }
     } else if path.contains("/bisect") {
         html! { <crate::bisect_page::BisectPage /> }
     } else {

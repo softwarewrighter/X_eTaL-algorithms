@@ -1,0 +1,18 @@
+l:b_ubble : Ord a => a -> a
+l:b_ubbleTrace : Ord a => a -> (a, a, Int)
+l:b_ubbleBy : Ord a => (a, b) -> (a, b)
+l:s_election : Ord a => a -> a
+l:s_electionTrace : Ord a => a -> (a, a, Int)
+l:s_electionBy : Ord a => (a, b) -> (a, b)
+l:i_nsertion : Ord a => a -> a
+l:i_nsertionTrace : (Ord a, Num b) => a -> (a, a, b)
+l:i_nsertionBy : Ord a => (a, b) -> (a, b)
+l:g_aps : Int -> Int
+l:s_hell : Ord a => a -> a
+l:s_hellTrace : (Ord a, Num b) => a -> (a, a, b)
+l:s_hellBy : Ord a => (a, b) -> (a, b)
+l:r_anks : Ord a => a -> Int
+l:r_ankSort : Ord a => a -> a
+l:s_orted? : Ord a => a -> Int
+l:p_ermutation? : Eq a => a -> a -> Int
+l:i_nversions : Ord a => a -> Int

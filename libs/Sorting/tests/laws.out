@@ -1,0 +1,10 @@
+ok: every sort agrees with s_ort (lengths 0 to 30)
+ok: output is ordered and has the same items
+ok: reversed: bubble and insertion n(n-1)/2 each; selection n(n-1)/2, n/2 swaps
+ok: sorted: n-1 comparisons for bubble and insertion, n(n-1)/2 for selection, no swaps
+ok: bubble and insertion: one swap per inversion; Shell: at most that
+ok: the ranks are g_rade g_rade v
+ok: bubble and insertion are stable: keyed items in g_rade's order
+ok: selection and Shell are not: equal keys reordered
+ok: insertion's states: one per item, from v to sorted
+9 checks, all passed

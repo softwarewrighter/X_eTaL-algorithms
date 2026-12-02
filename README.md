@@ -61,12 +61,12 @@ shorter.
 | [Prefix](libs/Prefix/README.md) ([live](https://softwarewrighter.github.io/X_eTaL-algorithms/prefix/)) | `px:` | the running total written out: the textbook loop, exclusive and suffix scans, differences, range sums and range updates from a prefix table, Hillis-Steele and Blelloch scans level by level with their work counted |
 | [Bisect](libs/Bisect/README.md) ([live](https://softwarewrighter.github.io/X_eTaL-algorithms/bisect/)) | `bi:` | searching written out: linear search, binary search with every probe, lower and upper bounds (and as one whole-array count), every query at once, exponential and interpolation search |
 | [FixedPoint](libs/FixedPoint/README.md) ([live](https://softwarewrighter.github.io/X_eTaL-algorithms/fixed-point/)) | `fx:` | functions as arguments (SICP 1.3): fixed points to a tolerance with their trace, average damping, Newton's method, the half-interval method; square and cube roots and the golden ratio |
-| Sorting (planned) | `so:` | elementary and advanced sorts written out, with traces and counts |
+| [Sorting](libs/Sorting/README.md) ([live](https://softwarewrighter.github.io/X_eTaL-algorithms/sorting/)) | `so:` | the elementary sorts written out: bubble, selection, insertion and Shell sort, each traced (a state per step, comparisons and swaps) and keyed (stable or not); the rank sort as the array form; sortedness, permutation and inversion counts (advanced sorts next) |
 | Windows (planned) | `wi:` | sliding windows, moving aggregates, two pointers, maximum subarray |
 
 ## Status
 
-Early: four libraries are done and live, Processes, Prefix, Bisect and FixedPoint. Processes is done (its laws checked against
+Early: five libraries are done and live, Processes, Prefix, Bisect, FixedPoint and Sorting. Processes is done (its laws checked against
 X_eTaL-libraries' Combinatorics and Numbers) and
 [live](https://softwarewrighter.github.io/X_eTaL-algorithms/processes/):
 choose n and see the recursive process's expansion, the iterative
@@ -75,7 +75,8 @@ value computed by the pinned X_eTaL in the browser. Prefix's page takes
 your own numbers and shows both parallel scans level by level;
 Bisect's draws every probe of a binary search over numbers you type;
 FixedPoint's finds a square root four ways and shows why damping
-matters. The
+matters; Sorting's steps four sorts through your numbers side by side,
+with their counts and which are stable. The
 next libraries follow in order, each with its page.
 [`docs/plan.md`](docs/plan.md) has the architecture decisions and the
 roadmap; [`docs/xetal-asks.md`](docs/xetal-asks.md) is what this

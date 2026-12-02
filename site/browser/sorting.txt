@@ -1,0 +1,12 @@
+Bubble sort
+state 1 of 6
+39 comparisons, 20 swaps in all
+Shell sort
+state 1 of 22
+26 comparisons, 8 swaps in all
+10 items with 20 inversions
+Stable or not
+marked: where selection sort's order differs
+every sort agrees with the built-in s_ort
+The program X_eTaL ran
+build (host

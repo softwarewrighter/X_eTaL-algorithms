@@ -1,6 +1,6 @@
 number = 8
 slug = "elementary-sorts"
-status = "pending"
+status = "in-progress"
 description = "Library Sorting (alias so:): bubble (early exit), selection, insertion and Sh..."
 role = "production"
 context_files = []

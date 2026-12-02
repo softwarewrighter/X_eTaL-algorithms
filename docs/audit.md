@@ -26,6 +26,7 @@ them. Measured on an Apple-silicon Mac, release build.
 | A9 | A `.xtlm` macro reads its argument's source text | `a9-macro.xtlm`, `a9-macro-use.xtl` | labeling a computation with its source is a macro's job |
 | A10 | `[]TS` gives the time to the millisecond | `a10-timing.xtl` | rough timings in a program; real ones outside |
 | A11 | A tuple pattern rebinds an immutable name without an error (a bug) | `a11-pattern-rebind.xtl` | distinct names in every pattern; ask X3 |
+| A12 | `n_wise` of a comparison works only on Ints | `a12-nwise-compare.xtl` | sortedness of Floats and Chars by two `d_rop`s; ask X4 |
 
 ## A1. Recursion depth
 
@@ -154,6 +155,17 @@ Found writing the Prefix demo (after the audit): `a := 1` then `(a, c)
 is `error[rebind]`. The probe pins today's behavior; when X_eTaL
 refuses the pattern, the baseline changes and ask X3 is landed. Until
 then, every pattern here binds names not yet bound.
+
+## A12. A window of a comparison
+
+Found writing Sorting's `so:s_orted?` (after the audit): `2 '<= n_wise
+v`, whether each neighbor pair is in order, gives `1 0` for `1 3 2`,
+but for Floats or Chars the program is refused when it is type
+checked (`error[type-mismatch]: expected Int, found Float`): `n_wise`
+takes a function `a -> a -> a`, and a comparison's result, 0 or 1, is
+an Int whatever it compares. The same test written with two `d_rop`s,
+`'& r_/ (-1 d_rop v) <= 1 d_rop v`, works for every ordered type. Ask
+X4; until it lands, the libraries use the `d_rop` form.
 
 ## Nothing blocks Saga 1
 

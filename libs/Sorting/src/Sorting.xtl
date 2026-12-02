@@ -1,0 +1,214 @@
+## Sorting: the elementary sorts, written out.
+## Bubble sort (stopping after a pass with no swap), selection sort,
+## insertion sort and Shell sort, as the textbook loops (guarded
+## recursion, writes by a_mend), each with a traced variant and a keyed
+## variant that carries items along with their keys; the rank sort, the
+## array form, places every item at once from n^2 comparisons; and the
+## properties a sort's output has (ordered, the same items).
+## Import it with an alias of your choice: "so:" u_se< "Sorting".
+## Put libs/Sorting/src on XETAL_PATH; the reference is libs/Sorting/docs.
+## Names with l: are exported; those under h: are private to this file.
+## Every sort is ascending. Traced functions return (result, states,
+## counts): states one row per outer step (the start, then the vector
+## after each pass, placement or insertion), counts (comparisons, swaps)
+## where a swap exchanges two items. Keyed functions take (keys, items),
+## two vectors of one length, and return both in key order.
+## A write copies the vector (docs/audit.md A3), so a textbook sort's
+## time here is not its textbook complexity; its counts are.
+
+### Shared machinery
+
+## v with items i and j exchanged.
+h:s_wap := { (v, i, j) -> v a_mend (i c_at j, (j s_elect v) c_at i s_elect v) }
+
+## v with items i and j exchanged when x is 1, else v.
+h:s_wapIf := { (v, i, j, x) -> x ? h:s_wap (v, i, j); v }
+
+## The states so far, with row v appended when tracing (tr is 1).
+h:r_ecord := { (rows, v, tr) -> tr ? rows c_at (1 c_at t_ally v) r_eshape v; rows }
+
+## The first states: v as one row when tracing, else no rows.
+h:s_tart := { (v, tr) -> tr ? (1 c_at t_ally v) r_eshape v; (0 c_at t_ally v) r_eshape v }
+
+## Run a sort's loop f on v: its state (keys, positions, states,
+## comparisons, swaps, tracing), the positions telling where each key
+## came from. Returns (keys, positions, states, comparisons, swaps).
+h:r_un := { f_ (v, tr) -> f_ (v, r_ange t_ally v, h:s_tart (v, tr), 0, 0, tr) }
+
+## The sorted vector by loop f.
+h:p_lain := { f_ v -> (w, _, _, _, _) := 'f_ h:r_un (v, 0); w }
+
+## The sort by loop f traced: (sorted, states, (comparisons, swaps)).
+h:t_raced := { f_ v -> (w, _, rows, c, s) := 'f_ h:r_un (v, 1); (w, rows, c c_at s) }
+
+## The keyed sort by loop f: (keys, items) in key order.
+h:k_eyed := { f_ (keys, items) -> (w, p, _, _, _) := 'f_ h:r_un (keys, 0); (w, p s_elect items) }
+
+### Bubble sort
+
+## One pass's state: (k, p, i, last, c, s): compare items i and i+1,
+## exchange them if out of order, for i up to last - 1.
+h:b_pass := { (k, p, i, last, c, s) ->
+  i >= last ? (k, p, c, s)
+  x := (i s_elect k) > (i + 1) s_elect k
+  h:b_pass (h:s_wapIf (k, i, i + 1, x), h:s_wapIf (p, i, i + 1, x), i + 1, last, c + 1, s + x)
+}
+
+## The passes' state: (k, p, last, rows, c, s, tr): a pass over items
+## 1 to last leaves the largest of them at last; stop when a pass
+## exchanges nothing or one item is left.
+h:b_passes := { (k, p, last, rows, c, s, tr) ->
+  last < 2 ? (k, p, rows, c, s)
+  (k2, p2, c2, s2) := h:b_pass (k, p, 1, last, c, s)
+  r2 := h:r_ecord (rows, k2, tr)
+  s2 = s ? (k2, p2, r2, c2, s2)
+  h:b_passes (k2, p2, last - 1, r2, c2, s2, tr)
+}
+
+## Bubble sort's loop on the shared state.
+h:b_ubble := { (k, p, rows, c, s, tr) -> h:b_passes (k, p, t_ally k, rows, c, s, tr) }
+
+## so:b_ubble v: v sorted by bubble sort: passes of neighbor exchanges,
+## each shorter by one, until a pass exchanges nothing. n(n-1)/2
+## comparisons at most, n - 1 on sorted input; one swap per inversion.
+l:b_ubble := { v -> 'h:b_ubble h:p_lain v }
+
+## so:b_ubbleTrace v: bubble sort traced, one state per pass.
+l:b_ubbleTrace := { v -> 'h:b_ubble h:t_raced v }
+
+## so:b_ubbleBy (keys, items): bubble sort on keys, items carried
+## along. Stable: equal keys keep their order.
+l:b_ubbleBy := { (keys, items) -> 'h:b_ubble h:k_eyed (keys, items) }
+
+### Selection sort
+
+## The minimum's state: (k, j, m, c): the least of the items before j
+## (from where the search began) is at m.
+h:m_in := { (k, j, m, c) ->
+  j > t_ally k ? (m, c)
+  (j s_elect k) < m s_elect k ? h:m_in (k, j + 1, j, c + 1)
+  h:m_in (k, j + 1, m, c + 1)
+}
+
+## Selection sort's loop: (k, p, i, rows, c, s, tr): find the least of
+## items i to n, exchange it into place i (when it is not already there).
+h:s_el := { (k, p, i, rows, c, s, tr) ->
+  i >= t_ally k ? (k, p, rows, c, s)
+  (m, c2) := h:m_in (k, i + 1, i, c)
+  x := m != i
+  k2 := h:s_wapIf (k, i, m, x)
+  h:s_el (k2, h:s_wapIf (p, i, m, x), i + 1, h:r_ecord (rows, k2, tr), c2, s + x, tr)
+}
+
+## Selection sort's loop on the shared state.
+h:s_election := { (k, p, rows, c, s, tr) -> h:s_el (k, p, 1, rows, c, s, tr) }
+
+## so:s_election v: v sorted by selection sort: the least item into
+## place 1, the least of the rest into place 2, and so on. Always
+## n(n-1)/2 comparisons; at most n - 1 swaps.
+l:s_election := { v -> 'h:s_election h:p_lain v }
+
+## so:s_electionTrace v: selection sort traced, one state per place.
+l:s_electionTrace := { v -> 'h:s_election h:t_raced v }
+
+## so:s_electionBy (keys, items): selection sort on keys, items carried
+## along. Not stable: a swap can carry an item past its equals.
+l:s_electionBy := { (keys, items) -> 'h:s_election h:k_eyed (keys, items) }
+
+### Insertion sort and Shell sort
+
+## Sinking item j: (k, p, j, g, c, s): exchange it with the item g
+## places before while that one is greater.
+h:s_ink := { (k, p, j, g, c, s) ->
+  j <= g ? (k, p, c, s)
+  ((j - g) s_elect k) <= j s_elect k ? (k, p, c + 1, s)
+  h:s_ink (h:s_wap (k, j - g, j), h:s_wap (p, j - g, j), j - g, g, c + 1, s + 1)
+}
+
+## Insertion's loop with gap g: (k, p, j, g, rows, c, s, tr): items j
+## onward sink, each among the items a multiple of g before it.
+h:i_ns := { (k, p, j, g, rows, c, s, tr) ->
+  j > t_ally k ? (k, p, rows, c, s)
+  (k2, p2, c2, s2) := h:s_ink (k, p, j, g, c, s)
+  h:i_ns (k2, p2, j + 1, g, h:r_ecord (rows, k2, tr), c2, s2, tr)
+}
+
+## Insertion sort's loop on the shared state.
+h:i_nsertion := { (k, p, rows, c, s, tr) -> h:i_ns (k, p, 2, 1, rows, c, s, tr) }
+
+## so:i_nsertion v: v sorted by insertion sort: each item in turn sinks
+## into the sorted items before it. n - 1 comparisons on sorted input,
+## n(n-1)/2 on reversed; one swap per inversion.
+l:i_nsertion := { v -> 'h:i_nsertion h:p_lain v }
+
+## so:i_nsertionTrace v: insertion sort traced, one state per item.
+l:i_nsertionTrace := { v -> 'h:i_nsertion h:t_raced v }
+
+## so:i_nsertionBy (keys, items): insertion sort on keys, items carried
+## along. Stable: an item never sinks past an equal one.
+l:i_nsertionBy := { (keys, items) -> 'h:i_nsertion h:k_eyed (keys, items) }
+
+## Shell sort's gaps for n items: n halved (rounding down) until 1.
+h:g_aps := { (n, gs) -> n < 1 ? gs; h:g_aps (n d_iv 2, gs c_at n) }
+
+## so:g_aps n: Shell's gaps for n items: n/2, n/4, ..., 1 (rounded down).
+l:g_aps := { n -> h:g_aps (n d_iv 2, 0 r_eshape 0) }
+
+## Shell's loop: insertion with each gap in turn.
+h:s_hellGaps := { (k, p, gs, rows, c, s, tr) ->
+  0 = t_ally gs ? (k, p, rows, c, s)
+  g := f_irst gs
+  (k2, p2, r2, c2, s2) := h:i_ns (k, p, g + 1, g, rows, c, s, tr)
+  h:s_hellGaps (k2, p2, 1 d_rop gs, r2, c2, s2, tr)
+}
+
+## Shell sort's loop on the shared state.
+h:s_hell := { (k, p, rows, c, s, tr) -> h:s_hellGaps (k, p, l:g_aps t_ally k, rows, c, s, tr) }
+
+## so:s_hell v: v sorted by Shell sort: insertion sort among items a gap
+## apart, for gaps so:g_aps n, ending with gap 1 (plain insertion on
+## nearly sorted items). Each swap removes at least one inversion.
+l:s_hell := { v -> 'h:s_hell h:p_lain v }
+
+## so:s_hellTrace v: Shell sort traced, one state per item sunk.
+l:s_hellTrace := { v -> 'h:s_hell h:t_raced v }
+
+## so:s_hellBy (keys, items): Shell sort on keys, items carried along.
+## Not stable: a long-gap exchange can pass an equal item.
+l:s_hellBy := { (keys, items) -> 'h:s_hell h:k_eyed (keys, items) }
+
+### The array form
+
+## so:r_anks v: where each item goes: one more than the items less than
+## it, plus the equal items before it. One table of comparisons, no
+## loop; the same as g_rade g_rade v.
+l:r_anks := { v ->
+  n := r_ange t_ally v
+  less := '+ r_/_2 v '> t_able v
+  ties := '+ r_/_2 (v '= t_able v) & n '> t_able n
+  1 + less + ties
+}
+
+## so:r_ankSort v: v sorted by its ranks: each item written to its
+## place at once. Stable; n^2 comparisons and no swap.
+l:r_ankSort := { v -> v a_mend (l:r_anks v, v) }
+
+### Properties
+
+## so:s_orted? v: whether v is in ascending order: every neighbor pair
+## in order (fewer than two items are).
+l:s_orted? := { v -> 2 > t_ally v ? 1; '& r_/ (-1 d_rop v) <= 1 d_rop v }
+
+## a so:p_ermutation? b: whether b has the same items as a, each as
+## many times.
+l:p_ermutation? := { a b ->
+  (t_ally a) != t_ally b ? 0
+  '& r_/ ('+ r_/_2 a '= t_able a) = '+ r_/_2 a '= t_able b
+}
+
+## so:i_nversions v: the pairs out of order (an earlier item greater
+## than a later one): the swaps bubble and insertion sort make.
+l:i_nversions := { v ->
+  n := r_ange t_ally v
+  '+ r_/ r_avel (v '> t_able v) & n '< t_able n
+}

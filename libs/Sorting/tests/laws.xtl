@@ -1,0 +1,47 @@
+#!/usr/bin/env xetal
+# Sorting: the laws, on seeded random inputs (the tests run with
+# --seed 1). Every sort agrees with the built-in s_ort; its output is
+# ordered and has the same items; the counts match their formulas on
+# reversed and sorted input; bubble and insertion sort make one swap
+# per inversion; the stable sorts agree with g_rade on keyed items.
+# Run with "just run Sorting laws".
+"so:" u_se< "Sorting"
+"ch:" u_se< "Check"
+## u:r_and! n: n random Ints from 1 to 10 (so with repeats).
+u:r_and! := { n -> r_oll! n r_eshape 10 }
+vs := 'u:r_and! m_ap 0 c_at r_ange 30
+## 'f u:o_ver bs: f of each boxed vector in bs.
+u:o_ver := { f_ bs -> '{ b -> f_ d_isclose b } e_ach bs }
+## u:a_ll v: every sort of v.
+u:a_ll := { v -> (so:b_ubble v, so:s_election v, so:i_nsertion v, so:s_hell v, so:r_ankSort v) }
+## u:a_gree v: every sort of v equals s_ort v.
+u:a_gree := { v -> s := s_ort v; (b, c, d, e, f) := u:a_ll v; (b m_atch s) & (c m_atch s) & (d m_atch s) & (e m_atch s) & f m_atch s }
+a := "every sort agrees with s_ort (lengths 0 to 30)" ch:t_est ch:t_rue 'u:a_gree u:o_ver vs
+## u:p_roper v: Shell sort's output is ordered and a permutation of v.
+u:p_roper := { v -> w := so:s_hell v; (so:s_orted? w) & v so:p_ermutation? w }
+b := "output is ordered and has the same items" ch:t_est ch:t_rue 'u:p_roper u:o_ver vs
+ns := r_ange 12
+## u:c_ounts (f, v): the counts of traced sort f on v.
+u:t_ri := { n -> (n * n - 1) d_iv 2 }
+## u:r_eversed n: (bubble, selection, insertion) counts on n down to 1.
+u:r_eversed := { n -> v := r_ev r_ange n; (_, _, x) := so:b_ubbleTrace v; (_, _, y) := so:s_electionTrace v; (_, _, z) := so:i_nsertionTrace v; x c_at y c_at z }
+c := "reversed: bubble and insertion n(n-1)/2 each; selection n(n-1)/2, n/2 swaps" ch:t_est ch:t_rue '{ n -> t := u:t_ri n; (u:r_eversed n) m_atch t c_at t c_at t c_at (n d_iv 2) c_at t c_at t } e_ach ns
+## u:i_nOrder n: (bubble, selection, insertion, Shell) counts on 1 to n.
+u:i_nOrder := { n -> v := r_ange n; (_, _, x) := so:b_ubbleTrace v; (_, _, y) := so:s_electionTrace v; (_, _, z) := so:i_nsertionTrace v; (_, _, w) := so:s_hellTrace v; x c_at y c_at z c_at w }
+## u:s_hellSorted n: Shell sort's comparisons on sorted input: n - g per gap.
+u:s_hellSorted := { n -> '+ r_/ n - so:g_aps n }
+d := "sorted: n-1 comparisons for bubble and insertion, n(n-1)/2 for selection, no swaps" ch:t_est ch:t_rue '{ n -> (u:i_nOrder n) m_atch (n - 1) c_at 0 c_at (u:t_ri n) c_at 0 c_at (n - 1) c_at 0 c_at (u:s_hellSorted n) c_at 0 } e_ach ns
+## u:s_waps v: (bubble swaps, insertion swaps, Shell swaps, inversions).
+u:s_waps := { v -> (_, _, x) := so:b_ubbleTrace v; (_, _, y) := so:i_nsertionTrace v; (_, _, z) := so:s_hellTrace v; (2 s_elect x) c_at (2 s_elect y) c_at (2 s_elect z) c_at so:i_nversions v }
+e := "bubble and insertion: one swap per inversion; Shell: at most that" ch:t_est ch:t_rue '{ v -> k := u:s_waps v; n := 4 s_elect k; ((2 t_ake k) m_atch n c_at n) & n >= 3 s_elect k } u:o_ver vs
+f := "the ranks are g_rade g_rade v" ch:t_est ch:t_rue '{ v -> (so:r_anks v) m_atch g_rade g_rade v } u:o_ver vs
+## u:s_table v: bubble and insertion keyed by v carry positions as g_rade orders them.
+u:s_table := { v -> p := r_ange t_ally v; g := g_rade v; (_, x) := so:b_ubbleBy (v, p); (_, y) := so:i_nsertionBy (v, p); (x m_atch g) & y m_atch g }
+g := "bubble and insertion are stable: keyed items in g_rade's order" ch:t_est ch:t_rue 'u:s_table u:o_ver vs
+(_, sel) := so:s_electionBy (2 2 1, 1 2 3)
+(_, she) := so:s_hellBy (2 2 2 1, 1 2 3 4)
+h := "selection and Shell are not: equal keys reordered" ch:t_est ch:t_rue (sel m_atch 3 2 1) & she m_atch 4 1 3 2
+## u:f_rames v: insertion's trace: n rows, first v, last sorted.
+u:f_rames := { v -> (w, rows, _) := so:i_nsertionTrace v; ((t_ally rows) = t_ally v) & ((1 s_elect rows) m_atch v) & ((t_ally rows) s_elect rows) m_atch w }
+i := "insertion's states: one per item, from v to sorted" ch:t_est ch:t_rue 'u:f_rames u:o_ver 1 d_rop vs
+ch:r_eport a ch:a_nd b ch:a_nd c ch:a_nd d ch:a_nd e ch:a_nd f ch:a_nd g ch:a_nd h ch:a_nd i

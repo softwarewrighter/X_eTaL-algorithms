@@ -257,12 +257,18 @@ traces and comparisons.
    half-interval method, Newton's method from a numerical derivative,
    square and cube roots and the golden ratio as applications; laws
    (the result is a fixed point within tolerance); demo.
-8. **elementary-sorts.** Library `Sorting`: bubble (with early exit),
+8. **elementary-sorts.** (Done; live; ask X4.) Library `Sorting`: bubble (with early exit),
    selection, insertion and Shell sort written out, each with a traced
    variant (frames and comparison and swap counts); properties
    (`so:s_orted?`, `so:p_ermutation?`, stability on keyed items (a tuple of key and item vectors, A13));
    counts checked against their formulas on reversed and sorted inputs;
-   agreement with `s_ort`; demo with bar frames.
+   agreement with `s_ort`; demo with bar frames. As built: one loop per
+   sort carries (keys, positions, states, comparisons, swaps, tracing),
+   so the plain, traced and keyed forms share it; a state is recorded
+   per outer step (pass, placement, insertion), not per comparison, so
+   a trace is n rows; the rank sort (`g_rade g_rade v` as a table of
+   comparisons) is the array form; `so:i_nversions` ties the swap
+   counts of bubble and insertion sort together.
 9. **advanced-sorts.** `Sorting` continued: merge sort (top-down
    recursive and bottom-up by widths), quicksort (functional partition
    by masks, and Lomuto partitioning by `a_mend`), heapsort on an

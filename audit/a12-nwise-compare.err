@@ -1,0 +1,8 @@
+error[type-mismatch]: expected Int, found Float
+  --> a12-nwise-compare.xtl:12:1
+   |
+12 | 2 '<= n_wise 1.5 2.5 2.0
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+   | - a whole-number literal, here an Int
+   |              ----------- this is a Float
+   = help: Int and Float do not mix: `f_loat n` makes a Float of an Int, `f_loor x` or `c_eiling x` an Int of a Float

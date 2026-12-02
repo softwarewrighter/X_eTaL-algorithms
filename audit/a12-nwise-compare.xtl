@@ -1,0 +1,12 @@
+#!/usr/bin/env xetal
+# A12: an improvement (ask X4). n_wise takes a -> a -> a, so a window
+# of a comparison works only on Ints: 2 '<= n_wise asks whether each
+# neighbor pair is in order, and is refused for Floats and Chars (its
+# result, 0 or 1, is an Int). The workaround compares the vector without
+# its last item against the vector without its first. Pinned as it
+# behaves at the pin: the type check refuses the program, nothing runs;
+# accepted, the baseline changes to 1 0, 0, 1, 1 0.
+2 '<= n_wise 1 3 2
+'& r_/ (-1 d_rop 1.5 2.5 2.0) <= 1 d_rop 1.5 2.5 2.0
+'& r_/ (-1 d_rop "abd") <= 1 d_rop "abd"
+2 '<= n_wise 1.5 2.5 2.0
