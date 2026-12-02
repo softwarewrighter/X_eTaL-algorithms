@@ -269,12 +269,24 @@ traces and comparisons.
    a trace is n rows; the rank sort (`g_rade g_rade v` as a table of
    comparisons) is the array form; `so:i_nversions` ties the swap
    counts of bubble and insertion sort together.
-9. **advanced-sorts.** `Sorting` continued: merge sort (top-down
+9. **advanced-sorts.** (Done; live.) `Sorting` continued: merge sort (top-down
    recursive and bottom-up by widths), quicksort (functional partition
    by masks, and Lomuto partitioning by `a_mend`), heapsort on an
    indexed heap vector, counting, radix and bucket sort, quickselect
    and top-k; traces and counts; the comparison table against `s_ort`
-   and `g_rade`.
+   and `g_rade`. As built: merge sort three ways (functional on
+   positions, which gives the stable keyed form and `so:m_erge`;
+   top-down on index ranges writing back by `a_mend`, a state per
+   merge; bottom-up, a state per width), counts (comparisons, moves);
+   the mask quicksort turned out stable (masks keep order); quickselect
+   and top-k share Lomuto's partition and agree with X_eTaL-libraries'
+   Search `k_th` and `t_op`; one stable counting order serves counting
+   sort, radix sort (a state per digit) and bucket sort (distribute by
+   counting order, then one insertion pass); `demos/compare.xtl` is the
+   comparison table, copied into the library page. Heapsort's bound is
+   stated as measured (within 2n floor(log2 n) on every input tested),
+   not proved. The page shows eight sorts on one step slider (radix
+   only for numbers of 0 or more).
 10. **windows.** Library `Windows`: fixed windows by `n_wise`, moving
    aggregates, maximum subarray (Kadane, and its scan form), two
    pointers (pair sum on sorted input, palindromes, partitioning),

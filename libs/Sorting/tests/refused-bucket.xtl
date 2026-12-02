@@ -1,0 +1,5 @@
+#!/usr/bin/env xetal
+# Sorting refuses: bucket sort of a Float outside 0 to under 1
+# (error[range]). Run with "just run Sorting refused-bucket".
+"so:" u_se< "Sorting"
+so:b_ucket 0.5 1.0 0.25

@@ -1,21 +1,35 @@
 //! The Sorting page's model: the program it runs on the reader's
-//! numbers (every elementary sort traced, the keyed sorts, the rank
-//! sort and the built-in s_ort beside them) and its output read back.
+//! numbers (every traced sort, the keyed sorts, the rank sort and the
+//! built-in s_ort beside them) and its output read back.
 
 use crate::{numbers, one, output};
 
-/// The sorts the page traces: (title, the traced function).
-pub const SORTS: [(&str, &str); 4] = [
-    ("Bubble sort", "so:b_ubbleTrace"),
-    ("Selection sort", "so:s_electionTrace"),
-    ("Insertion sort", "so:i_nsertionTrace"),
-    ("Shell sort", "so:s_hellTrace"),
+/// The sorts the page traces: (title, the traced function, what its
+/// second count counts). Radix sort, last, takes no negative number.
+pub const SORTS: [(&str, &str, &str); 8] = [
+    ("Bubble sort", "so:b_ubbleTrace", "swaps"),
+    ("Selection sort", "so:s_electionTrace", "swaps"),
+    ("Insertion sort", "so:i_nsertionTrace", "swaps"),
+    ("Shell sort", "so:s_hellTrace", "swaps"),
+    ("Merge sort, bottom-up", "so:m_ergeUpTrace", "moves"),
+    ("Quicksort (Lomuto)", "so:q_uickLomutoTrace", "swaps"),
+    ("Heapsort", "so:h_eapSortTrace", "swaps"),
+    ("Radix sort", "so:r_adixTrace", "moves"),
 ];
+
+/// The sorts the program traces for `v`: every one, but radix sort only
+/// when no number is negative.
+fn sorts(v: &str) -> &'static [(&'static str, &'static str, &'static str)] {
+    match v.contains('-') {
+        true => &SORTS[..SORTS.len() - 1],
+        false => &SORTS[..],
+    }
+}
 
 /// The program the page runs on the vector `v` (X_eTaL text).
 pub fn program(v: &str) -> String {
     let mut s = format!("\"so:\" u_se< \"Sorting\"\nv := r_avel {v}\nv\n");
-    for (k, (title, f)) in SORTS.iter().enumerate() {
+    for (k, (title, f, _)) in sorts(v).iter().enumerate() {
         s += &format!(
             "# {title}: every state, raveled, then (comparisons, swaps)\n\
              (w{k}, states{k}, counts{k}) := {f} v\n\
@@ -40,6 +54,8 @@ pub fn program(v: &str) -> String {
 #[derive(Clone, Debug, PartialEq)]
 pub struct Trace {
     pub title: &'static str,
+    /// What the second count counts: swaps or moves.
+    pub unit: &'static str,
     pub states: Vec<Vec<i64>>,
     pub comparisons: usize,
     pub swaps: usize,
@@ -64,13 +80,15 @@ pub fn run(v: &str) -> Result<(String, Sorting), String> {
     let src = program(v);
     let text = output(&src)?;
     let out: Vec<&str> = text.lines().collect();
-    if out.len() != 14 {
-        return Err(format!("expected 14 lines of output, got {}", out.len()));
+    let traced = sorts(v);
+    let t = 2 * traced.len();
+    if out.len() != t + 6 {
+        return Err(format!("expected {} lines of output, got {}", t + 6, out.len()));
     }
     let v: Vec<i64> = numbers(out[0])?;
     let n = v.len();
     let mut traces = Vec::new();
-    for (k, (title, _)) in SORTS.iter().enumerate() {
+    for (k, (title, _, unit)) in traced.iter().enumerate() {
         let flat: Vec<i64> = numbers(out[1 + 2 * k])?;
         let counts: Vec<usize> = numbers(out[2 + 2 * k])?;
         if counts.len() != 2 || n == 0 || flat.len() % n != 0 {
@@ -78,6 +96,7 @@ pub fn run(v: &str) -> Result<(String, Sorting), String> {
         }
         traces.push(Trace {
             title,
+            unit,
             states: flat.chunks(n).map(<[i64]>::to_vec).collect(),
             comparisons: counts[0],
             swaps: counts[1],
@@ -88,11 +107,11 @@ pub fn run(v: &str) -> Result<(String, Sorting), String> {
         Sorting {
             v,
             traces,
-            inversions: one(out[9])?,
-            rank_sorted: numbers(out[10])?,
-            builtin: numbers(out[11])?,
-            stable: numbers(out[12])?,
-            unstable: numbers(out[13])?,
+            inversions: one(out[t + 1])?,
+            rank_sorted: numbers(out[t + 2])?,
+            builtin: numbers(out[t + 3])?,
+            stable: numbers(out[t + 4])?,
+            unstable: numbers(out[t + 5])?,
         },
     ))
 }

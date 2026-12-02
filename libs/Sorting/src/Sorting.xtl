@@ -213,3 +213,372 @@ l:i_nversions := { v ->
   n := r_ange t_ally v
   '+ r_/ r_avel (v '> t_able v) & n '< t_able n
 }
+
+### Merge sort
+
+## The merge's state: (k, a, b, i, j, out, c): a and b are positions in
+## key order; out holds the positions merged so far; a's item i and b's
+## item j are next. The smaller key goes first, a's on a tie (stable).
+## Returns (merged positions, comparisons).
+h:m_g := { (k, a, b, i, j, out, c) ->
+  i > t_ally a ? (out c_at (j - 1) d_rop b, c)
+  j > t_ally b ? (out c_at (i - 1) d_rop a, c)
+  x := i s_elect a
+  y := j s_elect b
+  (y s_elect k) < x s_elect k ? h:m_g (k, a, b, i, j + 1, out c_at y, c + 1)
+  h:m_g (k, a, b, i + 1, j, out c_at x, c + 1)
+}
+
+## Merge sort of positions p by keys k, functionally: sort each half,
+## merge them. Returns (positions in key order, comparisons).
+h:m_s := { (k, p) ->
+  2 > t_ally p ? (p, 0)
+  half := (t_ally p) d_iv 2
+  (a, ca) := h:m_s (k, half t_ake p)
+  (b, cb) := h:m_s (k, half d_rop p)
+  h:m_g (k, a, b, 1, 1, 0 t_ake p, ca + cb)
+}
+
+## a so:m_erge b: two ascending vectors merged into one ascending
+## vector, by taking the smaller front item each time (a's on a tie).
+l:m_erge := { a b ->
+  k := a c_at b
+  (p, _) := h:m_g (k, r_ange t_ally a, (t_ally a) + r_ange t_ally b, 1, 1, 0 r_eshape 0, 0)
+  p s_elect k
+}
+
+## so:m_ergeSort v: v sorted by merge sort, functionally: split in
+## half, sort each half the same way, merge. Stable; about n log2 n
+## comparisons whatever the input.
+l:m_ergeSort := { v -> (p, _) := h:m_s (v, r_ange t_ally v); p s_elect v }
+
+## so:m_ergeSortBy (keys, items): merge sort on keys, items carried
+## along. Stable.
+l:m_ergeSortBy := { (keys, items) -> (p, _) := h:m_s (keys, r_ange t_ally keys); (p s_elect keys, p s_elect items) }
+
+## so:m_ergeCount v: the comparisons the functional merge sort makes.
+l:m_ergeCount := { v -> (_, c) := h:m_s (v, r_ange t_ally v); c }
+
+## Merging copies a and b back into k from position lo, one write per
+## item: (k, lo, a, b, i, j, c, m). Returns (k, comparisons, moves).
+h:m_w := { (k, lo, a, b, i, j, c, m) ->
+  na := t_ally a
+  nb := t_ally b
+  (i > na) & j > nb ? (k, c, m)
+  at := lo + i + j - 2
+  i > na ? h:m_w (k a_mend (at, j s_elect b), lo, a, b, i, j + 1, c, m + 1)
+  j > nb ? h:m_w (k a_mend (at, i s_elect a), lo, a, b, i + 1, j, c, m + 1)
+  x := i s_elect a
+  y := j s_elect b
+  y < x ? h:m_w (k a_mend (at, y), lo, a, b, i, j + 1, c + 1, m + 1)
+  h:m_w (k a_mend (at, x), lo, a, b, i + 1, j, c + 1, m + 1)
+}
+
+## Top-down merge sort of items lo to hi of k, the textbook way on index
+## ranges: (k, lo, hi, rows, c, m, tr); a state after each merge.
+h:m_r := { (k, lo, hi, rows, c, m, tr) ->
+  lo >= hi ? (k, rows, c, m)
+  mid := (lo + hi) d_iv 2
+  (k1, r1, c1, m1) := h:m_r (k, lo, mid, rows, c, m, tr)
+  (k2, r2, c2, m2) := h:m_r (k1, mid + 1, hi, r1, c1, m1, tr)
+  a := (1 + mid - lo) t_ake (lo - 1) d_rop k2
+  b := (hi - mid) t_ake mid d_rop k2
+  (k3, c3, m3) := h:m_w (k2, lo, a, b, 1, 1, c2, m2)
+  (k3, h:r_ecord (r2, k3, tr), c3, m3)
+}
+
+## so:m_ergeSortTrace v: top-down merge sort on index ranges, traced: a
+## state per merge (n - 1 of them), counts (comparisons, moves), a move
+## being one item written back.
+l:m_ergeSortTrace := { v ->
+  (w, rows, c, m) := h:m_r (v, 1, t_ally v, h:s_tart (v, 1), 0, 0, 1)
+  (w, rows, c c_at m)
+}
+
+## One bottom-up pass: (k, w, lo, c, m): merge the run of width w at lo
+## with the one after it, then the next pair, to the end.
+h:u_pPass := { (k, w, lo, c, m) ->
+  n := t_ally k
+  n < lo + w ? (k, c, m)
+  hi := n m_in (lo + 2 * w) - 1
+  a := w t_ake (lo - 1) d_rop k
+  b := (1 + hi - lo + w) t_ake (lo + w - 1) d_rop k
+  (k2, c2, m2) := h:m_w (k, lo, a, b, 1, 1, c, m)
+  h:u_pPass (k2, w, lo + 2 * w, c2, m2)
+}
+
+## Bottom-up passes: (k, w, rows, c, m, tr): widths 1, 2, 4, ... until
+## one run is the whole vector.
+h:u_p := { (k, w, rows, c, m, tr) ->
+  w >= t_ally k ? (k, rows, c, m)
+  (k2, c2, m2) := h:u_pPass (k, w, 1, c, m)
+  h:u_p (k2, 2 * w, h:r_ecord (rows, k2, tr), c2, m2, tr)
+}
+
+## so:m_ergeUp v: bottom-up merge sort: merge runs of 1 into runs of 2,
+## those into runs of 4, and so on: no recursion on halves, ceil log2 n
+## passes.
+l:m_ergeUp := { v -> (w, _, _, _) := h:u_p (v, 1, h:s_tart (v, 0), 0, 0, 0); w }
+
+## so:m_ergeUpTrace v: bottom-up merge sort traced, a state per pass,
+## counts (comparisons, moves).
+l:m_ergeUpTrace := { v -> (w, rows, c, m) := h:u_p (v, 1, h:s_tart (v, 1), 0, 0, 1); (w, rows, c c_at m) }
+
+### Quicksort
+
+## so:q_uick v: quicksort as an array program: the first item is the
+## pivot; masks pick the items less than, equal to and greater than it,
+## each in its order, and the less and greater parts are sorted the
+## same way. Stable, as the masks keep order; n(n-1)/2 comparisons with
+## the pivot on sorted input.
+l:q_uick := { v ->
+  2 > t_ally v ? v
+  x := f_irst v
+  (l:q_uick (w_here v < x) s_elect v) c_at ((w_here v = x) s_elect v) c_at l:q_uick (w_here v > x) s_elect v
+}
+
+## Lomuto's loop: (k, hi, i, j, c, s): items lo to i are below the pivot
+## (item hi); item j is compared next and, if below, exchanged to i + 1.
+h:l_oop := { (k, hi, i, j, c, s) ->
+  j >= hi ? (k, i, c, s)
+  (j s_elect k) >= hi s_elect k ? h:l_oop (k, hi, i, j + 1, c + 1, s)
+  h:l_oop (h:s_wapIf (k, i + 1, j, j != i + 1), hi, i + 1, j + 1, c + 1, s + j != i + 1)
+}
+
+## Lomuto's partition of items lo to hi around the last of them: the
+## items below it to its left, the rest to its right. Returns (k, the
+## pivot's place, c, s); an exchange of an item with itself is no swap.
+h:p_artition := { (k, lo, hi, c, s) ->
+  (k2, i, c2, s2) := h:l_oop (k, hi, lo - 1, lo, c, s)
+  q := i + 1
+  (h:s_wapIf (k2, q, hi, q != hi), q, c2, s2 + q != hi)
+}
+
+## Quicksort of items lo to hi in place: (k, lo, hi, rows, c, s, tr), a
+## state after each partition.
+h:q_s := { (k, lo, hi, rows, c, s, tr) ->
+  lo >= hi ? (k, rows, c, s)
+  (k2, q, c2, s2) := h:p_artition (k, lo, hi, c, s)
+  (k3, r3, c3, s3) := h:q_s (k2, lo, q - 1, h:r_ecord (rows, k2, tr), c2, s2, tr)
+  h:q_s (k3, q + 1, hi, r3, c3, s3, tr)
+}
+
+## so:q_uickLomuto v: quicksort in place, the textbook way: partition
+## around the last item (Lomuto), sort each side. Not stable. On
+## distinct items in random order 2(n+1)H(n) - 4n comparisons on average
+## (H(n) = 1 + 1/2 + ... + 1/n; about 1.39 n log2 n for large n);
+## n(n-1)/2 on sorted input (the pivot is then always the largest),
+## with no swaps.
+l:q_uickLomuto := { v -> (w, _, _, _) := h:q_s (v, 1, t_ally v, h:s_tart (v, 0), 0, 0, 0); w }
+
+## so:q_uickLomutoTrace v: Lomuto quicksort traced, a state per
+## partition, counts (comparisons, swaps).
+l:q_uickLomutoTrace := { v -> (w, rows, c, s) := h:q_s (v, 1, t_ally v, h:s_tart (v, 1), 0, 0, 1); (w, rows, c c_at s) }
+
+### Selection by partition
+
+## Quickselect's state: (k, lo, hi, t, rows, c, s, tr): place t is in lo
+## to hi; partition, then keep only the side that holds place t.
+h:q_sel := { (k, lo, hi, t, rows, c, s, tr) ->
+  lo >= hi ? (k, rows, c, s)
+  (k2, q, c2, s2) := h:p_artition (k, lo, hi, c, s)
+  r2 := h:r_ecord (rows, k2, tr)
+  q = t ? (k2, r2, c2, s2)
+  q > t ? h:q_sel (k2, lo, q - 1, t, r2, c2, s2, tr)
+  h:q_sel (k2, q + 1, hi, t, r2, c2, s2, tr)
+}
+
+## Place t of v checked: from 1 to the number of items (error[range]).
+h:p_laceOk := { (t, v) ->
+  (t < 1) | t > t_ally v ? "range" []S_IGNAL "k must be from 1 to the number of items"
+  t
+}
+
+## t so:q_uickSelect v: the t-th smallest item of v (1 is the least) by
+## quickselect: Lomuto partitions, each time keeping only the side that
+## holds place t. On random input a few times n comparisons on average
+## (at most about 3.4n, for the median), not the n log2 n of a sort.
+l:q_uickSelect := { t v ->
+  (w, _, _, _) := h:q_sel (v, 1, t_ally v, h:p_laceOk (t, v), h:s_tart (v, 0), 0, 0, 0)
+  t s_elect w
+}
+
+## t so:q_uickSelectTrace v: quickselect traced: (the item, a state per
+## partition, (comparisons, swaps)).
+l:q_uickSelectTrace := { t v ->
+  (w, rows, c, s) := h:q_sel (v, 1, t_ally v, h:p_laceOk (t, v), h:s_tart (v, 1), 0, 0, 1)
+  (t s_elect w, rows, c c_at s)
+}
+
+## t so:t_opK v: the t largest items, largest first: quickselect puts
+## the (n - t + 1)-th smallest in its place with every larger item after
+## it; only those t are then sorted.
+l:t_opK := { t v ->
+  n := t_ally v
+  (w, _, _, _) := h:q_sel (v, 1, n, 1 + n - h:p_laceOk (t, v), h:s_tart (v, 0), 0, 0, 0)
+  r_ev l:i_nsertion (n - t) d_rop w
+}
+
+### Heapsort
+
+## The larger child of the node whose left child is l, in a heap of n:
+## (its place, comparisons made: 0 when l is the only child).
+h:l_arger := { (k, l, n) ->
+  l = n ? (l, 0)
+  ((l + 1) s_elect k) > l s_elect k ? (l + 1, 1)
+  (l, 1)
+}
+
+## Sifting item i down a max-heap of the first n items: (k, i, n, c, s):
+## exchange it with its larger child while that child is larger.
+## Returns (k, c, s).
+h:s_ift := { (k, i, n, c, s) ->
+  n < 2 * i ? (k, c, s)
+  (m, c1) := h:l_arger (k, 2 * i, n)
+  (m s_elect k) <= i s_elect k ? (k, c + c1 + 1, s)
+  h:s_ift (h:s_wap (k, i, m), m, n, c + c1 + 1, s + 1)
+}
+
+## Building the heap: sift items i, i - 1, ..., 1 down: (k, i, c, s).
+h:b_uild := { (k, i, c, s) ->
+  i < 1 ? (k, c, s)
+  (k2, c2, s2) := h:s_ift (k, i, t_ally k, c, s)
+  h:b_uild (k2, i - 1, c2, s2)
+}
+
+## Extracting: (k, e, rows, c, s, tr): items 1 to e are a heap; the
+## largest, item 1, is exchanged to place e and the new item 1 sifted
+## down a heap one smaller.
+h:e_xtract := { (k, e, rows, c, s, tr) ->
+  e < 2 ? (k, rows, c, s)
+  (k2, c2, s2) := h:s_ift (h:s_wap (k, 1, e), 1, e - 1, c, s + 1)
+  h:e_xtract (k2, e - 1, h:r_ecord (rows, k2, tr), c2, s2, tr)
+}
+
+## Heapsort's run: build, record the heap, extract.
+h:h_eap := { (v, tr) ->
+  (k, c, s) := h:b_uild (v, (t_ally v) d_iv 2, 0, 0)
+  h:e_xtract (k, t_ally k, h:r_ecord (h:s_tart (v, tr), k, tr), c, s, tr)
+}
+
+## so:h_eapify v: v arranged as a max-heap in place: item i is at least
+## items 2i and 2i + 1, so item 1 is the largest. Built bottom-up, from
+## the last parent to the root.
+l:h_eapify := { v -> (k, _, _) := h:b_uild (v, (t_ally v) d_iv 2, 0, 0); k }
+
+## so:h_eap? v: whether v is a max-heap: every item at most its parent
+## (item j's parent is item j div 2).
+l:h_eap? := { v ->
+  2 > t_ally v ? 1
+  j := 1 d_rop r_ange t_ally v
+  '& r_/ ((j d_iv 2) s_elect v) >= 1 d_rop v
+}
+
+## so:h_eapSort v: v sorted by heapsort, in its own heap vector: build a
+## max-heap, then n - 1 times exchange the largest to the end of the
+## heap and sift down the item that replaced it. Each sift compares
+## at most twice per level of the heap, so O(n log n) comparisons on any
+## input (within 2n floor(log2 n) on every input tested); not stable.
+l:h_eapSort := { v -> (w, _, _, _) := h:h_eap (v, 0); w }
+
+## so:h_eapSortTrace v: heapsort traced: states (the input, the heap,
+## then one per extraction), counts (comparisons, swaps).
+l:h_eapSortTrace := { v -> (w, rows, c, s) := h:h_eap (v, 1); (w, rows, c c_at s) }
+
+### Counting, radix and bucket sort
+
+## Counting: (d, i, cs): count items i onward of the keys d (Ints from
+## 1 to the number of slots in cs).
+h:c_ountUp := { (d, i, cs) ->
+  i > t_ally d ? cs
+  x := i s_elect d
+  h:c_ountUp (d, i + 1, cs a_mend (x, 1 + x s_elect cs))
+}
+
+## Placing: (d, i, next, out): item i goes to the next free place for
+## its key, in input order, so equal keys keep their order.
+h:p_lace := { (d, i, next, out) ->
+  i > t_ally d ? out
+  x := i s_elect d
+  at := x s_elect next
+  h:p_lace (d, i + 1, next a_mend (x, at + 1), out a_mend (at, i))
+}
+
+## The stable counting order of keys d, Ints from 1 to m: count each
+## key, a running total of the counts gives each key's first place,
+## then every position is placed. No comparison; n + m steps.
+h:o_rder := { (d, m) ->
+  cs := h:c_ountUp (d, 1, m r_eshape 0)
+  starts := 1 + -1 d_rop 0 c_at '+ s_\ cs
+  h:p_lace (d, 1, starts, (t_ally d) r_eshape 0)
+}
+
+## so:c_ounting v: the Ints v sorted by counting sort: count each value
+## from the least to the greatest, then place every item. No
+## comparison between items; n + m steps for m possible values.
+l:c_ounting := { v ->
+  0 = t_ally v ? v
+  lo := 'm_in r_/ v
+  (h:o_rder (1 + v - lo, 1 + ('m_ax r_/ v) - lo)) s_elect v
+}
+
+## so:c_ountingBy (keys, items): counting sort on Int keys, items
+## carried along. Stable.
+l:c_ountingBy := { (keys, items) ->
+  0 = t_ally keys ? (keys, items)
+  lo := 'm_in r_/ keys
+  p := h:o_rder (1 + keys - lo, 1 + ('m_ax r_/ keys) - lo)
+  (p s_elect keys, p s_elect items)
+}
+
+## Radix passes: (v, p, place, top, rows, mv, tr): p is the order so
+## far; each pass orders it stably by the digit at place (1, 10, 100,
+## ...) until place passes the largest item.
+h:r_adix := { (v, p, place, top, rows, mv, tr) ->
+  place > top ? (p s_elect v, rows, mv)
+  d := 1 + ((p s_elect v) d_iv place) m_od 10
+  p2 := (h:o_rder (d, 10)) s_elect p
+  h:r_adix (v, p2, 10 * place, top, h:r_ecord (rows, p2 s_elect v, tr), mv + t_ally v, tr)
+}
+
+## Radix sort's run, refusing negative items (error[negative]).
+h:r_adixRun := { (v, tr) ->
+  0 = t_ally v ? (v, h:s_tart (v, tr), 0)
+  0 > 'm_in r_/ v ? "negative" []S_IGNAL "radix sort takes Ints from 0 up"
+  h:r_adix (v, r_ange t_ally v, 1, 'm_ax r_/ v, h:s_tart (v, tr), 0, tr)
+}
+
+## so:r_adix v: the Ints v (0 or more) sorted by radix sort, least
+## significant digit first: a stable counting sort by the ones digit,
+## then the tens, and so on; one pass per digit of the largest item.
+l:r_adix := { v -> (w, _, _) := h:r_adixRun (v, 0); w }
+
+## so:r_adixTrace v: radix sort traced: a state per digit, counts (0
+## comparisons, moves: n per pass).
+l:r_adixTrace := { v -> (w, rows, mv) := h:r_adixRun (v, 1); (w, rows, 0 c_at mv) }
+
+## Bucket sort's distribution: the Floats v (0 to under 1) grouped by
+## bucket, n buckets, item x in bucket floor(n x) + 1, each bucket's
+## items in input order. Others are refused (error[range]).
+h:d_istribute := { v ->
+  n := t_ally v
+  0 = n ? v
+  ('m_in r_/ v) < 0.0 ? "range" []S_IGNAL "bucket sort takes Floats from 0 up to but not including 1"
+  ('m_ax r_/ v) >= 1.0 ? "range" []S_IGNAL "bucket sort takes Floats from 0 up to but not including 1"
+  (h:o_rder (1 + f_loor v * f_loat n, n)) s_elect v
+}
+
+## so:b_ucket v: the Floats v (0 to under 1) sorted by bucket sort:
+## distribute into n buckets by value, then one insertion pass sorts
+## every bucket at once (items only move within their bucket). On
+## evenly spread values a bucket holds about one item, so the pass is
+## about n comparisons.
+l:b_ucket := { v -> l:i_nsertion h:d_istribute v }
+
+## so:b_ucketTrace v: bucket sort traced: states (the input, the items
+## by bucket, then the insertion pass's), counts (comparisons, swaps) of
+## the insertion pass.
+l:b_ucketTrace := { v ->
+  (w, rows, counts) := l:i_nsertionTrace h:d_istribute v
+  (w, ((1 c_at t_ally v) r_eshape v) c_at rows, counts)
+}

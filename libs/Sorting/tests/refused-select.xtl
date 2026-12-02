@@ -1,0 +1,5 @@
+#!/usr/bin/env xetal
+# Sorting refuses: quickselect of a place outside 1 to n (error[range]).
+# Run with "just run Sorting refused-select".
+"so:" u_se< "Sorting"
+4 so:q_uickSelect 3 1 2

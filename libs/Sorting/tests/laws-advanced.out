@@ -1,0 +1,12 @@
+ok: every advanced sort agrees with s_ort (lengths 0 to 30)
+ok: merging sorted halves gives the sorted whole
+ok: merge sort on 2^k items, sorted or reversed: (n/2) log2 n comparisons, n log2 n moves
+ok: Lomuto on sorted input: n(n-1)/2 comparisons, no swaps
+ok: heapify gives a heap with the same items
+ok: heapsort's comparisons within 2n floor(log2 n)
+ok: quickselect = Search k_th, top-k = Search t_op, every k
+ok: quickselect: fewer comparisons than sorting (100 items)
+ok: merge and counting sort are stable: keyed items in g_rade's order
+ok: radix sort: one pass per digit, n moves each, no comparison
+ok: bucket sort sorts; swaps = inversions within buckets <= all inversions
+11 checks, all passed

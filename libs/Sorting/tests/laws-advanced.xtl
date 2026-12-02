@@ -1,0 +1,75 @@
+#!/usr/bin/env xetal
+# Sorting: the laws of the advanced sorts, on seeded random inputs (the
+# tests run with --seed 1). Every sort agrees with the built-in s_ort;
+# merging sorted halves sorts; merge sort's counts match their formulas
+# on 2^k items; sorted input is Lomuto's worst case; a heap is a heap;
+# quickselect and top-k agree with X_eTaL-libraries' Search; the stable
+# sorts follow g_rade; radix sort makes one pass per digit; bucket sort
+# only undoes inversions within buckets. Run with
+# "just run Sorting laws-advanced".
+"so:" u_se< "Sorting"
+"se:" u_se< "Search"
+"ch:" u_se< "Check"
+## u:r_and! n: n random Ints from 1 to 10 (so with repeats).
+u:r_and! := { n -> r_oll! n r_eshape 10 }
+vs := 'u:r_and! m_ap 0 c_at r_ange 30
+## 'f u:o_ver bs: f of each boxed vector in bs.
+u:o_ver := { f_ bs -> '{ b -> f_ d_isclose b } e_ach bs }
+## u:a_ll v: whether every advanced sort of v equals s_ort v (counting
+## sort on v - 5, so with negatives; radix sort on 37 v, several digits).
+u:a_ll := { v ->
+  s := s_ort v
+  a := ((so:m_ergeSort v) m_atch s) & ((so:m_ergeUp v) m_atch s) & (so:q_uick v) m_atch s
+  b := ((so:q_uickLomuto v) m_atch s) & ((so:h_eapSort v) m_atch s) & (so:c_ounting v - 5) m_atch s - 5
+  (w, _, _) := so:m_ergeSortTrace v
+  a & b & (w m_atch s) & (so:r_adix 37 * v) m_atch 37 * s
+}
+a := "every advanced sort agrees with s_ort (lengths 0 to 30)" ch:t_est ch:t_rue 'u:a_ll u:o_ver vs
+## u:m_erged v: merging the sorted halves of v sorts v.
+u:m_erged := { v -> half := (t_ally v) d_iv 2; ((s_ort half t_ake v) so:m_erge s_ort half d_rop v) m_atch s_ort v }
+b := "merging sorted halves gives the sorted whole" ch:t_est ch:t_rue 'u:m_erged u:o_ver vs
+## u:p_ow k: 2 to the power k.
+u:p_ow := { k -> k = 0 ? 1; 2 * u:p_ow k - 1 }
+## u:m_counts (v, k): merge sort's counts on v of 2^k items, sorted or
+## reversed: (n/2) k comparisons, n k moves, k + 1 bottom-up states.
+u:m_counts := { (v, k) ->
+  n := t_ally v
+  c := (n * k) d_iv 2
+  (_, _, t) := so:m_ergeSortTrace v
+  (_, ur, u) := so:m_ergeUpTrace v
+  (c = so:m_ergeCount v) & (t m_atch c c_at n * k) & (u m_atch c c_at n * k) & (1 + k) = t_ally ur
+}
+c := "merge sort on 2^k items, sorted or reversed: (n/2) log2 n comparisons, n log2 n moves" ch:t_est ch:t_rue '{ k -> n := u:p_ow k; (u:m_counts (r_ange n, k)) & u:m_counts (r_ev r_ange n, k) } e_ach r_ange 7
+## u:t_ri n: n(n-1)/2.
+u:t_ri := { n -> (n * n - 1) d_iv 2 }
+d := "Lomuto on sorted input: n(n-1)/2 comparisons, no swaps" ch:t_est ch:t_rue '{ n -> (_, _, q) := so:q_uickLomutoTrace r_ange n; q m_atch (u:t_ri n) c_at 0 } e_ach r_ange 12
+e := "heapify gives a heap with the same items" ch:t_est ch:t_rue '{ v -> h := so:h_eapify v; (so:h_eap? h) & v so:p_ermutation? h } u:o_ver vs
+## u:l_g n: floor log2 n (0 below 2).
+u:l_g := { n -> n < 2 ? 0; 1 + u:l_g n d_iv 2 }
+f := "heapsort's comparisons within 2n floor(log2 n)" ch:t_est ch:t_rue '{ v -> n := t_ally v; (_, _, h) := so:h_eapSortTrace v; (f_irst h) <= 2 * n * u:l_g n } u:o_ver vs
+## u:s_elects v: quickselect and top-k against Search's k_th and t_op for every k.
+u:s_elects := { v -> '& r_/ '{ t -> ((t so:q_uickSelect v) = t se:k_th v) & (t so:t_opK v) m_atch t se:t_op v } e_ach r_ange t_ally v }
+g := "quickselect = Search k_th, top-k = Search t_op, every k" ch:t_est ch:t_rue 'u:s_elects u:o_ver 1 d_rop vs
+## u:c_heaper! n: on n random items, quickselect of the median makes
+## fewer comparisons than the Lomuto sort of the same items.
+u:c_heaper! := { n -> v := r_oll! n r_eshape 1000; (_, _, q) := so:q_uickLomutoTrace v; (_, _, t) := (n d_iv 2) so:q_uickSelectTrace v; (f_irst t) < f_irst q }
+h := "quickselect: fewer comparisons than sorting (100 items)" ch:t_est ch:t_rue 'u:c_heaper! e_ach 5 r_eshape 100
+## u:s_table v: merge and counting sort keyed by v carry positions in g_rade's order.
+u:s_table := { v -> p := r_ange t_ally v; g := g_rade v; (_, x) := so:m_ergeSortBy (v, p); (_, y) := so:c_ountingBy (v, p); (x m_atch g) & y m_atch g }
+i := "merge and counting sort are stable: keyed items in g_rade's order" ch:t_est ch:t_rue 'u:s_table u:o_ver vs
+## u:d_igits m: the decimal digits of m (at least 1).
+u:d_igits := { m -> m < 10 ? 1; 1 + u:d_igits m d_iv 10 }
+## u:p_asses! n: radix sort of n items from 1 to 1000: one pass per
+## digit of the largest, n moves each.
+u:p_asses! := { n -> v := r_oll! n r_eshape 1000; k := u:d_igits 'm_ax r_/ v; (_, rows, r) := so:r_adixTrace v; ((1 + k) = t_ally rows) & r m_atch 0 c_at n * k }
+j := "radix sort: one pass per digit, n moves each, no comparison" ch:t_est ch:t_rue 'u:p_asses! e_ach 1 5 20 40
+## u:b_uckets! n: bucket sort of n random Floats from 0 to 0.999 sorts
+## them; its swaps undo the inversions left within buckets, at most v's.
+u:b_uckets! := { n ->
+  v := (f_loat (r_oll! n r_eshape 1000) - 1) / 1000.0
+  (w, rows, k) := so:b_ucketTrace v
+  g := 2 s_elect rows
+  (w m_atch s_ort v) & ((2 s_elect k) = so:i_nversions g) & (so:i_nversions g) <= so:i_nversions v
+}
+k := "bucket sort sorts; swaps = inversions within buckets <= all inversions" ch:t_est ch:t_rue 'u:b_uckets! e_ach 1 2 5 10 30 60
+ch:r_eport a ch:a_nd b ch:a_nd c ch:a_nd d ch:a_nd e ch:a_nd f ch:a_nd g ch:a_nd h ch:a_nd i ch:a_nd j ch:a_nd k

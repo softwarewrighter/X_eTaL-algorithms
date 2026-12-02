@@ -1,0 +1,44 @@
+#!/usr/bin/env xetal
+# Sorting: the advanced sorts, watched. Each state is drawn as bars (one
+# column per item), side by side from the start to sorted; under each
+# picture, the counts. Run with "just demo Sorting advanced".
+"so:" u_se< "Sorting"
+## u:b_ars v: v as a column chart: a # for each unit of each item.
+u:b_ars := { v -> (1 + (r_ev r_ange 'm_ax r_/ v) '<= t_able v) s_elect " #" }
+## u:f_ilm rows: every state's bars, a blank column after each.
+u:f_ilm := { rows -> u:b_ars r_avel rows c_at_2 ((t_ally rows) c_at 1) r_eshape 0 }
+v := 5 2 7 4 6 1 8 3
+
+### Merge sort, bottom-up: runs of 1, 2, 4 merged into runs of twice that
+(mu, muRows, muCounts) := so:m_ergeUpTrace v
+u:f_ilm muRows
+# (comparisons, moves)
+muCounts
+
+### Merge sort, top-down: the left half sorted, then the right, then both
+(md, mdRows, mdCounts) := so:m_ergeSortTrace v
+u:f_ilm mdRows
+mdCounts
+
+### Quicksort (Lomuto): the last item is the pivot; smaller ones go left
+(q, qRows, qCounts) := so:q_uickLomutoTrace v
+u:f_ilm qRows
+# (comparisons, swaps)
+qCounts
+
+### Heapsort: the input, the heap (largest first), then each extraction
+(h, hRows, hCounts) := so:h_eapSortTrace v
+u:f_ilm hRows
+hCounts
+
+### Quickselect: the 4th smallest, partitioning only the side that holds it
+(x, xRows, xCounts) := 4 so:q_uickSelectTrace v
+x
+u:f_ilm xRows
+xCounts
+3 so:t_opK v
+
+### Radix sort: ones digit, then tens, each a stable counting pass
+(r, rRows, rCounts) := so:r_adixTrace 31 15 42 9 27 14 50 3
+rRows
+rCounts

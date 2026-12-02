@@ -1,0 +1,9 @@
+error[negative]: radix sort takes Ints from 0 up
+   --> ../src/Sorting.xtl:547:21
+    |
+547 |   0 > 'm_in r_/ v ? "negative" []S_IGNAL "radix sort takes Ints from 0 up"
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ::: refused-radix.xtl:5:1
+    |
+  5 | so:r_adix 3 -1 2
+    | ---------------- called from the program here

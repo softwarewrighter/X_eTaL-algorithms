@@ -1,4 +1,4 @@
-//! The Sorting page: the reader's numbers sorted four ways; one step
+//! The Sorting page: the reader's numbers sorted eight ways; one step
 //! slider moves every sort's bars through its states at once (the bars
 //! that moved since the step before are marked), the counts beside the
 //! textbook formulas, and stability shown by the items' original
@@ -32,16 +32,20 @@ fn bars(t: &Trace, step: usize, lo: i64, hi: i64) -> Html {
                 }) }
             </div>
             <div class="sortvalues">{ for now.iter().map(|x| html! { <span>{ x }</span> }) }</div>
-            <p class="answers">{ note }{ format!(" \u{00b7} {} comparisons, {} swaps in all", t.comparisons, t.swaps) }</p>
+            <p class="answers">{ note }{ format!(" \u{00b7} {} comparisons, {} {} in all", t.comparisons, t.swaps, t.unit) }</p>
         </div>
     }
 }
 
-const NOTES: [&str; 4] = [
+const NOTES: [&str; 8] = [
     "A state per pass: neighbors out of order are exchanged, so the largest of the rest sinks to the end; it stops after a pass that exchanges nothing.",
     "A state per place: the least of the rest is found (comparing it with every item left) and exchanged into place.",
     "A state per item: each item in turn sinks into the sorted items before it, one exchange at a time.",
     "A state per item sunk: insertion sort among items a gap apart, the gap halving each round down to 1; long moves first, then a short tidy-up.",
+    "A state per pass: runs of 1 are merged into sorted runs of 2, those into runs of 4, and so on; each merge takes the smaller front item. Every item is written once per pass.",
+    "A state per partition: the last item of a range is the pivot; the items below it are exchanged to its left, then each side is sorted the same way.",
+    "The input, then the heap (each item at least its two children at 2i and 2i + 1, the largest first), then a state per extraction: the largest goes to the end and the heap shrinks.",
+    "A state per digit: a stable counting pass by the ones digit, then the tens, and so on. No item is ever compared with another.",
 ];
 
 fn view(src: &str, s: &Sorting, step: usize) -> Html {
@@ -50,18 +54,20 @@ fn view(src: &str, s: &Sorting, step: usize) -> Html {
     let n = s.v.len();
     let tri = n * n.saturating_sub(1) / 2;
     let agree = s.traces.iter().all(|t| t.states.last() == Some(&s.builtin)) && s.rank_sorted == s.builtin;
+    let radix = s.traces.len() == NOTES.len();
     html! { <>
         <div class="grid-sorts">
             { for s.traces.iter().zip(NOTES).map(|(t, note)| panel(t.title, note, bars(t, step, lo, hi))) }
         </div>
+        { for (!radix).then(|| html! { <p class="notice">{ "Radix sort is left out: it takes numbers of 0 or more." }</p> }) }
         <div class="grid2">
-            { panel("What each sort did", &format!("{n} items with {} inversions (pairs out of order). Bubble and insertion sort make one swap per inversion; for n items reversed, n(n-1)/2 = {tri} comparisons. Each swap here copies the vector, so the counts, not the time, are the textbook cost.", s.inversions), html! {
+            { panel("What each sort did", &format!("{n} items with {} inversions (pairs out of order). Bubble and insertion sort make one swap per inversion; for n items reversed, n(n-1)/2 = {tri} comparisons; merge sort and heapsort stay near n log2 n on any input, radix sort compares nothing. Each write here copies the vector, so the counts, not the time, are the textbook cost.", s.inversions), html! {
                 <table class="states">
-                    <tr><th style="text-align:left">{ "sort" }</th><th>{ "states" }</th><th>{ "comparisons" }</th><th>{ "swaps" }</th></tr>
+                    <tr><th style="text-align:left">{ "sort" }</th><th>{ "states" }</th><th>{ "comparisons" }</th><th>{ "swaps or moves" }</th></tr>
                     { for s.traces.iter().map(|t| html! {
-                        <tr><td style="text-align:left">{ t.title }</td><td>{ t.states.len() - 1 }</td><td>{ t.comparisons }</td><td>{ t.swaps }</td></tr>
+                        <tr><td style="text-align:left">{ t.title }</td><td>{ t.states.len() - 1 }</td><td>{ t.comparisons }</td><td>{ format!("{} {}", t.swaps, t.unit) }</td></tr>
                     }) }
-                    <tr><td style="text-align:left">{ "rank sort (the array form)" }</td><td>{ 1 }</td><td>{ n * n }</td><td>{ 0 }</td></tr>
+                    <tr><td style="text-align:left">{ "rank sort (the array form)" }</td><td>{ 1 }</td><td>{ n * n }</td><td>{ "0 swaps" }</td></tr>
                 </table>
             }) }
             { panel("Stable or not", "Each number carries its original position, sorted along with it (the rows show where each came from). A stable sort keeps equal numbers in their original order; selection sort's long exchanges can carry an item past its equals.", html! {
@@ -119,7 +125,7 @@ pub fn sorting_page() -> Html {
     };
     let set_step = { let step = step.clone(); Callback::from(move |v| step.set(v)) };
     html! { <>
-        { header("Sorting", "The elementary sorts, written out: bubble, selection, insertion and Shell sort, each traced state by state with its comparisons and swaps counted, and which of them are stable. Type your numbers and move the step; every value here was computed by X_eTaL, running in your browser.") }
+        { header("Sorting", "Sorting, written out: bubble, selection, insertion and Shell sort, merge sort, quicksort, heapsort and radix sort, each traced state by state with its comparisons and swaps or moves counted, and which sorts are stable. Type your numbers and move the step; every value here was computed by X_eTaL, running in your browser.") }
         <main>
             <div class="controls">
                 <label>{ "numbers" }

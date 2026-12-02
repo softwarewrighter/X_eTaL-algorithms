@@ -1,0 +1,5 @@
+#!/usr/bin/env xetal
+# Sorting refuses: radix sort of a negative Int (error[negative]).
+# Run with "just run Sorting refused-radix".
+"so:" u_se< "Sorting"
+so:r_adix 3 -1 2

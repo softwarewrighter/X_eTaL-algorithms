@@ -1,6 +1,6 @@
 number = 9
 slug = "advanced-sorts"
-status = "pending"
+status = "in-progress"
 description = "Sorting continued: merge sort (top-down recursive, bottom-up by widths), quic..."
 role = "production"
 context_files = []

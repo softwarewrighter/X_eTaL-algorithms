@@ -16,3 +16,26 @@ l:r_ankSort : Ord a => a -> a
 l:s_orted? : Ord a => a -> Int
 l:p_ermutation? : Eq a => a -> a -> Int
 l:i_nversions : Ord a => a -> Int
+l:m_erge : Ord a => a -> a -> a
+l:m_ergeSort : Ord a => a -> a
+l:m_ergeSortBy : Ord a => (a, b) -> (a, b)
+l:m_ergeCount : (Ord a, Num b) => a -> b
+l:m_ergeSortTrace : (Ord a, Num b) => a -> (a, a, b)
+l:m_ergeUp : Ord a => a -> a
+l:m_ergeUpTrace : (Ord a, Num b) => a -> (a, a, b)
+l:q_uick : Ord a => a -> a
+l:q_uickLomuto : Ord a => a -> a
+l:q_uickLomutoTrace : Ord a => a -> (a, a, Int)
+l:q_uickSelect : Ord a => Int -> a -> a
+l:q_uickSelectTrace : Ord a => Int -> a -> (a, a, Int)
+l:t_opK : Ord a => Int -> a -> a
+l:h_eapify : Ord a => a -> a
+l:h_eap? : Ord a => a -> Int
+l:h_eapSort : Ord a => a -> a
+l:h_eapSortTrace : (Ord a, Num b) => a -> (a, a, b)
+l:c_ounting : Int -> Int
+l:c_ountingBy : (Int, a) -> (Int, a)
+l:r_adix : Int -> Int
+l:r_adixTrace : Int -> (Int, Int, Int)
+l:b_ucket : Float -> Float
+l:b_ucketTrace : Num a => Float -> (Float, Float, a)

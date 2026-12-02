@@ -1,0 +1,9 @@
+error[range]: k must be from 1 to the number of items
+   --> ../src/Sorting.xtl:393:28
+    |
+393 |   (t < 1) | t > t_ally v ? "range" []S_IGNAL "k must be from 1 to the number of items"
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ::: refused-select.xtl:5:1
+    |
+  5 | 4 so:q_uickSelect 3 1 2
+    | ----------------------- called from the program here

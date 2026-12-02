@@ -4,6 +4,14 @@ state 1 of 6
 Shell sort
 state 1 of 22
 26 comparisons, 8 swaps in all
+Merge sort, bottom-up
+25 comparisons, 36 moves in all
+Quicksort (Lomuto)
+21 comparisons, 11 swaps in all
+Heapsort
+40 comparisons, 29 swaps in all
+Radix sort
+0 comparisons, 10 moves in all
 10 items with 20 inversions
 Stable or not
 marked: where selection sort's order differs

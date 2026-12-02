@@ -15,8 +15,10 @@ fn sorting_page_runs_xetal() {
         assert_eq!(t.states.last(), Some(&sorted), "{}", t.title);
     }
     let counts: Vec<(usize, usize)> = s.traces.iter().map(|t| (t.comparisons, t.swaps)).collect();
-    assert_eq!(counts, vec![(15, 9), (15, 3), (12, 9), (14, 9)]);
+    assert_eq!(counts[..4], [(15, 9), (15, 3), (12, 9), (14, 9)]);
+    assert_eq!(s.traces.len(), 8);
     assert_eq!(s.traces[3].states.len(), 9);
+    assert_eq!((s.traces[7].title, s.traces[7].unit, s.traces[7].comparisons), ("Radix sort", "moves", 0));
     assert_eq!(s.inversions, 9);
     assert_eq!((s.rank_sorted.clone(), s.builtin.clone()), (sorted.clone(), sorted));
 }
@@ -28,5 +30,14 @@ fn stability_and_one_item() {
     assert_eq!(s.stable, vec![3, 1, 2]);
     assert_eq!(s.unstable, vec![3, 2, 1]);
     let (_, s) = run(&vector("7").unwrap()).unwrap();
-    assert!(s.traces.iter().all(|t| t.states == vec![vec![7]]));
+    assert!(s.traces.iter().all(|t| t.states.last() == Some(&vec![7])));
+}
+
+#[test]
+fn negatives_skip_radix() {
+    install().unwrap();
+    let (src, s) = run(&vector("3 -1 2").unwrap()).unwrap();
+    assert!(!src.contains("so:r_adixTrace"));
+    assert_eq!(s.traces.len(), 7);
+    assert!(s.traces.iter().all(|t| t.states.last() == Some(&vec![-1, 2, 3])));
 }

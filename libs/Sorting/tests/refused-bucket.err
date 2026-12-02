@@ -1,0 +1,9 @@
+error[range]: bucket sort takes Floats from 0 up to but not including 1
+   --> ../src/Sorting.xtl:567:26
+    |
+567 |   ('m_ax r_/ v) >= 1.0 ? "range" []S_IGNAL "bucket sort takes Floats from 0 up to but not including 1"
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ::: refused-bucket.xtl:5:1
+    |
+  5 | so:b_ucket 0.5 1.0 0.25
+    | ----------------------- called from the program here

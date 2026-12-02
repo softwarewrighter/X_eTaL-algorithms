@@ -61,7 +61,7 @@ shorter.
 | [Prefix](libs/Prefix/README.md) ([live](https://softwarewrighter.github.io/X_eTaL-algorithms/prefix/)) | `px:` | the running total written out: the textbook loop, exclusive and suffix scans, differences, range sums and range updates from a prefix table, Hillis-Steele and Blelloch scans level by level with their work counted |
 | [Bisect](libs/Bisect/README.md) ([live](https://softwarewrighter.github.io/X_eTaL-algorithms/bisect/)) | `bi:` | searching written out: linear search, binary search with every probe, lower and upper bounds (and as one whole-array count), every query at once, exponential and interpolation search |
 | [FixedPoint](libs/FixedPoint/README.md) ([live](https://softwarewrighter.github.io/X_eTaL-algorithms/fixed-point/)) | `fx:` | functions as arguments (SICP 1.3): fixed points to a tolerance with their trace, average damping, Newton's method, the half-interval method; square and cube roots and the golden ratio |
-| [Sorting](libs/Sorting/README.md) ([live](https://softwarewrighter.github.io/X_eTaL-algorithms/sorting/)) | `so:` | the elementary sorts written out: bubble, selection, insertion and Shell sort, each traced (a state per step, comparisons and swaps) and keyed (stable or not); the rank sort as the array form; sortedness, permutation and inversion counts (advanced sorts next) |
+| [Sorting](libs/Sorting/README.md) ([live](https://softwarewrighter.github.io/X_eTaL-algorithms/sorting/)) | `so:` | sorts written out: bubble, selection, insertion and Shell sort; merge sort (functional, on index ranges, bottom-up), quicksort (by masks, Lomuto), heapsort, counting, radix and bucket sort; quickselect and top-k; each traced (a state per step, comparisons and swaps or moves) and several keyed (stable or not); every sort's counts side by side |
 | Windows (planned) | `wi:` | sliding windows, moving aggregates, two pointers, maximum subarray |
 
 ## Status
@@ -75,7 +75,7 @@ value computed by the pinned X_eTaL in the browser. Prefix's page takes
 your own numbers and shows both parallel scans level by level;
 Bisect's draws every probe of a binary search over numbers you type;
 FixedPoint's finds a square root four ways and shows why damping
-matters; Sorting's steps four sorts through your numbers side by side,
+matters; Sorting's steps eight sorts through your numbers side by side,
 with their counts and which are stable. The
 next libraries follow in order, each with its page.
 [`docs/plan.md`](docs/plan.md) has the architecture decisions and the
