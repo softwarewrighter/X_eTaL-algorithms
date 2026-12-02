@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Processes -- X_eTaL algorithms</title>
+  
+<script type="module">
+import init, * as bindings from '/X_eTaL-algorithms/processes/algorithms-site-f302e48731a7041b.js';
+const wasm = await init({ module_or_path: '/X_eTaL-algorithms/processes/algorithms-site-f302e48731a7041b_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  
+  <link rel="icon" href="/X_eTaL-algorithms/processes/favicon-a7e9c2eccfa36f8d.ico" integrity="sha384-psp9J9hB8eK8eobi4th1YJDd8JrFRVFf4iDjuwNF8q5kIno0W8ZwGC5ZzrqyfYpY"/>
+  <link rel="stylesheet" href="/X_eTaL-algorithms/processes/style-68d2caf2fc42b65f.css" integrity="sha384-7OF6G0GgpMvzcjtmPyl0WNmla25TU/4aTeP3y5+vAaQC5VW+TgcCaCQFjxTuS4PF"/>
+<link rel="modulepreload" href="/X_eTaL-algorithms/processes/algorithms-site-f302e48731a7041b.js" crossorigin="anonymous" integrity="sha384-Sy+9604cr/gNWj1WUItvX3l3lM0mCsodSjWok2OI0FF4iWDBgfJhoc8qsZ0HlpPQ"><link rel="preload" href="/X_eTaL-algorithms/processes/algorithms-site-f302e48731a7041b_bg.wasm" crossorigin="anonymous" integrity="sha384-TG8nKqKljWtX7+VIleso2LJUxj0mU7bm+HdfEPKiKtBeQVAguf9rn8SeCELB/zWF" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>
