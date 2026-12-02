@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `chore`
 agentrail bookkeeping (step complete, saga archive), `vendor` a move
 of the pinned X_eTaL, X_eTaL-libraries or X_eTaL-data-structures.
 
+## 2026-12-02
+
+- 00:43 `vendor` X_eTaL-data-structures pinned for the first time (contract C5, Saga 1 step 10): `DATA_STRUCTURES_COMMIT` 9ebb068 (its main 2026-12-01, at the same X_eTaL bcdd353 and X_eTaL-libraries c7e812e as here); `scripts/data-structures.sh` and `just data-structures` clone it from GitHub into work/data-structures (gitignored); `scripts/xt` puts its libs/*/src after this repository's and before X_eTaL-libraries' (C6); the gate gets it and names it; `just versions` lists it. C7 checked: its 8 tested libraries' baselines pass with this repository's xetal. No library name is shared, so every baseline here is unchanged (full gate re-run). Asks file: DS0 and DS1 landed and pinned, DS2-DS4 available there (Heap, UnionFind, GraphCSR), used from Saga 3.
+
 ## 2026-12-01
 
 - 22:20 `chore` Complete step 9 (advanced-sorts).

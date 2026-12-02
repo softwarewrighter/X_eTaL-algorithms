@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# The pre-commit gate: the known-good X_eTaL and X_eTaL-libraries,
+# The pre-commit gate: the known-good X_eTaL, X_eTaL-libraries and
+# X_eTaL-data-structures,
 # every library's tests (scripts/test-libs.sh, reg-rs), the audit's
 # probes (scripts/test-audit.sh), the site (its model's tests, the pages
 # built, each page checked in headless Chrome), every macro
@@ -11,7 +12,8 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root"
 "$root/scripts/xetal.sh" >/dev/null 2>&1 || { "$root/scripts/xetal.sh"; exit 1; }
 "$root/scripts/libraries.sh" >/dev/null
-echo "ok: xetal $(cut -c1-7 XETAL_COMMIT), libraries $(cut -c1-7 LIBRARIES_COMMIT)"
+"$root/scripts/data-structures.sh" >/dev/null
+echo "ok: xetal $(cut -c1-7 XETAL_COMMIT), libraries $(cut -c1-7 LIBRARIES_COMMIT), data-structures $(cut -c1-7 DATA_STRUCTURES_COMMIT)"
 "$root/scripts/test-libs.sh"
 "$root/scripts/test-audit.sh"
 for m in libs/*/src/*.xtlm; do

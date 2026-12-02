@@ -50,7 +50,7 @@ shorter.
 | [X_eTaL](https://github.com/softwarewrighter/X_eTaL) | the language: interpreter, REPL, editor, notebook, browser playground | [playground](https://softwarewrighter.github.io/X_eTaL/) |
 | [X_eTaL-demos](https://github.com/softwarewrighter/X_eTaL-demos) | visual array and scientific programs | [catalog](https://softwarewrighter.github.io/X_eTaL-demos/) |
 | [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries) | reusable `.xtl` libraries and `.xtlm` macro libraries | [libraries](https://softwarewrighter.github.io/X_eTaL-libraries/) |
-| [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) | reusable data structures: queues, heaps, trees, graphs | not yet |
+| [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) | reusable data structures: queues, heaps, trees, graphs | [catalog](https://softwarewrighter.github.io/X_eTaL-data-structures/) |
 | [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms) (here) | algorithms: several implementations each, their laws, their traces | [explorer](https://softwarewrighter.github.io/X_eTaL-algorithms/) |
 
 ## Libraries
@@ -89,7 +89,11 @@ what it needs from [X_eTaL-data-structures](https://github.com/softwarewrighter/
 Dependencies point one way: X_eTaL-algorithms may depend on
 [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) (in a checkout beside this one,
 `../X_eTaL-data-structures`), never the other way, and both depend on
-X_eTaL and X_eTaL-libraries.
+X_eTaL and X_eTaL-libraries. It is used at a pinned commit
+(`DATA_STRUCTURES_COMMIT`) through its libraries' exported functions
+only, on the terms in
+[`docs/xetal-data-structures-asks.md`](docs/xetal-data-structures-asks.md)
+(contract C1-C10); Windows imports its Deque.
 
 ## Layout
 
@@ -104,10 +108,12 @@ X_eTaL and X_eTaL-libraries.
 
 ## Build and test
 
-X_eTaL and X_eTaL-libraries are used at known-good commits
-(`XETAL_COMMIT`, `LIBRARIES_COMMIT`): `just xetal` clones X_eTaL into
+X_eTaL, X_eTaL-libraries and X_eTaL-data-structures are used at
+known-good commits (`XETAL_COMMIT`, `LIBRARIES_COMMIT`,
+`DATA_STRUCTURES_COMMIT`): `just xetal` clones X_eTaL into
 `work/xetal` and builds `bin/xetal`, `just libraries` clones
-X_eTaL-libraries into `work/libraries`. Neither copy is tracked.
+X_eTaL-libraries into `work/libraries`, `just data-structures` clones
+X_eTaL-data-structures into `work/data-structures`. No copy is tracked.
 
 ```
 "pc:" u_se< "Processes"

@@ -15,10 +15,15 @@ xetal:
 libraries:
     scripts/libraries.sh
 
-# The known-good X_eTaL and X_eTaL-libraries: the pins and the binary's version
+# Get X_eTaL-data-structures at the known-good commit (DATA_STRUCTURES_COMMIT): work/data-structures
+data-structures:
+    scripts/data-structures.sh
+
+# The known-good X_eTaL, X_eTaL-libraries and X_eTaL-data-structures: the pins and the binary's version
 versions: xetal
-    @echo "X_eTaL           $(cat XETAL_COMMIT)"
-    @echo "X_eTaL-libraries $(cat LIBRARIES_COMMIT)"
+    @echo "X_eTaL                 $(cat XETAL_COMMIT)"
+    @echo "X_eTaL-libraries       $(cat LIBRARIES_COMMIT)"
+    @echo "X_eTaL-data-structures $(cat DATA_STRUCTURES_COMMIT)"
     @bin/xetal --version | head -1
 
 # Evaluate an expression with the known-good xetal, every library on XETAL_PATH: just eval "'+ r_/ 1 2 3"
