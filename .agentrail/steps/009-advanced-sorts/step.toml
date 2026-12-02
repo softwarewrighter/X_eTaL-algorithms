@@ -1,8 +1,9 @@
 number = 9
 slug = "advanced-sorts"
-status = "in-progress"
+status = "completed"
 description = "Sorting continued: merge sort (top-down recursive, bottom-up by widths), quic..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:05:07"
-commits = []
+completed_at = "2026-12-01T22:20:47"
+commits = ["6405efe60ffd1a982b20d5c4304db7f7d9c270a3"]
