@@ -91,7 +91,7 @@ pub fn run(v: &str) -> Result<(String, Sorting), String> {
     for (k, (title, _, unit)) in traced.iter().enumerate() {
         let flat: Vec<i64> = numbers(out[1 + 2 * k])?;
         let counts: Vec<usize> = numbers(out[2 + 2 * k])?;
-        if counts.len() != 2 || n == 0 || flat.len() % n != 0 {
+        if counts.len() != 2 || n == 0 || !flat.len().is_multiple_of(n) {
             return Err(format!("unexpected trace for {title}"));
         }
         traces.push(Trace {
