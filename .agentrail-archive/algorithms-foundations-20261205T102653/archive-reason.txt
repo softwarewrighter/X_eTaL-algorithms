@@ -1,0 +1,1 @@
+Saga 1 (foundations) complete: six libraries live; Saga 2 planned in docs/plan.md
