@@ -1,0 +1,8 @@
+number = 2
+slug = "edit-distance"
+status = "pending"
+description = "Library Alignment (alias al:): edit distance (Levenshtein) by plain recursion..."
+role = "production"
+context_files = []
+created_at = "2026-12-05T11:35:57"
+commits = []

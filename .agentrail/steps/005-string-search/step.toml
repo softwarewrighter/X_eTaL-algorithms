@@ -1,0 +1,8 @@
+number = 5
+slug = "string-search"
+status = "pending"
+description = "Library TextSearch: naive search, KMP (failure function as a value), Z functi..."
+role = "production"
+context_files = []
+created_at = "2026-12-05T11:35:57"
+commits = []

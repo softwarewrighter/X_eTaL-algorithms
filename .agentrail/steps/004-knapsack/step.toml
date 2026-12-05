@@ -1,0 +1,8 @@
+number = 4
+slug = "knapsack"
+status = "pending"
+description = "Library Knapsack: 0/1 and unbounded knapsack, coin change (fewest coins and n..."
+role = "production"
+context_files = []
+created_at = "2026-12-05T11:35:57"
+commits = []

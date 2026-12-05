@@ -1,0 +1,1 @@
+Saga 2 release: README catalog and status, every library page checked, docs/plan.md reviewed against what was learned, Saga 3 (trees, graphs, greedy) steps written into the plan, asks files re-checked, complete with --done and archive. Gate, commit, push.
