@@ -8,6 +8,8 @@
 # the live site is loaded instead of pages/ (scripts/check-live.sh).
 #   scripts/browser-check.sh [page]
 set -euo pipefail
+# A failing command is named, never a silent exit (set -e alone says nothing).
+trap 'echo "browser-check: FAIL: line $LINENO: $BASH_COMMAND (exit $?)" >&2' ERR
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 page="${1:-processes}"
 chrome="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"

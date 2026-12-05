@@ -66,7 +66,7 @@ shorter.
 
 ## Status
 
-Early: six libraries are done and live, Processes, Prefix, Bisect, FixedPoint, Sorting and Windows. Processes is done (its laws checked against
+Early: the first saga (foundations) is complete, six libraries done and live: Processes, Prefix, Bisect, FixedPoint, Sorting and Windows. Processes is done (its laws checked against
 X_eTaL-libraries' Combinatorics and Numbers) and
 [live](https://softwarewrighter.github.io/X_eTaL-algorithms/processes/):
 choose n and see the recursive process's expansion, the iterative
@@ -78,7 +78,8 @@ FixedPoint's finds a square root four ways and shows why damping
 matters; Sorting's steps eight sorts through your numbers side by side,
 with their counts and which are stable; Windows' draws the deque of a
 sliding maximum step by step. The
-next libraries follow in order, each with its page.
+next saga is dynamic programming and strings (edit distance, longest
+subsequences, knapsack, string search), each library with its page.
 [`docs/plan.md`](docs/plan.md) has the architecture decisions and the
 roadmap; [`docs/xetal-asks.md`](docs/xetal-asks.md) is what this
 repository needs from X_eTaL, and

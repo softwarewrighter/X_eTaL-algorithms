@@ -1,6 +1,6 @@
 number = 11
 slug = "release"
-status = "pending"
+status = "in-progress"
 description = "Saga 1 release: README library catalog and status, every library page checked..."
 role = "production"
 context_files = []

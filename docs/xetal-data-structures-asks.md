@@ -98,6 +98,12 @@ pinned here from Saga 1 step 10 (Windows imports its Deque):
 Checked for C7 when pinned: its own library baselines (8 libraries)
 pass with this repository's xetal at bcdd353.
 
+Re-checked 2026-12-05 (Saga 1 release) at its a71bd79: Interval added
+and Rational's whole-array gcd; DS1-DS5 unchanged, nothing new
+needed here. X_eTaL's in-place update (X1 here, DS3 there) has
+landed in X_eTaL, so its Stack, Queue and Deque pushes become O(1)
+amortized once both repositories pin a newer X_eTaL.
+
 | # | Status | Ask | Needed by | Workaround |
 | - | ------ | --- | --------- | ---------- |
 | DS0 | landed; pinned here at 9ebb068 (Saga 1 step 10) | Published, pinnable libraries (C4), pushed | before any import | none needed |

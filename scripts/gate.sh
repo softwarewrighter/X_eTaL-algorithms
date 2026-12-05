@@ -8,6 +8,8 @@
 # for the docs we own.
 #   scripts/gate.sh
 set -euo pipefail
+# A failing command is named, never a silent exit (set -e alone says nothing).
+trap 'echo "gate: FAIL: line $LINENO: $BASH_COMMAND (exit $?)" >&2' ERR
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root"
 "$root/scripts/xetal.sh" >/dev/null 2>&1 || { "$root/scripts/xetal.sh"; exit 1; }

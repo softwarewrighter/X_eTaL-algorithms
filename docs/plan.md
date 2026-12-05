@@ -299,8 +299,66 @@ traces and comparisons.
    textbook loop paired with a table or scan form; Lists `w_indows`
    and `m_ovingMean` as oracles. The page footer names the
    data-structures pin.
-11. **release.** README catalog and status, plan review against what
+11. **release.** (Done.) README catalog and status, plan review against what
     was learned, the Saga 2 steps written, the saga archived.
+
+What Saga 1 taught (the review at its release):
+
+- Every textbook loop paid a copy per write (A3, X1) and a stack frame
+  per step (A2, X2); counts carried the textbook complexity and the
+  pages said so. X1 has landed in X_eTaL (not yet pinned): Saga 2
+  starts by moving the pins and taking that workaround out.
+- The pair "textbook loop beside array form" held up in every
+  library; the array form is usually shorter, and its laws (agreement
+  with the loop and an oracle) found every bug before a page did.
+- A trace as `(result, states, counts)` with one row per step was
+  enough for every page so far (A3, A4; DS5): a page reads the rows
+  back from the printed output. Fixed-width rows (a deque padded with
+  0) keep a trace an array.
+- X_eTaL-data-structures through its exports (C2) worked at the first
+  import (Windows' Deque); its conventions (item first, a sample for
+  an empty one) are its own, as C2 allows.
+- A comparison of neighbors is the drop-and-compare form, not
+  `n_wise` (X4 dropped); sorted rows of a matrix stay open (Q6).
+
+### Saga 2: dynamic programming and strings (`algorithms-dp-strings`)
+
+The research's first-five list's edit distance and the classic tables:
+each table a value (a matrix, one row per prefix), its traceback a
+value, the page replaying the table filling in as a heat map grid.
+Recursion with memo beside the bottom-up table beside the array form
+(a row computed from the previous one by a scan), as Saga 1 paired
+loops and arrays.
+
+1. **pins.** Move X_eTaL (to the newest pushed commit, {xs} or later),
+   X_eTaL-libraries ({ls} or later) and X_eTaL-data-structures ({ds} or
+   later) in their own commits, working through X_eTaL's breaking
+   changes since bcdd353 (its `docs/X_eTaL-algorithms-asks.md`: globals
+   assigned in functions, M6, with `xetal lint --fix`); every baseline
+   and page re-run. Then X1's workaround goes: the library pages' and
+   audit A3's "a write copies" text rewritten from new timings
+   (`scripts/audit-timing.sh`), the probes re-pinned.
+2. **edit-distance.** Library `Alignment`: edit distance (Levenshtein)
+   by plain recursion (its call count, why a table), memoized, the
+   bottom-up table and row by row; the traceback as a list of
+   operations; LCS by the same table shape with its traceback;
+   weighted costs as a tuple. Page: two words, the table filling in,
+   the path back.
+3. **subsequences.** Library `Subsequence`: the longest increasing
+   subsequence by the O(n^2) table and by patience piles with
+   bisection (Bisect's `l_ower`, from Saga 1), the subsequence itself
+   recovered; maximum-sum and counting variants. Page: the piles.
+4. **knapsack.** Library `Knapsack`: 0/1 and unbounded knapsack, coin
+   change (fewest coins and number of ways), subset sum; each by its
+   table and by a row updated in place (now cheap, X1), the chosen
+   items recovered. Page: the capacity table.
+5. **string-search.** Library `TextSearch`: naive search, KMP (its
+   failure function as a value), the Z function, Rabin-Karp (rolling
+   hash, its false matches counted), Boyer-Moore-Horspool (the shift
+   table); every match position checked against X_eTaL-libraries'
+   Strings as the oracle. Page: a pattern sliding along a text with
+   each algorithm's comparisons counted.
+6. **release.** README, plan review, Saga 3's steps, archive.
 
 Every library step ends with the gate passing, its library page and
 demo, CHANGES.md, this plan and the asks files updated, a commit and
@@ -308,10 +366,6 @@ a push.
 
 ### Later sagas (outline; steps written when each starts)
 
-- **Saga 2: dynamic programming and strings.** Edit distance with its
-  table as the visual (research's first-five list), LCS, LIS, knapsack,
-  coin change; naive search, KMP, Z, Rabin-Karp, Boyer-Moore; the DP
-  table as a value a grid heat map replays.
 - **Saga 3: trees, graphs and greedy.** Tree algorithms (traversals,
   height, diameter, LCA) on a binary tree in parallel arrays (A13), each
   four ways on one tree: recursive DFS by node index, iterative DFS
