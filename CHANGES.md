@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `chore`
 agentrail bookkeeping (step complete, saga archive), `vendor` a move
 of the pinned X_eTaL, X_eTaL-libraries or X_eTaL-data-structures.
 
+## 2026-12-05
+
+- 08:20 `fix` scripts/check-warnings.sh ran on Linux bash only: under `set -u`, macOS's bash 3.2 calls an empty array unbound (`skip[@]: unbound variable`, with no scripts/check-warnings.skip), so `just warnings` failed before checking anything; the skip loop now expands `${skip[@]+"${skip[@]}"}`. Found merging the cloud agent's toolchain commit (03911d0); `just warnings` is clean at 1.100.1.
+
 ## 2026-12-02
 
 - 18:54 `build` Rust pinned at 1.100.1 in rust-toolchain.toml (with rustfmt, clippy and the wasm32 target; the user, as in X_eTaL), so every machine and agent builds and lints with one version. `just warnings` (scripts/check-warnings.sh) runs the two never-deferred checks, a warning-free `cargo build --all-targets` and `cargo clippy --all-targets --all-features -- -D warnings`, in every Cargo workspace or those named; `just toolchain-bump [VERSION]` (scripts/toolchain-bump.sh) moves the pin after `rustup update` and runs the check. docs/toolchain.md says how; CLAUDE.md points to it. At 1.100.1 clippy found one `manual_is_multiple_of` in site/src/sorting.rs, fixed (`!flat.len().is_multiple_of(n)`, after the `n == 0` guard); `just warnings` passes and the site's tests pass.
