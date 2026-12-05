@@ -1,8 +1,12 @@
 number = 10
 slug = "windows"
-status = "in-progress"
+status = "completed"
 description = "Library Windows (alias wi:): fixed windows by n_wise, moving aggregates, slid..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:05:07"
-commits = ["c9cc720aff4a3b82c36878207853e1665d4faa77"]
+completed_at = "2026-12-05T08:37:06"
+commits = [
+    "c9cc720aff4a3b82c36878207853e1665d4faa77",
+    "79afe3aa8b89edbb8af3ae3ca9d67cc09c0dfa27",
+]
