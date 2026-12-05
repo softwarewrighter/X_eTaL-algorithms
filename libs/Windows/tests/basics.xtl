@@ -1,0 +1,48 @@
+#!/usr/bin/env xetal
+# Windows: each function on a small example. Run with
+# "just run Windows basics".
+"wi:" u_se< "Windows"
+v := 1 3 -1 -3 5 3 6 7
+# Moving sums three ways, and means.
+3 wi:s_umsLoop v
+3 wi:s_ums v
+3 wi:s_umsNwise v
+2 wi:m_eans 1 2 3 4
+# The sliding maximum by n_wise and by a monotonic deque; minima.
+3 wi:m_axesNwise v
+3 wi:m_axes v
+3 wi:m_ins v
+# The deque traced: each row is the item's position, then the deque's
+# positions front first; then (pushes, pops).
+(mx, mxRows, mxCounts) := 3 wi:m_axesTrace v
+mxRows
+mxCounts
+# The maximum subarray: (sum, first, last), by Kadane and by scans.
+w := -2 1 -3 4 -1 2 1 -5 4
+wi:k_adane w
+wi:m_axSubarrayScan w
+(kb, kRows, kCounts) := wi:k_adaneTrace w
+kRows
+wi:k_adane -3 -1 -2
+wi:m_axSubarrayScan -3.0 -1.5 -2.0
+# Two pointers: a pair summing to 15, the probes, the table form.
+1 2 4 7 11 15 wi:p_airSum 15
+(pp, pRows, pCounts) := 1 2 4 7 11 15 wi:p_airSumTrace 15
+pRows
+pCounts
+1 2 4 7 11 15 wi:p_airSumTable 15
+1 2 4 wi:p_airSum 100
+wi:p_alindrome? "racecar"
+wi:p_alindrome? "abca"
+wi:p_alindromeArray? "abba"
+5 wi:p_artition 7 2 9 1 5 3 8
+5 wi:p_artitionArray 7 2 9 1 5 3 8
+# The longest run with sum at most 7: (length, first position).
+7 wi:l_ongestUnder 2 1 5 1 1 1 3 1
+7 wi:l_ongestUnderTable 2 1 5 1 1 1 3 1
+0 wi:l_ongestUnder 2 3
+# Three-sum: distinct triples summing to 0.
+0 wi:t_hreeSum -1 0 1 2 -1 -4
+0 wi:t_hreeSumTable -1 0 1 2 -1 -4
+0 wi:t_hreeSumSteps -1 0 1 2 -1 -4
+t_ally 0 wi:t_hreeSum 1 2 3

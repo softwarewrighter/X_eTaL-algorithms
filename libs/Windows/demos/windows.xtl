@@ -1,0 +1,51 @@
+#!/usr/bin/env xetal
+# Windows: a fortnight of readings, looked at through windows and
+# pointers. Run with "just demo Windows windows".
+"wi:" u_se< "Windows"
+temps := 12 14 13 17 21 19 16 15 18 22 24 20 17 16
+
+### Three-day windows
+# Totals: the textbook loop adds the day entering and drops the day
+# leaving; the prefix table subtracts two running totals.
+3 wi:s_umsLoop temps
+3 wi:s_ums temps
+3 wi:m_eans temps
+# The warmest of each three days, by a deque of positions: the rows are
+# (day, the deque's days front first). A day is dropped from the back
+# when a warmer one arrives, from the front when it leaves the window.
+(hot, hotRows, hotCounts) := 3 wi:m_axesTrace temps
+hot
+hotRows
+# (pushes, pops): each day in once, out at most once.
+hotCounts
+
+### The best stretch
+# Day-to-day changes; the run of days with the largest total rise:
+# (rise, first change, last change), by Kadane's loop and by two scans.
+changes := (1 d_rop temps) - -1 d_rop temps
+changes
+wi:k_adane changes
+wi:m_axSubarrayScan changes
+
+### Two pointers
+# Two sorted readings that sum to 37: positions in the sorted list.
+s := s_ort temps
+(pair, probes, steps) := s wi:p_airSumTrace 37
+pair
+pair s_elect s
+probes
+# Days below 16 moved to the front: two pointers swap in place; the
+# masks keep each side in order.
+16 wi:p_artition temps
+16 wi:p_artitionArray temps
+
+### The longest stretch under a budget
+# Heating used per day; the most consecutive days within 20 units:
+# (days, first day), and the length by the table of every stretch.
+heat := 3 2 4 1 0 2 5 6 1 1 2 3 4 2
+20 wi:l_ongestUnder heat
+20 wi:l_ongestUnderTable heat
+
+### Three readings that sum to 50
+50 wi:t_hreeSum temps
+50 wi:t_hreeSumSteps temps

@@ -10,6 +10,7 @@ pub mod fixed_point;
 pub mod prefix;
 pub mod processes;
 pub mod sorting;
+pub mod windows;
 
 /// The libraries, as the CLI runs them.
 pub const PROCESSES: &str = include_str!("../../libs/Processes/src/Processes.xtl");
@@ -17,6 +18,9 @@ pub const PREFIX: &str = include_str!("../../libs/Prefix/src/Prefix.xtl");
 pub const BISECT: &str = include_str!("../../libs/Bisect/src/Bisect.xtl");
 pub const FIXED_POINT: &str = include_str!("../../libs/FixedPoint/src/FixedPoint.xtl");
 pub const SORTING: &str = include_str!("../../libs/Sorting/src/Sorting.xtl");
+pub const WINDOWS: &str = include_str!("../../libs/Windows/src/Windows.xtl");
+/// X_eTaL-data-structures' Deque at DATA_STRUCTURES_COMMIT (Windows imports it).
+pub const DEQUE: &str = include_str!("../../work/data-structures/libs/Deque/src/Deque.xtl");
 /// X_eTaL-libraries' Strings at LIBRARIES_COMMIT (Processes imports it).
 pub const STRINGS: &str = include_str!("../../work/libraries/libs/Strings/src/Strings.xtl");
 
@@ -29,7 +33,9 @@ pub fn install() -> Result<(), String> {
     xetal_play::add_library("Prefix.xtl", PREFIX)?;
     xetal_play::add_library("Bisect.xtl", BISECT)?;
     xetal_play::add_library("FixedPoint.xtl", FIXED_POINT)?;
-    xetal_play::add_library("Sorting.xtl", SORTING)
+    xetal_play::add_library("Sorting.xtl", SORTING)?;
+    xetal_play::add_library("Deque.xtl", DEQUE)?;
+    xetal_play::add_library("Windows.xtl", WINDOWS)
 }
 
 /// Run `src` (seed 1) and return what it printed, or X_eTaL's error.

@@ -1,0 +1,9 @@
+error[negative]: the items must be 0 or more
+   --> ../src/Windows.xtl:270:26
+    |
+270 |   0 < '+ r_/ v < 0 * v ? "negative" []S_IGNAL "the items must be 0 or more"
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ::: refused-negative.xtl:4:1
+    |
+  4 | 3 wi:l_ongestUnder 1 -2 3
+    | ------------------------- called from the program here

@@ -1,0 +1,11 @@
+ok: moving sums: loop = prefix table = n_wise = Lists windows, every k
+ok: moving means = Lists m_ovingMean, every k
+ok: sliding max by deque = by n_wise = Lists windows; min likewise
+ok: the deque: n pushes, at most n pops, every k
+ok: maximum subarray: Kadane = scan form = best of every window
+ok: pair sum: two pointers find a pair exactly when the table does
+ok: palindromes: two pointers = matching the reverse
+ok: partition: two pointers and masks agree on the split; masks keep order
+ok: longest run under a bound: sliding window = table
+ok: three-sum: two pointers = the n^3 table, for targets -3 to 3
+10 checks, all passed

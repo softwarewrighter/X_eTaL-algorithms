@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Windows refuses: a window longer than the items (error[range]). Run with "just run Windows refused-width".
+"wi:" u_se< "Windows"
+4 wi:m_axes 1 2 3

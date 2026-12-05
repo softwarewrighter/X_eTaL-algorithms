@@ -26,6 +26,7 @@ pub fn footer() -> Html {
             <a href="../">{ "All libraries" }</a>{ sep() }
             <span>{ format!("X_eTaL {}", env!("XETAL_SHA")) }</span>{ sep() }
             <span>{ format!("X_eTaL-libraries {}", env!("LIBRARIES_SHA")) }</span>{ sep() }
+            <span>{ format!("X_eTaL-data-structures {}", env!("DATA_STRUCTURES_SHA")) }</span>{ sep() }
             <span>{ format!("build (host {}, sha {}, {})", env!("BUILD_HOST"), env!("BUILD_SHA"), env!("BUILD_TIMESTAMP")) }</span>
         </footer>
     }
@@ -124,6 +125,8 @@ pub fn app() -> Html {
         html! { <crate::prefix_page::PrefixPage /> }
     } else if path.contains("/fixed-point") {
         html! { <crate::fixed_point_page::FixedPointPage /> }
+    } else if path.contains("/windows") {
+        html! { <crate::windows_page::WindowsPage /> }
     } else if path.contains("/sorting") {
         html! { <crate::sorting_page::SortingPage /> }
     } else if path.contains("/bisect") {

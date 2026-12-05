@@ -1,0 +1,339 @@
+## Windows: windows and pointers over a vector, written out.
+## Fixed windows (moving sums three ways, moving means, the sliding
+## maximum by a monotonic deque beside n_wise), the maximum subarray
+## (Kadane's loop and its prefix-scan form), two pointers (a pair
+## summing to a target, palindromes, partitioning around a pivot),
+## variable windows (the longest run whose sum stays under a bound) and
+## three-sum: each textbook form beside its array form.
+## Import it with an alias of your choice: "wi:" u_se< "Windows".
+## Put libs/Windows/src on XETAL_PATH; the reference is libs/Windows/docs.
+## Names with l: are exported; those under h: are private to this file.
+## The sliding maximum keeps its deque in X_eTaL-data-structures' Deque,
+## used through its exported functions only (contract C2 of
+## docs/xetal-data-structures-asks.md); "dq:" is that import.
+## Positions are 1-origin. Traced functions return (result, states,
+## counts): states one row per step, counts as each comment lists them.
+"dq:" u_se< "Deque"
+
+### Shared checks
+
+## A window length k for v checked: from 1 to the number of items
+## (error[range]).
+h:w_idth := { (k, v) ->
+  (k < 1) | k > t_ally v ? "range" []S_IGNAL "the window must be from 1 to the number of items long"
+  k
+}
+
+## The states so far, with row r appended when tracing (tr is 1).
+h:r_ecord := { (rows, r, tr) -> tr ? rows c_at (1 c_at t_ally r) r_eshape r; rows }
+
+### Moving sums and means
+
+## The sliding sum's state: (v, k, i, s, out): s is the sum of the
+## window ending at item i - 1; add item i, drop item i - k.
+h:s_lide := { (v, k, i, s, out) ->
+  i > t_ally v ? out
+  s2 := s + (i s_elect v) - (i - k) s_elect v
+  h:s_lide (v, k, i + 1, s2, out c_at s2)
+}
+
+## k wi:s_umsLoop v: the sum of every window of k items by the textbook
+## loop: the first window's sum, then for each step add the item
+## entering and subtract the one leaving. n operations, not n k.
+l:s_umsLoop := { k v ->
+  w := h:w_idth (k, v)
+  s := '+ r_/ w t_ake v
+  h:s_lide (v, w, w + 1, s, 1 r_eshape s)
+}
+
+## k wi:s_ums v: the same from a prefix table: the running total with a
+## 0 in front, then each window's sum is a difference of two totals.
+l:s_ums := { k v ->
+  w := h:w_idth (k, v)
+  p := (0 * 1 t_ake v) c_at '+ s_\ v
+  (w d_rop p) - (0 - w) d_rop p
+}
+
+## k wi:s_umsNwise v: the same by the built-in window reduction,
+## k '+ n_wise v: the array language's own form.
+l:s_umsNwise := { k v -> (h:w_idth (k, v)) '+ n_wise v }
+
+## k wi:m_eans v: the mean of every window of k items (Floats).
+l:m_eans := { k v -> (f_loat k l:s_ums v) / f_loat k }
+
+### The sliding maximum
+
+## k wi:m_axesNwise v: the largest item of every window of k items by the
+## built-in window reduction: k comparisons per window, n k in all.
+l:m_axesNwise := { k v -> (h:w_idth (k, v)) 'm_ax n_wise v }
+
+## Popping from the back of the deque d every position whose item is at
+## most x: (v, x, d, pops). They can never be a window's largest again.
+h:p_opSmaller := { (v, x, d, pops) ->
+  (dq:e_mpty? d) ? (d, pops)
+  ((dq:p_eekBack d) s_elect v) > x ? (d, pops)
+  (d2, _) := dq:p_opBack d
+  h:p_opSmaller (v, x, d2, pops + 1)
+}
+
+## Popping the front position if it has left the window, which starts
+## at position lo: (d, lo, pops). One step moves the window by one, so
+## at most one position leaves.
+h:e_xpire := { (d, lo, pops) ->
+  (dq:e_mpty? d) ? (d, pops)
+  (dq:p_eekFront d) >= lo ? (d, pops)
+  (d2, _) := dq:p_opFront d
+  (d2, pops + 1)
+}
+
+## The window's largest, once the first window is full (i >= k): the
+## item at the deque's front.
+h:e_mit := { (out, v, d, i, k) -> i < k ? out; out c_at (dq:p_eekFront d) s_elect v }
+
+## The sliding state: (v, k, i, d, out, rows, pushes, pops, tr): d holds
+## positions of the window whose items decrease from front to back.
+h:m_d := { (v, k, i, d, out, rows, pu, po, tr) ->
+  i > t_ally v ? (out, rows, pu c_at po)
+  (d1, po1) := h:p_opSmaller (v, i s_elect v, d, po)
+  d2 := i dq:p_ushBack d1
+  (d3, po2) := h:e_xpire (d2, 1 + i - k, po1)
+  r := i c_at k t_ake dq:i_tems d3
+  h:m_d (v, k, i + 1, d3, h:e_mit (out, v, d3, i, k), h:r_ecord (rows, r, tr), pu + 1, po2, tr)
+}
+
+## The sliding maximum's run: (v, k, tracing).
+h:m_axRun := { (v, k, tr) ->
+  w := h:w_idth (k, v)
+  h:m_d (v, w, 1, dq:e_mpty 0, 0 t_ake v, (0 c_at 1 + w) r_eshape 0, 0, 0, tr)
+}
+
+## k wi:m_axes v: the largest item of every window of k items by a
+## monotonic deque of positions (X_eTaL-data-structures' Deque): each
+## position is pushed once and popped at most once, so n pushes and at
+## most n pops in all, whatever k is.
+l:m_axes := { k v -> (out, _, _) := h:m_axRun (v, k, 0); out }
+
+## k wi:m_axesTrace v: the deque sliding maximum traced: (the maxima,
+## a state per item: its position, then the deque's positions front
+## first, 0 for none, k columns), (pushes, pops)).
+l:m_axesTrace := { k v -> h:m_axRun (v, k, 1) }
+
+## k wi:m_ins v: the least item of every window: the maxima of the
+## items negated, negated back.
+l:m_ins := { k v -> 0 - k l:m_axes 0 - v }
+
+### The maximum subarray
+
+## Extending the best run ending at the item before: the run (sum cur
+## starting at lo) extended by x pays only when it beats x alone.
+h:e_xtend := { (cur, lo, x, i) -> (cur + x) > x ? (cur + x, lo); (x, i) }
+
+## The better of the run just extended and the best so far.
+h:b_etter := { (c, l, i, best, blo, bhi) -> c > best ? (c, l, i); (best, blo, bhi) }
+
+## Kadane's state: (v, i, cur, lo, best, blo, bhi, rows, tr): cur is
+## the best sum of a run ending at item i - 1 (starting at lo); best is
+## the best sum of any run so far (items blo to bhi).
+h:k_ad := { (v, i, cur, lo, best, blo, bhi, rows, tr) ->
+  i > t_ally v ? (best, blo, bhi, rows)
+  x := i s_elect v
+  (c2, l2) := h:e_xtend (cur, lo, x, i)
+  (b2, bl2, bh2) := h:b_etter (c2, l2, i, best, blo, bhi)
+  h:k_ad (v, i + 1, c2, l2, b2, bl2, bh2, h:r_ecord (rows, c2 c_at b2, tr), tr)
+}
+
+## Kadane's run: (v, tracing), refusing an empty v (error[empty]).
+h:k_adRun := { (v, tr) ->
+  0 = t_ally v ? "empty" []S_IGNAL "the maximum subarray needs at least one item"
+  x := f_irst v
+  h:k_ad (v, 2, x, 1, x, 1, 1, 1 2 r_eshape x c_at x, tr)
+}
+
+## wi:k_adane v: the maximum subarray by Kadane's loop: (its sum, first
+## position, last position), at least one item long. One pass: the best
+## run ending at each item is that item, or it added to the best run
+## ending just before.
+l:k_adane := { v -> (best, lo, hi, _) := h:k_adRun (v, 0); (best, lo, hi) }
+
+## wi:k_adaneTrace v: Kadane's loop traced: ((sum, first, last), a state
+## per item (the best sum ending there, the best so far), (items)).
+l:k_adaneTrace := { v -> (best, lo, hi, rows) := h:k_adRun (v, 1); ((best, lo, hi), rows, 1 r_eshape t_ally v) }
+
+## wi:m_axSubarrayScan v: the maximum subarray's sum as an array
+## program: a run's sum is a difference of two running totals, so the
+## best run ending at j subtracts the least total before j. Two scans,
+## no loop.
+l:m_axSubarrayScan := { v ->
+  0 = t_ally v ? "empty" []S_IGNAL "the maximum subarray needs at least one item"
+  p := '+ s_\ v
+  least := 'm_in s_\ -1 d_rop (0 * 1 t_ake v) c_at p
+  'm_ax r_/ p - least
+}
+
+### Two pointers
+
+## The pair search's state: (v, t, i, j, rows, steps, tr): a pair, if
+## any, lies within positions i to j.
+h:p_air := { (v, t, i, j, rows, steps, tr) ->
+  r := h:r_ecord (rows, i c_at j, tr)
+  i >= j ? (0 0, r, steps)
+  s := (i s_elect v) + j s_elect v
+  s = t ? (i c_at j, r, steps + 1)
+  s < t ? h:p_air (v, t, i + 1, j, r, steps + 1, tr)
+  h:p_air (v, t, i, j - 1, r, steps + 1, tr)
+}
+
+## v wi:p_airSum t: positions i < j of two items of the ascending v
+## summing to t, or 0 0: a pointer at each end; too small a sum moves
+## the left one right, too large the right one left. At most n - 1
+## steps.
+l:p_airSum := { v t -> (p, _, _) := h:p_air (v, t, 1, t_ally v, 0 2 r_eshape 0, 0, 0); p }
+
+## v wi:p_airSumTrace t: the pair search traced: (pair, a state per
+## step (i, j), (steps)).
+l:p_airSumTrace := { v t ->
+  (p, rows, steps) := h:p_air (v, t, 1, t_ally v, 0 2 r_eshape 0, 0, 1)
+  (p, rows, 1 r_eshape steps)
+}
+
+## v wi:p_airSumTable t: the array form: every pair's sum in one table,
+## the first pair i < j (by i, then j) summing to t, or 0 0. n^2 sums;
+## any order of v.
+l:p_airSumTable := { v t ->
+  n := t_ally v
+  q := r_ange n
+  f := w_here r_avel ((v '+ t_able v) = t) & q '< t_able q
+  0 = t_ally f ? 0 0
+  g := (f_irst f) - 1
+  (1 + g d_iv n) c_at 1 + g m_od n
+}
+
+## The palindrome loop: (s, i, j): items before i and after j matched.
+h:p_al := { (s, i, j) ->
+  i >= j ? 1
+  (i s_elect s) != j s_elect s ? 0
+  h:p_al (s, i + 1, j - 1)
+}
+
+## wi:p_alindrome? s: whether s reads the same backward, by two pointers
+## moving in from the ends; stops at the first mismatch.
+l:p_alindrome? := { s -> h:p_al (s, 1, t_ally s) }
+
+## wi:p_alindromeArray? s: the array form: s matches its reverse.
+l:p_alindromeArray? := { s -> s m_atch r_ev s }
+
+## v with items i and j exchanged.
+h:s_wap := { (v, i, j) -> v a_mend (i c_at j, (j s_elect v) c_at i s_elect v) }
+
+## Partitioning from both ends: (v, p, i, j, s): items before i are
+## below p, items after j are not; exchange a pair that is out of place.
+h:h_oare := { (v, p, i, j, s) ->
+  i > j ? (v, i - 1, s)
+  (i s_elect v) < p ? h:h_oare (v, p, i + 1, j, s)
+  (j s_elect v) >= p ? h:h_oare (v, p, i, j - 1, s)
+  h:h_oare (h:s_wap (v, i, j), p, i + 1, j - 1, s + 1)
+}
+
+## p wi:p_artition v: v rearranged in place so the items below p come
+## first: (the vector, how many are below p, swaps). Two pointers from
+## the ends, one exchange per misplaced pair; not stable.
+l:p_artition := { p v -> h:h_oare (v, p, 1, t_ally v, 0) }
+
+## p wi:p_artitionArray v: the array form: the items below p, then the
+## rest, each in order, by two masks: (the vector, how many are below
+## p). Stable.
+l:p_artitionArray := { p v ->
+  m := v < p
+  (((w_here m) s_elect v) c_at (w_here 1 - m) s_elect v, '+ r_/ m)
+}
+
+### Variable windows
+
+## Shrinking from the left while the window's sum s is over m: (v, m,
+## lo, s).
+h:s_hrink := { (v, m, lo, s) -> s <= m ? (lo, s); h:s_hrink (v, m, lo + 1, s - lo s_elect v) }
+
+## The longer of the window just found and the best so far.
+h:l_onger := { (len, lo, best, blo) -> len > best ? (len, lo); (best, blo) }
+
+## The growing window's state: (v, m, lo, i, s, best, blo): the window
+## lo to i - 1 has sum s at most m.
+h:g_row := { (v, m, lo, i, s, best, blo) ->
+  i > t_ally v ? (best, blo)
+  (lo2, s2) := h:s_hrink (v, m, lo, s + i s_elect v)
+  (b2, bl2) := h:l_onger (1 + i - lo2, lo2, best, blo)
+  h:g_row (v, m, lo2, i + 1, s2, b2, bl2)
+}
+
+## Items checked to be 0 or more (error[negative]).
+h:n_onNeg := { v ->
+  0 < '+ r_/ v < 0 * v ? "negative" []S_IGNAL "the items must be 0 or more"
+  v
+}
+
+## m wi:l_ongestUnder v: the longest run of consecutive items whose sum
+## is at most m, for items 0 or more: (its length, its first position;
+## 0 0 if none). A window grows on the right and shrinks on the left
+## while its sum is over m: each item enters once and leaves once.
+l:l_ongestUnder := { m v -> h:g_row (h:n_onNeg v, m, 1, 1, 0 * m, 0, 0) }
+
+## m wi:l_ongestUnderTable v: the array form, the length only: every
+## run's sum from a table of running-total differences, the longest
+## whose sum is at most m. n^2 sums; any items.
+l:l_ongestUnderTable := { m v ->
+  q := (0 * 1 t_ake v) c_at '+ s_\ v
+  i := r_ange t_ally q
+  len := (0 - i) '+ t_able i
+  ok := ((((0 - q) '+ t_able q) <= m) & len > 0)
+  'm_ax r_/ 0 c_at r_avel ok * len
+}
+
+### Three-sum
+
+## The next position after lo whose item differs (n + 1 at the end).
+h:u_p := { (s, lo) -> lo >= t_ally s ? 1 + lo; ((lo + 1) s_elect s) != lo s_elect s ? lo + 1; h:u_p (s, lo + 1) }
+
+## The position before hi whose item differs (0 at the start).
+h:d_own := { (s, hi) -> hi <= 1 ? hi - 1; ((hi - 1) s_elect s) != hi s_elect s ? hi - 1; h:d_own (s, hi - 1) }
+
+## The inner two pointers: (s, t, i, lo, hi, out, steps): triples with
+## item i first and the other two from lo to hi.
+h:t_wo := { (s, t, i, lo, hi, out, steps) ->
+  lo >= hi ? (out, steps)
+  x := (i s_elect s) + (lo s_elect s) + hi s_elect s
+  x < t ? h:t_wo (s, t, i, lo + 1, hi, out, steps + 1)
+  x > t ? h:t_wo (s, t, i, lo, hi - 1, out, steps + 1)
+  row := 1 3 r_eshape (i s_elect s) c_at (lo s_elect s) c_at hi s_elect s
+  h:t_wo (s, t, i, h:u_p (s, lo), h:d_own (s, hi), out c_at row, steps + 1)
+}
+
+## The outer loop: (s, t, i, out, steps): each distinct first item.
+h:t_hree := { (s, t, i, out, steps) ->
+  i > (t_ally s) - 2 ? (out, steps)
+  (o2, st2) := h:t_wo (s, t, i, i + 1, t_ally s, out, steps)
+  h:t_hree (s, t, h:u_p (s, i), o2, st2)
+}
+
+## t wi:t_hreeSum v: every distinct triple of items of v (three
+## different positions) summing to t, one ascending row each, rows in
+## ascending order: sort, then for each first item two pointers over the
+## rest. About n^2 / 2 steps.
+l:t_hreeSum := { t v -> (out, _) := h:t_hree (s_ort v, t, 1, 0 3 r_eshape 0 * 1 t_ake v, 0); out }
+
+## t wi:t_hreeSumSteps v: the pointer steps t wi:t_hreeSum takes.
+l:t_hreeSumSteps := { t v -> (_, steps) := h:t_hree (s_ort v, t, 1, 0 3 r_eshape 0 * 1 t_ake v, 0); steps }
+
+## t wi:t_hreeSumTable v: the array form: every triple's sum in one
+## table of n^3, the positions i < j < k of the sorted items where it is
+## t, their items as rows, the repeats removed. n^3 sums.
+l:t_hreeSumTable := { t v ->
+  s := s_ort v
+  n := t_ally s
+  f := (w_here r_avel t = (s '+ t_able s) '+ t_able s) - 1
+  i := 1 + f d_iv n * n
+  j := 1 + (f d_iv n) m_od n
+  k := 1 + f m_od n
+  keep := w_here (i < j) & j < k
+  rows := 2 1 t_ranspose (3 c_at t_ally keep) r_eshape ((keep s_elect i) s_elect s) c_at ((keep s_elect j) s_elect s) c_at (keep s_elect k) s_elect s
+  s_ort u_nique rows
+}

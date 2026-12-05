@@ -287,11 +287,18 @@ traces and comparisons.
    stated as measured (within 2n floor(log2 n) on every input tested),
    not proved. The page shows eight sorts on one step slider (radix
    only for numbers of 0 or more).
-10. **windows.** Library `Windows`: fixed windows by `n_wise`, moving
+10. **windows.** (Done; live; X_eTaL-data-structures pinned.) Library `Windows`: fixed windows by `n_wise`, moving
    aggregates, maximum subarray (Kadane, and its scan form), two
    pointers (pair sum on sorted input, palindromes, partitioning),
    variable windows (the longest run under a bound), three-sum; each
-   textbook form beside its array form; demo.
+   textbook form beside its array form; demo. As built: the first
+   import of X_eTaL-data-structures (DATA_STRUCTURES_COMMIT 9ebb068,
+   pinned in its own commit; Deque used through its exports for the
+   monotonic deque of the sliding maximum, traced with its pushes and
+   pops); moving sums three ways (loop, prefix table, `n_wise`); each
+   textbook loop paired with a table or scan form; Lists `w_indows`
+   and `m_ovingMean` as oracles. The page footer names the
+   data-structures pin.
 11. **release.** README catalog and status, plan review against what
     was learned, the Saga 2 steps written, the saga archived.
 

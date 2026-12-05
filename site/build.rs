@@ -28,8 +28,10 @@ fn main() {
     println!("cargo:rustc-env=BUILD_TIMESTAMP={}", run("date", &["-u", "+%Y%m%dT%H%M%S"]));
     println!("cargo:rustc-env=XETAL_SHA={}", pin("../XETAL_COMMIT"));
     println!("cargo:rustc-env=LIBRARIES_SHA={}", pin("../LIBRARIES_COMMIT"));
+    println!("cargo:rustc-env=DATA_STRUCTURES_SHA={}", pin("../DATA_STRUCTURES_COMMIT"));
     println!("cargo:rerun-if-changed=../XETAL_COMMIT");
     println!("cargo:rerun-if-changed=../LIBRARIES_COMMIT");
+    println!("cargo:rerun-if-changed=../DATA_STRUCTURES_COMMIT");
     println!("cargo:rerun-if-changed=../.git/HEAD");
     println!("cargo:rerun-if-changed=../.git/logs/HEAD");
 }

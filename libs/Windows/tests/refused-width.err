@@ -1,0 +1,9 @@
+error[range]: the window must be from 1 to the number of items long
+  --> ../src/Windows.xtl:23:28
+   |
+23 |   (k < 1) | k > t_ally v ? "range" []S_IGNAL "the window must be from 1 to the number of items long"
+   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: refused-width.xtl:4:1
+   |
+ 4 | 4 wi:m_axes 1 2 3
+   | ----------------- called from the program here

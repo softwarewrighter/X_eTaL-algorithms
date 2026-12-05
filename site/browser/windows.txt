@@ -1,0 +1,10 @@
+The sliding maximum, windows of 3: 12 pushes, 10 pops
+7 7 7 3 8 8 8 2 6 6
+the same by n_wise
+Kadane: the best run sums to 17
+Moving sums, windows of 3
+Two pointers: two of the sorted numbers summing to 10
+positions 7 and 12: 2 + 8 = 10
+X_eTaL-data-structures 9ebb068
+The program X_eTaL ran
+build (host

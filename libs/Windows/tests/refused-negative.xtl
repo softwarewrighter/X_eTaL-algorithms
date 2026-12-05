@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Windows refuses: a variable window over a negative item (error[negative]). Run with "just run Windows refused-negative".
+"wi:" u_se< "Windows"
+3 wi:l_ongestUnder 1 -2 3

@@ -1,0 +1,62 @@
+#!/usr/bin/env xetal
+# Windows: the laws, on seeded random inputs (the tests run with
+# --seed 1): every textbook form agrees with its array form and with
+# X_eTaL-libraries' Lists (w_indows, m_ovingMean) as the oracle.
+# Run with "just run Windows laws".
+"wi:" u_se< "Windows"
+"li:" u_se< "Lists"
+"ch:" u_se< "Check"
+## u:r_and! n: n random Ints from -5 to 5.
+u:r_and! := { n -> (r_oll! n r_eshape 11) - 6 }
+vs := 'u:r_and! m_ap 1 + r_ange 24
+## 'f u:o_ver bs: f of each boxed vector in bs.
+u:o_ver := { f_ bs -> '{ b -> f_ d_isclose b } e_ach bs }
+## 'f u:e_veryK v: f k v for every window length k from 1 to n, all 1.
+u:e_veryK := { f_ v -> '& r_/ '{ k -> k f_ v } e_ach r_ange t_ally v }
+## u:s_ums k v: the three moving sums equal the windows' sums.
+u:s_ums := { k v -> s := '+ r_/_2 k li:w_indows v; ((k wi:s_umsLoop v) m_atch s) & ((k wi:s_ums v) m_atch s) & (k wi:s_umsNwise v) m_atch s }
+a := "moving sums: loop = prefix table = n_wise = Lists windows, every k" ch:t_est ch:t_rue '{ v -> 'u:s_ums u:e_veryK v } u:o_ver vs
+## u:m_eans k v: means agree with Lists' m_ovingMean.
+u:m_eans := { k v -> 1e-9 > 'm_ax r_/ a_bs (k wi:m_eans v) - k li:m_ovingMean v }
+b := "moving means = Lists m_ovingMean, every k" ch:t_est ch:t_rue '{ v -> 'u:m_eans u:e_veryK v } u:o_ver vs
+## u:m_axes k v: the deque maxima and minima against the windows.
+u:m_axes := { k v -> ws := k li:w_indows v; ((k wi:m_axes v) m_atch 'm_ax r_/_2 ws) & ((k wi:m_axesNwise v) m_atch 'm_ax r_/_2 ws) & (k wi:m_ins v) m_atch 'm_in r_/_2 ws }
+c := "sliding max by deque = by n_wise = Lists windows; min likewise" ch:t_est ch:t_rue '{ v -> 'u:m_axes u:e_veryK v } u:o_ver vs
+## u:p_ushes k v: n pushes and at most n pops, whatever k.
+u:p_ushes := { k v -> (_, _, q) := k wi:m_axesTrace v; ((t_ally v) = f_irst q) & (t_ally v) >= 2 s_elect q }
+d := "the deque: n pushes, at most n pops, every k" ch:t_est ch:t_rue '{ v -> 'u:p_ushes u:e_veryK v } u:o_ver vs
+## u:b_est v: the best sum of any run, from every window of every length.
+u:b_est := { v -> 'm_ax r_/ '{ k -> 'm_ax r_/ '+ r_/_2 k li:w_indows v } e_ach r_ange t_ally v }
+## u:k_adane v: Kadane = scans = every window; its run sums to it.
+u:k_adane := { v -> (s, lo, hi) := wi:k_adane v; ((u:b_est v) = s) & (s = wi:m_axSubarrayScan v) & s = '+ r_/ (1 + hi - lo) t_ake (lo - 1) d_rop v }
+e := "maximum subarray: Kadane = scan form = best of every window" ch:t_est ch:t_rue 'u:k_adane u:o_ver vs
+## u:p_airs v: on v sorted, the pointers and the table find a pair for
+## the same targets, and what they find sums to the target.
+u:p_airs := { v ->
+  s := s_ort v
+  '& r_/ '{ t -> p := s wi:p_airSum t; q := s wi:p_airSumTable t; ((0 = f_irst p) = 0 = f_irst q) & u:o_k (s, p, t) } e_ach -10 c_at r_ange 10
+}
+## u:o_k (s, p, t): pair p is none, or two positions in order summing to t.
+u:o_k := { (s, p, t) -> 0 = f_irst p ? 1; ((f_irst p) < 2 s_elect p) & t = '+ r_/ p s_elect s }
+f := "pair sum: two pointers find a pair exactly when the table does" ch:t_est ch:t_rue 'u:p_airs u:o_ver vs
+## u:p_als! n: palindrome forms agree on random words and on palindromes.
+u:p_als! := { n -> w := (r_oll! n r_eshape 2) s_elect "ab"; ((wi:p_alindrome? w) = wi:p_alindromeArray? w) & wi:p_alindrome? w c_at r_ev w }
+g := "palindromes: two pointers = matching the reverse" ch:t_est ch:t_rue 'u:p_als! e_ach 0 c_at r_ange 30
+## u:p_arts v: both partitions put the same count below 0 first, keep
+## the items, and the mask form keeps their order.
+u:p_arts := { v ->
+  (w, b, _) := 0 wi:p_artition v
+  (x, c) := 0 wi:p_artitionArray v
+  ok := (b = c) & (b = '+ r_/ v < 0) & ((s_ort w) m_atch s_ort v) & (s_ort x) m_atch s_ort v
+  ok & ('& r_/ (b t_ake w) < 0) & ('& r_/ (b d_rop w) >= 0) & x m_atch ((w_here v < 0) s_elect v) c_at (w_here v >= 0) s_elect v
+}
+h := "partition: two pointers and masks agree on the split; masks keep order" ch:t_est ch:t_rue 'u:p_arts u:o_ver vs
+## u:l_ongest v: on the items made 0 or more, for bounds 0 to 12, the
+## sliding window's length = the table's, and its run sums to at most m.
+u:l_ongest := { v ->
+  a := a_bs v
+  '& r_/ '{ m -> (n, lo) := m wi:l_ongestUnder a; (n = m wi:l_ongestUnderTable a) & m >= '+ r_/ n t_ake (lo - 1) d_rop a } e_ach 0 c_at r_ange 12
+}
+i := "longest run under a bound: sliding window = table" ch:t_est ch:t_rue 'u:l_ongest u:o_ver vs
+j := "three-sum: two pointers = the n^3 table, for targets -3 to 3" ch:t_est ch:t_rue '{ v -> '& r_/ '{ t -> (t wi:t_hreeSum v) m_atch t wi:t_hreeSumTable v } e_ach -3 -2 -1 0 1 2 3 } u:o_ver vs
+ch:r_eport a ch:a_nd b ch:a_nd c ch:a_nd d ch:a_nd e ch:a_nd f ch:a_nd g ch:a_nd h ch:a_nd i ch:a_nd j
