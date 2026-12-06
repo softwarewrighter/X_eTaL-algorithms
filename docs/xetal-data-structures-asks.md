@@ -92,7 +92,7 @@ and answers this file in its `docs/X_eTaL-algorithms-asks.md`, where
 these asks are written `alg DS0` ... `alg DS5` (its own asks of
 X_eTaL are its DS1-DS3). It accepts the contract as written. It is
 pinned here from Saga 1 step 10 (Windows imports its Deque):
-`DATA_STRUCTURES_COMMIT` is 9ebb068, cloned by
+`DATA_STRUCTURES_COMMIT` is a71bd79 (first 9ebb068), cloned by
 `scripts/data-structures.sh` into `work/data-structures`, its
 `libs/*/src` on the search path after this repository's (C5, C6).
 Checked for C7 when pinned: its own library baselines (8 libraries)
@@ -109,8 +109,8 @@ amortized once both repositories pin a newer X_eTaL.
 
 | # | Status | Ask | Needed by | Workaround |
 | - | ------ | --- | --------- | ---------- |
-| DS0 | landed; pinned here at 9ebb068 (Saga 1 step 10) | Published, pinnable libraries (C4), pushed | before any import | none needed |
-| DS1 | landed: Stack, Queue, Deque (and Ring), pinned at 9ebb068; Windows imports Deque | Queue, deque and stack of Ints | Windows (Saga 1 step 10, the monotonic deque); Saga 3 (queue BFS, iterative DFS); Saga 4 (backtracking) | none: Windows imports Deque. Note its conventions differ from the sketch below, as C2 allows: the item comes first (`x qu:p_ush q`), an empty one takes a sample (`qu:e_mpty 0`), empty pops stop with `error[empty-queue]`; costs O(n) a push until X_eTaL's in-place update (X1 here, DS3 there) lands |
+| DS0 | landed; pinned here at 9ebb068 (Saga 1 step 10), now a71bd79 | Published, pinnable libraries (C4), pushed | before any import | none needed |
+| DS1 | landed: Stack, Queue, Deque (and Ring), pinned at 9ebb068, now a71bd79; Windows imports Deque | Queue, deque and stack of Ints | Windows (Saga 1 step 10, the monotonic deque); Saga 3 (queue BFS, iterative DFS); Saga 4 (backtracking) | none: Windows imports Deque. Note its conventions differ from the sketch below, as C2 allows: the item comes first (`x qu:p_ush q`), an empty one takes a sample (`qu:e_mpty 0`), empty pops stop with `error[empty-queue]`; costs O(n) a push until X_eTaL's in-place update (X1 here, DS3 there) lands |
 | DS2 | available there (Heap; in the pinned commit, not used here until Saga 3) | Binary heap / priority queue of (Float priority, Int item) | Saga 3 (Dijkstra, Prim, A*, Huffman, interval scheduling); Sorting heapsort (Saga 1 step 9, done) is unaffected | heapsort keeps its own indexed heap vector: a sort that owns its heap is the textbook form, not a stand-in |
 | DS3 | available there (UnionFind; pinned, not used here until Saga 3) | Union-find (disjoint sets) | Saga 3 (Kruskal, components by union) | Saga 3 waits or uses an `h:` stand-in (C8) |
 | DS4 | available there (GraphCSR; pinned, not used here until Saga 3) | Graph representations and conversions | Saga 3 (every graph algorithm) | X_eTaL-libraries' Graphs for the adjacency-matrix form; the rest waits |

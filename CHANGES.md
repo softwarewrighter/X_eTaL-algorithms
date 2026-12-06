@@ -12,6 +12,7 @@ of the pinned X_eTaL, X_eTaL-libraries or X_eTaL-data-structures.
 
 ## 2026-12-05
 
+- 18:54 `vendor` X_eTaL-data-structures pinned at a71bd79 (from 9ebb068; Saga 2 step 1): Interval, Rational's whole-array gcd, its Rust pin; Deque unchanged. Windows' baselines and the site tests pass; its baselines pass with xetal 7d726a4 (C7; it pins bcdd353); the Windows page's footer expectation follows the pin.
 - 18:52 `vendor` X_eTaL-libraries pinned at 98e174e (from c7e812e; Saga 2 step 1): Args, Strings u_nwords and padding, its Rust pin; nothing used here changed. Every library and audit baseline passes unchanged; site tests pass. It pins X_eTaL c908ffe; its baselines pass with this repository's 7d726a4.
 - 18:09 `vendor` X_eTaL pinned at 7d726a4 (from bcdd353, 130 commits; Saga 2 step 1): brings the in-place update of an array with one owner (X_eTaL b9b39ee8, D236; ask X1) and the M6 rule for globals assigned in functions. Every library and audit baseline passes unchanged, `xetal lint` is clean on every library (nothing for M6 to fix), site tests pass, `just warnings` clean. C7 checked: X_eTaL-libraries at 98e174e (31 libraries) and X_eTaL-data-structures at a71bd79 (10) pass their own baselines with xetal 7d726a4.
 - 10:26 `chore` Complete step 11 (release) and Saga 1; the saga archived.

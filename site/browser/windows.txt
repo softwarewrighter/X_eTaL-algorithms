@@ -5,6 +5,6 @@ Kadane: the best run sums to 17
 Moving sums, windows of 3
 Two pointers: two of the sorted numbers summing to 10
 positions 7 and 12: 2 + 8 = 10
-X_eTaL-data-structures 9ebb068
+X_eTaL-data-structures a71bd79
 The program X_eTaL ran
 build (host
