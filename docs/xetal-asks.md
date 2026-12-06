@@ -6,7 +6,7 @@ repository does not change X_eTaL: each ask is filed here (and taken
 to `../X_eTaL`), the library uses the workaround noted below or waits,
 and the workaround is removed when the ask lands in the known-good
 commit (`XETAL_COMMIT`, now 7d726a4; X_eTaL-libraries at
-`LIBRARIES_COMMIT`, now c7e812e).
+`LIBRARIES_COMMIT`, now 98e174e).
 
 X_eTaL answers this file in its `docs/X_eTaL-algorithms-asks.md`
 (generated from its ledger, where these asks are AL1-AL3); re-checked
