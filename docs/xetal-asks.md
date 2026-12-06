@@ -5,7 +5,7 @@ does not have yet, and bugs found while building on them. This
 repository does not change X_eTaL: each ask is filed here (and taken
 to `../X_eTaL`), the library uses the workaround noted below or waits,
 and the workaround is removed when the ask lands in the known-good
-commit (`XETAL_COMMIT`, now bcdd353; X_eTaL-libraries at
+commit (`XETAL_COMMIT`, now 7d726a4; X_eTaL-libraries at
 `LIBRARIES_COMMIT`, now c7e812e).
 
 X_eTaL answers this file in its `docs/X_eTaL-algorithms-asks.md`

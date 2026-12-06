@@ -59,7 +59,7 @@ C1-C10 can be cited from commits, library pages and the plan.
 - **C7. X_eTaL compatibility.** A pinned X_eTaL-data-structures commit
   must pass its own baselines at this repository's `XETAL_COMMIT` (the
   simplest way: both repositories pin the same X_eTaL commit; this
-  repository pins `bcdd353` now). When they differ, this repository
+  repository pins `7d726a4` now). When they differ, this repository
   moves its X_eTaL pin first or waits; it does not run another
   repository's libraries on an X_eTaL they were not tested with.
 - **C8. Stand-ins.** While an ask is open, a library here may carry
@@ -97,6 +97,9 @@ pinned here from Saga 1 step 10 (Windows imports its Deque):
 `libs/*/src` on the search path after this repository's (C5, C6).
 Checked for C7 when pinned: its own library baselines (8 libraries)
 pass with this repository's xetal at bcdd353.
+When this repository moved to X_eTaL 7d726a4 (Saga 2 step 1) ahead of
+it (it pins bcdd353), C7 was checked again: its baselines at a71bd79
+(10 libraries) pass with xetal 7d726a4.
 
 Re-checked 2026-12-05 (Saga 1 release) at its a71bd79: Interval added
 and Rational's whole-array gcd; DS1-DS5 unchanged, nothing new
